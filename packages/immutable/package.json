@@ -1,6 +1,6 @@
 {
   "name": "@better-js/immutable",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Immutable data helpers and patterns for TypeScript and JavaScript.",
   "type": "module",
   "license": "MIT",
