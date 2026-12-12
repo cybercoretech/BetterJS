@@ -17,14 +17,15 @@ pnpm install
 
 Run these from the repository root:
 
-| Command             | Does                                |
-| ------------------- | ----------------------------------- |
-| `pnpm build`        | Compiles every package to `dist/`   |
-| `pnpm test`         | Runs the Vitest suites              |
-| `pnpm typecheck`    | Type-checks without emitting        |
-| `pnpm lint`         | Runs ESLint                         |
-| `pnpm format`       | Formats with Prettier               |
-| `pnpm format:check` | Verifies formatting without writing |
+| Command                 | Does                                                                                                        |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `pnpm build`            | Compiles every package to `dist/`                                                                           |
+| `pnpm test`             | Runs the Vitest suites                                                                                      |
+| `pnpm typecheck`        | Type-checks without emitting                                                                                |
+| `pnpm lint`             | Runs ESLint                                                                                                 |
+| `pnpm format`           | Formats with Prettier                                                                                       |
+| `pnpm format:check`     | Verifies formatting without writing                                                                         |
+| `pnpm verify:artifacts` | Packs every package and proves it installs, imports, and type-checks for consumers (run `pnpm build` first) |
 
 All four of `build`, `test`, `lint`, and `typecheck` must pass before a pull
 request is mergeable.
