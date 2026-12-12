@@ -1,0 +1,5 @@
+---
+"@better-js/collections": minor
+---
+
+Add `@better-js/collections`: pure array and record operations including `chunk`, `uniq`, `uniqBy`, `zip`, `range`, `compact`, `partition`, `sortBy`, `minBy`, `maxBy`, `sumBy`, `groupBy`, `countBy` and `indexBy`.
