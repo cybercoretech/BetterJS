@@ -17,7 +17,8 @@ Staged on purpose: each phase depends on the quality of the one before.
 - ✅ `@better-js/collections` — array and record operations.
 - ✅ `@better-js/datetime` — date math, formatting and durations.
 - ✅ `@better-js/immutable` — immutable updates with structural sharing.
-- Next: `@better-js/utils`, then `@better-js/core`.
+- ✅ `@better-js/utils` — general-purpose helpers.
+- Next: `@better-js/core`, then ecosystem expansion.
 - A coherent first release rather than a large set of empty packages.
 
 ## Phase 3 — Ecosystem expansion
