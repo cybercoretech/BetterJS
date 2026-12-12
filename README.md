@@ -30,17 +30,17 @@ right to build bigger things later.
 
 ## 📦 Packages
 
-| Package                  | Status       | Purpose                                               |
-| ------------------------ | ------------ | ----------------------------------------------------- |
-| `@better-js/result`      | ✅ Available | Explicit success/failure handling with `Result<T, E>` |
-| `@better-js/core`        | 🚧 Planned   | Shared foundations and common primitives              |
-| `@better-js/types`       | 🚧 Planned   | Reusable TypeScript types and type-level utilities    |
-| `@better-js/async`       | 🚧 Planned   | Async control-flow and promise utilities              |
-| `@better-js/immutable`   | 🚧 Planned   | Immutable data helpers and patterns                   |
-| `@better-js/validation`  | 🚧 Planned   | Runtime validation and data-shape checking            |
-| `@better-js/datetime`    | 🚧 Planned   | Date and time utilities                               |
-| `@better-js/collections` | 🚧 Planned   | Collection abstractions and operations                |
-| `@better-js/utils`       | 🚧 Planned   | Carefully selected general-purpose utilities          |
+| Package                  | Status       | Purpose                                                |
+| ------------------------ | ------------ | ------------------------------------------------------ |
+| `@better-js/result`      | ✅ Available | Explicit success/failure handling with `Result<T, E>`  |
+| `@better-js/async`       | ✅ Available | Bounded async control flow: retry, timeout, semaphores |
+| `@better-js/core`        | 🚧 Planned   | Shared foundations and common primitives               |
+| `@better-js/types`       | 🚧 Planned   | Reusable TypeScript types and type-level utilities     |
+| `@better-js/immutable`   | 🚧 Planned   | Immutable data helpers and patterns                    |
+| `@better-js/validation`  | 🚧 Planned   | Runtime validation and data-shape checking             |
+| `@better-js/datetime`    | 🚧 Planned   | Date and time utilities                                |
+| `@better-js/collections` | 🚧 Planned   | Collection abstractions and operations                 |
+| `@better-js/utils`       | 🚧 Planned   | Carefully selected general-purpose utilities           |
 
 > 🧭 The package list is a direction, not a promise. Packages ship when they are
 > genuinely useful and meet the project's quality bar.
