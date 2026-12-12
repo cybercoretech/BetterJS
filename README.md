@@ -40,7 +40,7 @@ right to build bigger things later.
 | `@better-js/datetime`    | ✅ Available | Local-time date math, formatting and durations         |
 | `@better-js/immutable`   | ✅ Available | Immutable updates with structural sharing              |
 | `@better-js/utils`       | ✅ Available | General-purpose helpers: assertions, guards, equality  |
-| `@better-js/core`        | 🚧 Planned   | Shared foundations and common primitives               |
+| `@better-js/core`        | ✅ Available | Shared primitives: error base, typed emitter           |
 | `@better-js/types`       | 🚧 Planned   | Reusable TypeScript types and type-level utilities     |
 | `@better-js/immutable`   | 🚧 Planned   | Immutable data helpers and patterns                    |
 | `@better-js/validation`  | 🚧 Planned   | Runtime validation and data-shape checking             |

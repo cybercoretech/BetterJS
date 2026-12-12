@@ -18,7 +18,8 @@ Staged on purpose: each phase depends on the quality of the one before.
 - ✅ `@better-js/datetime` — date math, formatting and durations.
 - ✅ `@better-js/immutable` — immutable updates with structural sharing.
 - ✅ `@better-js/utils` — general-purpose helpers.
-- Next: `@better-js/core`, then ecosystem expansion.
+- ✅ `@better-js/core` — shared primitives (error base, typed emitter).
+- Next: ecosystem expansion (Phase 3) and real-world feedback.
 - A coherent first release rather than a large set of empty packages.
 
 ## Phase 3 — Ecosystem expansion
