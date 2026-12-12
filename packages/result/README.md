@@ -27,21 +27,21 @@ const message = match(parsed, {
 
 ## API
 
-| Function | Purpose |
-| --- | --- |
-| `ok(value)` | Build a success |
-| `err(error)` | Build a failure |
-| `isOk(result)` / `isErr(result)` | Narrow the union |
-| `map(result, fn)` | Transform a success |
-| `mapErr(result, fn)` | Transform a failure |
-| `andThen(result, fn)` | Chain a function returning a `Result` |
-| `unwrapOr(result, fallback)` | Value or fallback |
-| `unwrap(result)` | Value, or throw the error |
-| `expect(result, message)` | Value, or throw a labelled error |
-| `match(result, { ok, err })` | Fold both cases into one value |
-| `tryCatch(fn)` | Capture a thrown exception |
-| `fromPromise(promise)` | Capture a rejected promise |
-| `all(results)` | Turn many results into one |
+| Function                         | Purpose                               |
+| -------------------------------- | ------------------------------------- |
+| `ok(value)`                      | Build a success                       |
+| `err(error)`                     | Build a failure                       |
+| `isOk(result)` / `isErr(result)` | Narrow the union                      |
+| `map(result, fn)`                | Transform a success                   |
+| `mapErr(result, fn)`             | Transform a failure                   |
+| `andThen(result, fn)`            | Chain a function returning a `Result` |
+| `unwrapOr(result, fallback)`     | Value or fallback                     |
+| `unwrap(result)`                 | Value, or throw the error             |
+| `expect(result, message)`        | Value, or throw a labelled error      |
+| `match(result, { ok, err })`     | Fold both cases into one value        |
+| `tryCatch(fn)`                   | Capture a thrown exception            |
+| `fromPromise(promise)`           | Capture a rejected promise            |
+| `all(results)`                   | Turn many results into one            |
 
 ## Design notes
 
