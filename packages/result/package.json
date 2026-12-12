@@ -1,6 +1,6 @@
 {
   "name": "@better-js/result",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Explicit success/failure handling for TypeScript and JavaScript.",
   "type": "module",
   "license": "MIT",
