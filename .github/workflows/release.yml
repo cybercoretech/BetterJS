@@ -34,6 +34,15 @@ jobs:
       - name: Build
         run: pnpm build
 
+      - name: Check npm identity
+        run: |
+          echo "whoami:"
+          npm whoami || true
+          echo "org members for better-js:"
+          npm org ls better-js || true
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
       - name: Create release pull request or publish
         uses: changesets/action@v1
         with:
