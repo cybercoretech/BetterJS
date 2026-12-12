@@ -36,6 +36,19 @@ jobs:
 
       - name: Check npm identity
         run: |
+          token="${NODE_AUTH_TOKEN:-}"
+          echo "token length: ${#token}"
+          if [ -z "$token" ]; then
+            echo "token is EMPTY"
+          elif [[ "$token" =~ [[:space:]]$ ]]; then
+            echo "WARNING: token ends with whitespace"
+          fi
+          case "$token" in
+            npm_*) echo "token starts with npm_" ;;
+            "") ;;
+            *) echo "WARNING: token has an unexpected prefix" ;;
+          esac
+          echo "registry: $(npm config get registry)"
           echo "whoami:"
           npm whoami || true
           echo "org members for better-js:"
