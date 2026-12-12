@@ -38,6 +38,7 @@ right to build bigger things later.
 | `@better-js/types`       | ✅ Available | Reusable TypeScript types and type-level utilities     |
 | `@better-js/collections` | ✅ Available | Collection operations: grouping, partitioning, sorting |
 | `@better-js/datetime`    | ✅ Available | Local-time date math, formatting and durations         |
+| `@better-js/immutable`   | ✅ Available | Immutable updates with structural sharing              |
 | `@better-js/core`        | 🚧 Planned   | Shared foundations and common primitives               |
 | `@better-js/types`       | 🚧 Planned   | Reusable TypeScript types and type-level utilities     |
 | `@better-js/immutable`   | 🚧 Planned   | Immutable data helpers and patterns                    |
