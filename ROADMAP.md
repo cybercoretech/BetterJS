@@ -10,15 +10,15 @@ Staged on purpose: each phase depends on the quality of the one before.
 
 ## Phase 2 — Core ecosystem 🚧
 
-- ✅ `@better-js/result` — explicit success/failure handling.
-- ✅ `@better-js/async` — bounded async utilities.
-- ✅ `@better-js/validation` — runtime data-shape checking.
-- ✅ `@better-js/types` — reusable type utilities.
-- ✅ `@better-js/collections` — array and record operations.
-- ✅ `@better-js/datetime` — date math, formatting and durations.
-- ✅ `@better-js/immutable` — immutable updates with structural sharing.
-- ✅ `@better-js/utils` — general-purpose helpers.
-- ✅ `@better-js/core` — shared primitives (error base, typed emitter).
+- ✅ `@nothingface1/result` — explicit success/failure handling.
+- ✅ `@nothingface1/async` — bounded async utilities.
+- ✅ `@nothingface1/validation` — runtime data-shape checking.
+- ✅ `@nothingface1/types` — reusable type utilities.
+- ✅ `@nothingface1/collections` — array and record operations.
+- ✅ `@nothingface1/datetime` — date math, formatting and durations.
+- ✅ `@nothingface1/immutable` — immutable updates with structural sharing.
+- ✅ `@nothingface1/utils` — general-purpose helpers.
+- ✅ `@nothingface1/core` — shared primitives (error base, typed emitter).
 - Next: ecosystem expansion (Phase 3) and real-world feedback.
 - A coherent first release rather than a large set of empty packages.
 

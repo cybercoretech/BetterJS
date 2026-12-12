@@ -1,4 +1,4 @@
-# @better-js/async
+# @nothingface1/async
 
 ## 0.1.0
 

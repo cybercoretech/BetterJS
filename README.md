@@ -30,23 +30,23 @@ right to build bigger things later.
 
 ## 📦 Packages
 
-| Package                  | Status       | Purpose                                                |
-| ------------------------ | ------------ | ------------------------------------------------------ |
-| `@better-js/result`      | ✅ Available | Explicit success/failure handling with `Result<T, E>`  |
-| `@better-js/async`       | ✅ Available | Bounded async control flow: retry, timeout, semaphores |
-| `@better-js/validation`  | ✅ Available | Runtime validation and data-shape checking             |
-| `@better-js/types`       | ✅ Available | Reusable TypeScript types and type-level utilities     |
-| `@better-js/collections` | ✅ Available | Collection operations: grouping, partitioning, sorting |
-| `@better-js/datetime`    | ✅ Available | Local-time date math, formatting and durations         |
-| `@better-js/immutable`   | ✅ Available | Immutable updates with structural sharing              |
-| `@better-js/utils`       | ✅ Available | General-purpose helpers: assertions, guards, equality  |
-| `@better-js/core`        | ✅ Available | Shared primitives: error base, typed emitter           |
-| `@better-js/types`       | 🚧 Planned   | Reusable TypeScript types and type-level utilities     |
-| `@better-js/immutable`   | 🚧 Planned   | Immutable data helpers and patterns                    |
-| `@better-js/validation`  | 🚧 Planned   | Runtime validation and data-shape checking             |
-| `@better-js/datetime`    | 🚧 Planned   | Date and time utilities                                |
-| `@better-js/collections` | 🚧 Planned   | Collection abstractions and operations                 |
-| `@better-js/utils`       | 🚧 Planned   | Carefully selected general-purpose utilities           |
+| Package                     | Status       | Purpose                                                |
+| --------------------------- | ------------ | ------------------------------------------------------ |
+| `@nothingface1/result`      | ✅ Available | Explicit success/failure handling with `Result<T, E>`  |
+| `@nothingface1/async`       | ✅ Available | Bounded async control flow: retry, timeout, semaphores |
+| `@nothingface1/validation`  | ✅ Available | Runtime validation and data-shape checking             |
+| `@nothingface1/types`       | ✅ Available | Reusable TypeScript types and type-level utilities     |
+| `@nothingface1/collections` | ✅ Available | Collection operations: grouping, partitioning, sorting |
+| `@nothingface1/datetime`    | ✅ Available | Local-time date math, formatting and durations         |
+| `@nothingface1/immutable`   | ✅ Available | Immutable updates with structural sharing              |
+| `@nothingface1/utils`       | ✅ Available | General-purpose helpers: assertions, guards, equality  |
+| `@nothingface1/core`        | ✅ Available | Shared primitives: error base, typed emitter           |
+| `@nothingface1/types`       | 🚧 Planned   | Reusable TypeScript types and type-level utilities     |
+| `@nothingface1/immutable`   | 🚧 Planned   | Immutable data helpers and patterns                    |
+| `@nothingface1/validation`  | 🚧 Planned   | Runtime validation and data-shape checking             |
+| `@nothingface1/datetime`    | 🚧 Planned   | Date and time utilities                                |
+| `@nothingface1/collections` | 🚧 Planned   | Collection abstractions and operations                 |
+| `@nothingface1/utils`       | 🚧 Planned   | Carefully selected general-purpose utilities           |
 
 > 🧭 The package list is a direction, not a promise. Packages ship when they are
 > genuinely useful and meet the project's quality bar.
@@ -58,13 +58,13 @@ right to build bigger things later.
 Install a package with your favorite package manager:
 
 ```sh
-pnpm add @better-js/result
+pnpm add @nothingface1/result
 ```
 
 Then use it:
 
 ```ts
-import { ok, err, map, match, tryCatch } from "@better-js/result";
+import { ok, err, map, match, tryCatch } from "@nothingface1/result";
 
 // Wrap code that might throw
 const parsed = tryCatch(() => JSON.parse(input));
@@ -109,7 +109,7 @@ pnpm lint
 ```text
 BetterJS/
 ├── packages/          # One directory per published package
-│   └── result/        # @better-js/result
+│   └── result/        # @nothingface1/result
 ├── BetterJS-Project-Plan.md
 ├── package.json       # Workspace root scripts
 ├── pnpm-workspace.yaml

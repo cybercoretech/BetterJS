@@ -27,7 +27,7 @@ every BetterJS package. These are enforceable expectations, not suggestions.
 
 ## Naming
 
-- Packages: `@better-js/<lowercase-kebab>`.
+- Packages: `@nothingface1/<lowercase-kebab>`.
 - Files: `lowercase-kebab.ts` for modules, `*.test.ts` for tests.
 - Types and interfaces: `PascalCase`. Values and functions: `camelCase`.
 - Constants: `SCREAMING_SNAKE_CASE` only for true constants.

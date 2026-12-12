@@ -1,4 +1,4 @@
-import { err, ok, type Result } from "@better-js/result";
+import { err, ok, type Result } from "@nothingface1/result";
 
 /**
  * Whether `date` holds a real moment (not `Invalid Date`).

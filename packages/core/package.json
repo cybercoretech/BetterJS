@@ -1,5 +1,5 @@
 {
-  "name": "@better-js/core",
+  "name": "@nothingface1/core",
   "version": "0.1.0",
   "description": "Shared foundations and common primitives for the BetterJS ecosystem.",
   "type": "module",

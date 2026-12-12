@@ -57,7 +57,7 @@ Follow `ARCHITECTURE.md` ("Adding a package"):
 - Correct, documented behavior with tests on happy and failure paths.
 - Explicit handling of untrusted input; no silent coercion.
 - Small public APIs and no unrequested abstractions.
-- Consistency with the existing packages (`@better-js/result` is the reference).
+- Consistency with the existing packages (`@nothingface1/result` is the reference).
 
 ## How releases work
 

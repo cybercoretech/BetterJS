@@ -28,7 +28,7 @@ The plan is to collect those problems from real usage first, then design.
 
 | Term               | Meaning                                        |
 | ------------------ | ---------------------------------------------- |
-| BetterJS ecosystem | The published `@better-js/*` packages          |
+| BetterJS ecosystem | The published `@nothingface1/*` packages       |
 | BetterJS compiler  | A hypothetical compiler for the language layer |
 | BetterJS language  | The hypothetical language itself               |
 

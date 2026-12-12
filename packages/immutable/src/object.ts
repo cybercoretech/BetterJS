@@ -1,4 +1,4 @@
-import type { DeepPartial } from "@better-js/types";
+import type { DeepPartial } from "@nothingface1/types";
 
 /**
  * Reads a nested value by path, returning `undefined` when any step is

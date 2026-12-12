@@ -1,4 +1,4 @@
-# @better-js/result
+# @nothingface1/result
 
 Explicit success/failure handling for TypeScript and JavaScript.
 
@@ -8,13 +8,13 @@ error. It replaces exceptions with a value you can inspect, match, and chain.
 ## Install
 
 ```sh
-pnpm add @better-js/result
+pnpm add @nothingface1/result
 ```
 
 ## Usage
 
 ```ts
-import { ok, err, isOk, map, andThen, match, tryCatch } from "@better-js/result";
+import { ok, err, isOk, map, andThen, match, tryCatch } from "@nothingface1/result";
 
 const parsed = tryCatch(() => JSON.parse(input));
 // Result<unknown, unknown>

@@ -1,4 +1,4 @@
-# @better-js/types
+# @nothingface1/types
 
 Reusable TypeScript types and type-level utilities. Types only: nothing is
 emitted at runtime.
@@ -6,7 +6,7 @@ emitted at runtime.
 ## Install
 
 ```sh
-pnpm add @better-js/types
+pnpm add @nothingface1/types
 ```
 
 ## API
@@ -31,7 +31,7 @@ pnpm add @better-js/types
 ## Usage
 
 ```ts
-import type { Brand, JsonValue, NonEmptyArray, RequireExactlyOne } from "@better-js/types";
+import type { Brand, JsonValue, NonEmptyArray, RequireExactlyOne } from "@nothingface1/types";
 
 type UserId = Brand<string, "UserId">;
 type Payload = JsonValue;

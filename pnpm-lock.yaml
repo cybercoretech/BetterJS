@@ -239,7 +239,7 @@ importers:
 
   packages/datetime:
     dependencies:
-      '@better-js/result':
+      '@nothingface1/result':
         specifier: workspace:*
         version: link:../result
     devDependencies:
@@ -252,7 +252,7 @@ importers:
 
   packages/immutable:
     dependencies:
-      '@better-js/types':
+      '@nothingface1/types':
         specifier: workspace:*
         version: link:../types
     devDependencies:
@@ -292,7 +292,7 @@ importers:
 
   packages/validation:
     dependencies:
-      '@better-js/result':
+      '@nothingface1/result':
         specifier: workspace:*
         version: link:../result
     devDependencies:

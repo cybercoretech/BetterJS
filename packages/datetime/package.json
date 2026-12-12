@@ -1,5 +1,5 @@
 {
-  "name": "@better-js/datetime",
+  "name": "@nothingface1/datetime",
   "version": "0.1.0",
   "description": "Date and time utilities for TypeScript and JavaScript.",
   "type": "module",
@@ -27,7 +27,7 @@
     "lint": "eslint src"
   },
   "dependencies": {
-    "@better-js/result": "workspace:*"
+    "@nothingface1/result": "workspace:*"
   },
   "devDependencies": {
     "typescript": "^5.7.0",
