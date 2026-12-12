@@ -1,6 +1,6 @@
 {
   "name": "@better-js/collections",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Useful collection abstractions and operations for TypeScript and JavaScript.",
   "type": "module",
   "license": "MIT",
