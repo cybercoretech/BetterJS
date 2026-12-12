@@ -228,6 +228,19 @@ importers:
         specifier: ^2.1.0
         version: 2.1.9(@types/node@26.6.12)
 
+  packages/validation:
+    dependencies:
+      '@better-js/result':
+        specifier: workspace:*
+        version: link:../result
+    devDependencies:
+      typescript:
+        specifier: ^5.7.0
+        version: 5.9.3
+      vitest:
+        specifier: ^2.1.0
+        version: 2.1.9(@types/node@26.6.12)
+
 packages:
 
   '@cacheable/memory@2.2.0':

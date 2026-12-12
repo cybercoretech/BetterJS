@@ -34,6 +34,7 @@ right to build bigger things later.
 | ------------------------ | ------------ | ------------------------------------------------------ |
 | `@better-js/result`      | ✅ Available | Explicit success/failure handling with `Result<T, E>`  |
 | `@better-js/async`       | ✅ Available | Bounded async control flow: retry, timeout, semaphores |
+| `@better-js/validation`  | ✅ Available | Runtime validation and data-shape checking             |
 | `@better-js/core`        | 🚧 Planned   | Shared foundations and common primitives               |
 | `@better-js/types`       | 🚧 Planned   | Reusable TypeScript types and type-level utilities     |
 | `@better-js/immutable`   | 🚧 Planned   | Immutable data helpers and patterns                    |
