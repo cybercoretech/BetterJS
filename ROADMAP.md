@@ -13,8 +13,9 @@ Staged on purpose: each phase depends on the quality of the one before.
 - ✅ `@better-js/result` — explicit success/failure handling.
 - ✅ `@better-js/async` — bounded async utilities.
 - ✅ `@better-js/validation` — runtime data-shape checking.
-- Next: `@better-js/types`, then `@better-js/collections`,
-  `@better-js/datetime`, `@better-js/immutable`, `@better-js/utils`.
+- ✅ `@better-js/types` — reusable type utilities.
+- Next: `@better-js/collections`, then `@better-js/datetime`,
+  `@better-js/immutable`, `@better-js/utils`.
 - A coherent first release rather than a large set of empty packages.
 
 ## Phase 3 — Ecosystem expansion
