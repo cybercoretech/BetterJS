@@ -1,6 +1,6 @@
 {
   "name": "@better-js/types",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Reusable TypeScript types and type-level utilities.",
   "type": "module",
   "license": "MIT",
