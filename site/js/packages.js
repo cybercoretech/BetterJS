@@ -1,0 +1,209 @@
+// BetterJS package data for the site and the asset build.
+// Numbers are from the 0.1.0 release: exports = public names in index.ts,
+// tests = test cases, gz = gzipped dist size in bytes, deps = workspace deps.
+// Examples are copied from each package README.
+
+export const VERSION = "0.1.0";
+
+export const PACKAGES = [
+  {
+    id: "result",
+    part: "BJS-RES-001",
+    line: "result",
+    exports: 18,
+    tests: 23,
+    gz: 1234,
+    deps: [],
+    what: "ok / err instead of throw",
+    blurb:
+      "Explicit success and failure. A function returns a Result, and the type tells the caller it can fail.",
+    example: `import { tryCatch, match } from "@betterjs-dev/result";
+
+const parsed = tryCatch(() => JSON.parse(input));
+// Result<unknown, unknown>
+
+const message = match(parsed, {
+  ok: (value) => \`parsed: \${JSON.stringify(value)}\`,
+  err: (error) => \`invalid JSON: \${String(error)}\`,
+});`,
+  },
+  {
+    id: "validation",
+    part: "BJS-VAL-002",
+    line: "result",
+    exports: 12,
+    tests: 22,
+    gz: 1769,
+    deps: ["result"],
+    what: "runtime shape checks",
+    blurb:
+      "Check unknown data at the edge of your app. parse throws a ValidationError; safeParse hands back a Result.",
+    example: `import { object, string, number, array } from "@betterjs-dev/validation";
+
+const user = object({
+  name: string(),
+  age: number().optional(),
+  tags: array(string()),
+});
+
+const result = user.safeParse(JSON.parse(raw));
+if (result.ok) use(result.value);`,
+  },
+  {
+    id: "datetime",
+    part: "BJS-DTM-003",
+    line: "result",
+    exports: 13,
+    tests: 18,
+    gz: 1684,
+    deps: ["result"],
+    what: "local-time date math",
+    blurb:
+      "Parsing, date math, formatting and durations on plain Date values. Parsing returns a Result.",
+    example: `import { parseIso, addMonths, formatDate } from "@betterjs-dev/datetime";
+
+const parsed = parseIso("2026-12-11");
+if (parsed.ok) {
+  const inAMonth = addMonths(parsed.value, 1);
+  console.log(formatDate(inAMonth, "DD/MM/YYYY"));
+}`,
+  },
+  {
+    id: "types",
+    part: "BJS-TYP-004",
+    line: "types",
+    exports: 18,
+    tests: 16,
+    gz: 74,
+    deps: [],
+    what: "type-level utilities",
+    blurb:
+      "Reusable type helpers: brands, JSON values, non-empty arrays, exactly-one-of. Almost nothing at runtime.",
+    example: `import type { Brand, JsonValue, NonEmptyArray } from "@betterjs-dev/types";
+
+type UserId = Brand<string, "UserId">;
+type Payload = JsonValue;
+type Items = NonEmptyArray<string>;`,
+  },
+  {
+    id: "immutable",
+    part: "BJS-IMM-005",
+    line: "types",
+    exports: 10,
+    tests: 23,
+    gz: 1491,
+    deps: ["types"],
+    what: "structural-sharing updates",
+    blurb: "Update deep data without mutating it. Unchanged branches are shared, not copied.",
+    example: `import { setIn, updateIn, mergeDeep } from "@betterjs-dev/immutable";
+
+const next = setIn(state, ["user", "name"], "Ada");
+const merged = mergeDeep(config, { server: { port: 8080 } });`,
+  },
+  {
+    id: "core",
+    part: "BJS-COR-006",
+    line: "solo",
+    exports: 5,
+    tests: 11,
+    gz: 725,
+    deps: [],
+    what: "error base · typed emitter",
+    blurb:
+      "Shared primitives: a BetterJsError base class with codes, and a small typed event emitter.",
+    example: `import { BetterJsError, createEmitter } from "@betterjs-dev/core";
+
+const changed = createEmitter<string>();
+const off = changed.on((name) => console.log(\`\${name} changed\`));
+changed.emit("config.json");
+off();`,
+  },
+  {
+    id: "utils",
+    part: "BJS-UTL-007",
+    line: "solo",
+    exports: 11,
+    tests: 24,
+    gz: 1697,
+    deps: [],
+    what: "asserts · guards · equality",
+    blurb: "General helpers: invariant, clamp, once, typed entries and deep equality.",
+    example: `import { invariant, clamp, deepEqual } from "@betterjs-dev/utils";
+
+invariant(config, "config is required");
+const progress = clamp(done / total, 0, 1);
+deepEqual({ a: [1, 2] }, { a: [1, 2] }); // true`,
+  },
+  {
+    id: "collections",
+    part: "BJS-COL-008",
+    line: "solo",
+    exports: 14,
+    tests: 27,
+    gz: 1724,
+    deps: [],
+    what: "group · partition · sort",
+    blurb:
+      "Array and record operations with good types: groupBy, partition, sortBy, uniqBy and more.",
+    example: `import { groupBy, partition, sortBy } from "@betterjs-dev/collections";
+
+const byTeam = groupBy(people, (p) => p.team);
+const [admins, rest] = partition(people, (p) => p.admin);
+const ordered = sortBy(people, (p) => p.name);`,
+  },
+  {
+    id: "async",
+    part: "BJS-ASY-009",
+    line: "solo",
+    exports: 13,
+    tests: 30,
+    gz: 2279,
+    deps: [],
+    what: "retry · timeout · limits",
+    blurb: "Bounded async work: retries, timeouts, concurrency limits and abortable sleeps.",
+    example: `import { mapLimit, retry, withTimeout } from "@betterjs-dev/async";
+
+// At most 8 downloads at once
+const pages = await mapLimit(urls, 8, (url) => fetch(url).then((r) => r.text()));
+const response = await retry(() => fetch(url), { attempts: 5, delay: 200 });
+await withTimeout(work(), 5000);`,
+  },
+];
+
+// Lines of the map. Interchanges are real workspace dependencies.
+export const LINES = [
+  { id: "result", name: "Result line", color: "acid", stops: ["result", "validation", "datetime"] },
+  { id: "types", name: "Types line", color: "cyan", stops: ["types", "immutable"] },
+  {
+    id: "solo",
+    name: "Standalone",
+    color: "orange",
+    stops: ["core", "utils", "collections", "async"],
+  },
+];
+
+export const STATS = {
+  packages: PACKAGES.length,
+  exports: PACKAGES.reduce((n, p) => n + p.exports, 0),
+  tests: PACKAGES.reduce((n, p) => n + p.tests, 0),
+  gzipKB: (PACKAGES.reduce((n, p) => n + p.gz, 0) / 1024).toFixed(1),
+  thirdPartyDeps: 0,
+};
+
+// One 24×24 stroke drawing per package. Elements with class "f" are filled.
+export const GLYPH = {
+  result: `<path d="M2.5 12h6l4-5h9M8.5 12l4 5h9"/><circle cx="2.5" cy="12" r="1.6" class="f"/>`,
+  async: `<circle cx="12" cy="12" r="8.5"/><path d="M12 6.5V12l3.5 2.2"/><path d="M20.5 4v4.2h-4.2"/>`,
+  validation: `<path d="M3.5 4.5h17l-6.5 7.5v6l-4 2.2V12z"/>`,
+  types: `<path d="M7.5 6.5 2.5 12l5 5.5M16.5 6.5l5 5.5-5 5.5M9.5 8.5h5M12 8.5v8"/>`,
+  collections: `<rect x="3.5" y="3.5" width="7" height="7"/><rect x="13.5" y="3.5" width="7" height="7"/><rect x="3.5" y="13.5" width="7" height="7"/><rect x="13.5" y="13.5" width="7" height="7" class="f"/>`,
+  datetime: `<rect x="3.5" y="5" width="17" height="15.5"/><path d="M3.5 9.5h17M8 2.8v4.4M16 2.8v4.4"/><rect x="13" y="13" width="3.5" height="3.5" class="f"/>`,
+  immutable: `<path d="M12 2.8l8 4.6v9.2L12 21.2l-8-4.6V7.4z"/><path d="M12 2.8V12m0 0 8-4.6M12 12l-8-4.6M12 12v9.2"/>`,
+  utils: `<circle cx="12" cy="12" r="8.8"/><path d="M7.8 10h8.4M7.8 14h8.4"/>`,
+  core: `<circle cx="12" cy="12" r="2.4" class="f"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-30 12 12)"/>`,
+};
+
+export function glyph(id, { size = 24, stroke = 1.6 } = {}) {
+  const body = GLYPH[id].replaceAll('class="f"', 'fill="currentColor"');
+  return `<svg class="glyph" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="${stroke}" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false">${body}</svg>`;
+}
