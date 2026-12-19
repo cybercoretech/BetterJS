@@ -1,4 +1,5 @@
 import { err, ok, type Result } from "@betterjs-dev/result";
+import type { StandardSchemaV1 } from "./standard-schema.js";
 
 /**
  * One reason a value failed validation.
@@ -35,8 +36,11 @@ declare const validatorType: unique symbol;
  *
  * `parse` throws a {@link ValidationError} on invalid input; `safeParse`
  * returns a `Result` instead. Every method returns a new validator.
+ *
+ * Every validator is also a Standard Schema v1 (`~standard`), so it works in
+ * tools that accept one, such as tRPC, Hono or TanStack Form.
  */
-export interface Validator<T> {
+export interface Validator<T> extends StandardSchemaV1<unknown, T> {
   /** Phantom marker carrying `T` for inference; never set at runtime. */
   readonly [validatorType]?: T;
 
@@ -71,6 +75,9 @@ export interface Validator<T> {
 export type Infer<V> = V extends Validator<infer T> ? T : never;
 
 const FAILED = Symbol("failed");
+
+/** The `vendor` this library reports in Standard Schema results. */
+const VENDOR = "betterjs";
 
 type Check<T> = (
   value: unknown,
@@ -113,6 +120,15 @@ function create<T>(check: Check<T>): Validator<T> {
   };
 
   return {
+    "~standard": {
+      version: 1,
+      vendor: VENDOR,
+      validate(value) {
+        const result = run(value);
+        return result.ok ? { value: result.value } : { issues: result.error };
+      },
+    },
+
     parse(value) {
       const result = run(value);
       if (result.ok) return result.value;
@@ -306,4 +322,61 @@ export function union<const V extends readonly [Validator<unknown>, ...Validator
     issues.push({ path, message: `no union variant matched (${reasons.join("; ")})` });
     return FAILED;
   });
+}
+
+/**
+ * A validator built from any Standard Schema, such as a zod, valibot or
+ * arktype schema. Methods are async because a Standard Schema may validate
+ * asynchronously.
+ */
+export interface StandardValidator<T> {
+  /**
+   * Resolves with the validated value.
+   *
+   * @throws {ValidationError} (as a rejection) when the value is invalid.
+   */
+  parse(value: unknown): Promise<T>;
+
+  /** Resolves with `ok(T)` or `err(ValidationError)`. */
+  safeParse(value: unknown): Promise<Result<T, ValidationError>>;
+}
+
+function toKey(segment: PropertyKey | StandardSchemaV1.PathSegment): string | number {
+  const key = typeof segment === "object" ? segment.key : segment;
+  return typeof key === "number" ? key : String(key);
+}
+
+/**
+ * Wraps a Standard Schema from any library so it returns a `Result` with a
+ * {@link ValidationError}, like the validators in this package.
+ *
+ * @example
+ * import { z } from "zod";
+ * const user = fromStandard(z.object({ name: z.string() }));
+ * const result = await user.safeParse(input); // Result<{ name: string }, ValidationError>
+ */
+export function fromStandard<S extends StandardSchemaV1>(
+  schema: S,
+): StandardValidator<StandardSchemaV1.InferOutput<S>> {
+  type T = StandardSchemaV1.InferOutput<S>;
+  const safeParse = async (value: unknown): Promise<Result<T, ValidationError>> => {
+    const result = await schema["~standard"].validate(value);
+    if (!result.issues) return ok(result.value as T);
+    return err(
+      new ValidationError(
+        result.issues.map((issue) => ({
+          message: issue.message,
+          path: (issue.path ?? []).map(toKey),
+        })),
+      ),
+    );
+  };
+  return {
+    safeParse,
+    async parse(value) {
+      const result = await safeParse(value);
+      if (result.ok) return result.value;
+      throw result.error;
+    },
+  };
 }

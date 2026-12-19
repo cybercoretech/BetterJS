@@ -66,6 +66,29 @@ Every validator has:
 
 `Infer<typeof validator>` extracts the validated type.
 
+## Standard Schema
+
+Every validator implements [Standard Schema](https://standardschema.dev) v1
+(`validator["~standard"]`, vendor `"betterjs"`), so it plugs into tools that
+accept one, such as tRPC, Hono or TanStack Form, with no adapter.
+
+It also works the other way: `fromStandard` wraps a schema from any Standard
+Schema library (zod, valibot, arktype, …) so it returns a `Result` with a
+`ValidationError`, like the validators here.
+
+```ts
+import { fromStandard } from "@betterjs-dev/validation";
+import { z } from "zod";
+
+const user = fromStandard(z.object({ name: z.string() }));
+
+const result = await user.safeParse(input); // Result<{ name: string }, ValidationError>
+const value = await user.parse(input); // or reject with ValidationError
+```
+
+`fromStandard` returns async `parse` and `safeParse`, because a Standard Schema
+may validate asynchronously. Issue paths are reduced to plain keys and indexes.
+
 ## Design notes
 
 - Failures are collected, not just the first one: a `ValidationError` carries
