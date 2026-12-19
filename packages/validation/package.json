@@ -1,6 +1,6 @@
 {
   "name": "@betterjs-dev/validation",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Runtime validation and data-shape checking for TypeScript and JavaScript.",
   "type": "module",
   "license": "MIT",
