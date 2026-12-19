@@ -1,4 +1,4 @@
-# @nothingface1/immutable
+# @betterjs-dev/immutable
 
 Immutable data helpers and patterns for TypeScript and JavaScript. Every
 function returns a new value (or a frozen one) and never changes its input's
@@ -7,7 +7,7 @@ contents.
 ## Install
 
 ```sh
-pnpm add @nothingface1/immutable
+pnpm add @betterjs-dev/immutable
 ```
 
 ## API
@@ -27,7 +27,7 @@ pnpm add @nothingface1/immutable
 ## Usage
 
 ```ts
-import { getIn, mergeDeep, setIn, updateIn } from "@nothingface1/immutable";
+import { getIn, mergeDeep, setIn, updateIn } from "@betterjs-dev/immutable";
 
 const next = setIn(state, ["user", "name"], "Ada");
 const bumped = updateIn(cart, ["items", 0, "qty"], (qty) => (qty as number) + 1);

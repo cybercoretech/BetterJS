@@ -51,8 +51,8 @@ jobs:
           echo "registry: $(npm config get registry)"
           echo "whoami:"
           npm whoami || true
-          echo "org members for better-js:"
-          npm org ls better-js || true
+          echo "org members for betterjs-dev:"
+          npm org ls betterjs-dev || true
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 

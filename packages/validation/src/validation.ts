@@ -1,4 +1,4 @@
-import { err, ok, type Result } from "@nothingface1/result";
+import { err, ok, type Result } from "@betterjs-dev/result";
 
 /**
  * One reason a value failed validation.

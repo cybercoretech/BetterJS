@@ -1,11 +1,11 @@
-# @nothingface1/async
+# @betterjs-dev/async
 
 Async control-flow and promise utilities for TypeScript and JavaScript.
 
 ## Install
 
 ```sh
-pnpm add @nothingface1/async
+pnpm add @betterjs-dev/async
 ```
 
 ## API
@@ -22,7 +22,7 @@ pnpm add @nothingface1/async
 ## Usage
 
 ```ts
-import { mapLimit, retry, sleep, withTimeout, TimeoutError } from "@nothingface1/async";
+import { mapLimit, retry, sleep, withTimeout, TimeoutError } from "@betterjs-dev/async";
 
 // At most 8 downloads at once
 const pages = await mapLimit(urls, 8, (url) => fetch(url).then((r) => r.text()));

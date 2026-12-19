@@ -26,7 +26,7 @@ The project is layered so each layer is useful on its own:
 
 | Layer                | Contents                                       | Rule                                            |
 | -------------------- | ---------------------------------------------- | ----------------------------------------------- |
-| A. Core ecosystem    | The `@nothingface1/*` packages                 | Must stand alone and compose                    |
+| A. Core ecosystem    | The `@betterjs-dev/*` packages                 | Must stand alone and compose                    |
 | B. Developer tooling | Shared config, build, test, release automation | Supports A; never changes A's runtime API       |
 | C. Language/compiler | Isolated experiments                           | Never imported by A until promoted deliberately |
 
@@ -67,7 +67,7 @@ Two kinds of strictness, kept deliberately separate:
 - **Runtime strictness** — behavior users experience when code executes.
 
 TypeScript's static types **do not** validate runtime data. Any package whose
-API promises validation (e.g. `@nothingface1/validation`) must implement runtime
+API promises validation (e.g. `@betterjs-dev/validation`) must implement runtime
 checks explicitly. Untrusted input (JSON, files, network, untyped JS callers)
 enters as `unknown` and is narrowed deliberately.
 
@@ -75,7 +75,7 @@ enters as `unknown` and is narrowed deliberately.
 
 1. Create `packages/<name>/` with `package.json`, `tsconfig.json`, `src/`,
    `README.md`.
-2. Set `name: "@nothingface1/<name>"`, `private` omitted, `exports` pointing at
+2. Set `name: "@betterjs-dev/<name>"`, `private` omitted, `exports` pointing at
    `dist/`.
 3. Follow the `result` package layout: `src/index.ts` re-exports from focused
    modules; tests live beside sources as `*.test.ts`.

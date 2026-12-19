@@ -1,5 +1,5 @@
 {
-  "name": "@nothingface1/async",
+  "name": "@betterjs-dev/async",
   "version": "0.1.0",
   "description": "Async control-flow and promise utilities for TypeScript and JavaScript.",
   "type": "module",

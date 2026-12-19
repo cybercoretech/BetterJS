@@ -1,5 +1,5 @@
 {
-  "name": "@nothingface1/immutable",
+  "name": "@betterjs-dev/immutable",
   "version": "0.1.0",
   "description": "Immutable data helpers and patterns for TypeScript and JavaScript.",
   "type": "module",
@@ -27,7 +27,7 @@
     "lint": "eslint src"
   },
   "dependencies": {
-    "@nothingface1/types": "workspace:*"
+    "@betterjs-dev/types": "workspace:*"
   },
   "devDependencies": {
     "typescript": "^5.7.0",

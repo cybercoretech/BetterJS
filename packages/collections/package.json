@@ -1,5 +1,5 @@
 {
-  "name": "@nothingface1/collections",
+  "name": "@betterjs-dev/collections",
   "version": "0.1.0",
   "description": "Useful collection abstractions and operations for TypeScript and JavaScript.",
   "type": "module",

@@ -1,5 +1,5 @@
 {
-  "name": "@nothingface1/validation",
+  "name": "@betterjs-dev/validation",
   "version": "0.1.0",
   "description": "Runtime validation and data-shape checking for TypeScript and JavaScript.",
   "type": "module",
@@ -27,7 +27,7 @@
     "lint": "eslint src"
   },
   "dependencies": {
-    "@nothingface1/result": "workspace:*"
+    "@betterjs-dev/result": "workspace:*"
   },
   "devDependencies": {
     "typescript": "^5.7.0",

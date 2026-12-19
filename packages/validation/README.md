@@ -1,4 +1,4 @@
-# @nothingface1/validation
+# @betterjs-dev/validation
 
 Runtime validation and data-shape checking for TypeScript and JavaScript.
 
@@ -9,13 +9,13 @@ the same type you declared.
 ## Install
 
 ```sh
-pnpm add @nothingface1/validation
+pnpm add @betterjs-dev/validation
 ```
 
 ## Usage
 
 ```ts
-import { array, number, object, string, union, literal } from "@nothingface1/validation";
+import { array, number, object, string, union, literal } from "@betterjs-dev/validation";
 
 const user = object({
   name: string(),
@@ -73,4 +73,4 @@ Every validator has:
 - No coercion: `number()` rejects `"3"`. Convert deliberately before
   validating.
 - Object schemas drop unknown keys, so the output matches the declared type.
-- `safeParse` returns a `Result` from `@nothingface1/result`.
+- `safeParse` returns a `Result` from `@betterjs-dev/result`.

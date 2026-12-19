@@ -1,4 +1,4 @@
-# @nothingface1/collections
+# @betterjs-dev/collections
 
 Useful collection abstractions and operations for TypeScript and JavaScript.
 
@@ -8,7 +8,7 @@ state, and nothing mutates its input.
 ## Install
 
 ```sh
-pnpm add @nothingface1/collections
+pnpm add @betterjs-dev/collections
 ```
 
 ## API
@@ -32,7 +32,7 @@ pnpm add @nothingface1/collections
 ## Usage
 
 ```ts
-import { groupBy, partition, sortBy, uniqBy } from "@nothingface1/collections";
+import { groupBy, partition, sortBy, uniqBy } from "@betterjs-dev/collections";
 
 const byTeam = groupBy(people, (person) => person.team);
 const [admins, everyoneElse] = partition(people, (person) => person.admin);
