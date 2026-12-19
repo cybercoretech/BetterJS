@@ -4,6 +4,15 @@
   "description": "Shared foundations and common primitives for the BetterJS ecosystem.",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cybercoretech/BetterJS.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/cybercoretech/BetterJS/tree/main/packages/core#readme",
+  "bugs": {
+    "url": "https://github.com/cybercoretech/BetterJS/issues"
+  },
   "sideEffects": false,
   "publishConfig": {
     "access": "public"

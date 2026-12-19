@@ -4,6 +4,15 @@
   "description": "Async control-flow and promise utilities for TypeScript and JavaScript.",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cybercoretech/BetterJS.git",
+    "directory": "packages/async"
+  },
+  "homepage": "https://github.com/cybercoretech/BetterJS/tree/main/packages/async#readme",
+  "bugs": {
+    "url": "https://github.com/cybercoretech/BetterJS/issues"
+  },
   "sideEffects": false,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

@@ -4,6 +4,15 @@
   "description": "Date and time utilities for TypeScript and JavaScript.",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cybercoretech/BetterJS.git",
+    "directory": "packages/datetime"
+  },
+  "homepage": "https://github.com/cybercoretech/BetterJS/tree/main/packages/datetime#readme",
+  "bugs": {
+    "url": "https://github.com/cybercoretech/BetterJS/issues"
+  },
   "sideEffects": false,
   "publishConfig": {
     "access": "public"

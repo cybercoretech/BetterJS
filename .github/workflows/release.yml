@@ -11,6 +11,7 @@ concurrency:
 permissions:
   contents: write
   pull-requests: write
+  id-token: write # npm provenance: signs where each package was built
 
 jobs:
   release:
@@ -34,36 +35,16 @@ jobs:
       - name: Build
         run: pnpm build
 
-      - name: Check npm identity
-        run: |
-          token="${NODE_AUTH_TOKEN:-}"
-          echo "token length: ${#token}"
-          if [ -z "$token" ]; then
-            echo "token is EMPTY"
-          elif [[ "$token" =~ [[:space:]]$ ]]; then
-            echo "WARNING: token ends with whitespace"
-          fi
-          case "$token" in
-            npm_*) echo "token starts with npm_" ;;
-            "") ;;
-            *) echo "WARNING: token has an unexpected prefix" ;;
-          esac
-          echo "registry: $(npm config get registry)"
-          echo "whoami:"
-          npm whoami || true
-          echo "org members for betterjs-dev:"
-          npm org ls betterjs-dev || true
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-
       - name: Create release pull request or publish
-        uses: changesets/action@v1
+        # v2 reads Changesets CLI v3 output, so it pushes tags and creates
+        # GitHub releases after a publish (v1 never did with CLI v3).
+        uses: changesets/action@e50f8bd80b69c52262e90644bd18cb39b6e23a8e # v2.2.0
         with:
-          version: pnpm version-packages
-          publish: pnpm release
-          commit: "chore: release packages"
-          title: "chore: release packages"
+          version-script: pnpm version-packages
+          publish-script: pnpm release
+          commit-message: "chore: release packages"
+          pr-title: "chore: release packages"
+          github-token: ${{ secrets.GITHUB_TOKEN }}
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_CONFIG_PROVENANCE: "true"

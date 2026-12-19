@@ -3,3 +3,6 @@ packages:
 
 allowBuilds:
   esbuild: true
+
+# npm provenance on every publish (needs id-token: write in the release job)
+provenance: true
