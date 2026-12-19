@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BetterJS — the safe path is the default path</title>
+    <meta
+      name="description"
+      content="BetterJS: nine small, strict TypeScript packages for everyday JavaScript. Results instead of throws, runtime validation, bounded async. Zero runtime dependencies."
+    />
+    <meta name="theme-color" content="#0a0c10" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href="https://betterjs.pages.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BetterJS" />
+    <meta property="og:title" content="BetterJS — the safe path is the default path" />
+    <meta
+      property="og:description"
+      content="Nine strict TypeScript packages: Results instead of throws, validation, bounded async. 194 tests, 12.4 KB gzip, zero runtime dependencies."
+    />
+    <meta property="og:url" content="https://betterjs.pages.dev/" />
+    <meta property="og:image" content="https://betterjs.pages.dev/assets/cards/social.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="BetterJS: a rail switch splits one track into an ok track and an err track"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="fonts/jetbrains-mono-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="https://cybercoretech.github.io/kit/chooser.css" />
+    <link rel="stylesheet" href="css/site.css" />
+    <script>
+      window.SITE = { siteLabel: "BETTERJS · SIGNAL YARD" };
+    </script>
+    <style id="cc-mobile-first">
+      @media (max-width: 1024px) {
+        .nav {
+          display: none;
+        }
+        .burger {
+          display: inline-flex;
+        }
+        .bar {
+          gap: 14px;
+        }
+      }
+      @media (max-width: 760px) {
+        .line {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 14px;
+        }
+        .rail-row {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 26px;
+        }
+        .rail-row::before {
+          left: 25px;
+          right: auto;
+          top: 0;
+          bottom: 0;
+          width: 8px;
+          height: auto;
+          margin: 0;
+        }
+        .st {
+          flex-direction: row;
+          align-items: center;
+          gap: 12px;
+          text-align: left;
+          min-height: 56px;
+        }
+        .st .ring {
+          width: 56px;
+          height: 56px;
+          flex: none;
+        }
+        .st span.txt {
+          justify-items: start;
+        }
+        .st small {
+          white-space: normal;
+        }
+        .stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .stats > div:nth-child(n) {
+          border-left: 1px solid var(--line);
+          padding-left: 16px;
+          border-top: 1px solid var(--line);
+        }
+        .stats > div:nth-child(odd) {
+          border-left: 0;
+          padding-left: 0;
+        }
+        .stats > div:nth-child(-n + 2) {
+          border-top: 0;
+        }
+        .stats > div:last-child {
+          grid-column: 1 / -1;
+        }
+        .board-row {
+          grid-template-columns: 34px minmax(0, 1fr);
+          gap: 4px 12px;
+        }
+        .board-row > span:last-child {
+          grid-column: 2;
+        }
+        .board-head > span:last-child {
+          display: none;
+        }
+        .plate {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .plate > div:nth-child(3) {
+          border-left: 0;
+        }
+        .plate > div:nth-child(n + 3) {
+          border-top: 1px solid var(--line);
+        }
+        .route li {
+          padding-left: 0;
+        }
+        .route::before {
+          display: none;
+        }
+        .stop-h {
+          margin-left: 0;
+        }
+        .yard-h {
+          gap: 14px;
+        }
+      }
+      @media (max-width: 420px) {
+        .mark span {
+          font-size: 17px;
+        }
+        .md {
+          font-size: 11px;
+        }
+        .bar {
+          gap: 10px;
+          padding-left: 12px;
+          padding-right: 12px;
+        }
+        .sheet-body {
+          padding: 18px 16px 20px;
+        }
+        .plate-head .ring {
+          width: 60px;
+          height: 60px;
+        }
+      }
+      @media (pointer: coarse) {
+        .footer a,
+        .plate-links a,
+        .note a {
+          min-height: 24px;
+          display: inline-flex;
+          align-items: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="bar">
+      <a class="mark" href="#top" aria-label="BetterJS home">
+        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path class="m-in" d="M2 16H11" />
+          <path class="m-ok" d="M11 16L17 8H30" />
+          <path class="m-err" d="M11 16L17 24H30" />
+          <circle cx="3.5" cy="16" r="3.5" />
+        </svg>
+        <span>BetterJS</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#map">Line map</a>
+        <a href="#start">Quick start</a>
+        <a href="#timetable">Timetable</a>
+        <a href="https://github.com/cybercoretech/BetterJS" target="_blank" rel="noopener"
+          >GitHub ↗<span class="sr"> (opens in a new tab)</span></a
+        >
+      </nav>
+      <span class="spacer"></span>
+      <a
+        class="md"
+        data-cybercore-master-docs
+        href="https://cybercoretech.github.io/cybercore/docs.html"
+        target="_blank"
+        rel="noopener"
+        >MASTER DOCS ↗<span class="sr"> (opens in a new tab)</span></a
+      >
+      <cybercore-theme-chooser compact match=".nav a"></cybercore-theme-chooser>
+      <button
+        class="burger"
+        type="button"
+        aria-expanded="false"
+        aria-controls="drawer"
+        aria-label="Open menu"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <nav class="drawer" id="drawer" aria-label="Site" hidden>
+      <a href="#map">Line map</a>
+      <a href="#start">Quick start</a>
+      <a href="#timetable">Timetable</a>
+      <a href="https://github.com/cybercoretech/BetterJS" target="_blank" rel="noopener"
+        >GitHub ↗<span class="sr"> (opens in a new tab)</span></a
+      >
+      <a href="https://www.npmjs.com/org/betterjs-dev" target="_blank" rel="noopener"
+        >npm ↗<span class="sr"> (opens in a new tab)</span></a
+      >
+    </nav>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-h">
+        <p class="eyebrow">
+          <span class="dot" aria-hidden="true"></span>cybercore / betterjs · <b>0.1.0 on npm</b> · 9
+          packages
+        </p>
+        <h1 id="hero-h">The safe path is the <em>default</em> path.</h1>
+        <p class="lede">
+          Every call in JavaScript runs on two tracks: it works, or it throws. BetterJS puts both
+          tracks in the type, so a failure can't derail the rest of your code without you seeing it.
+        </p>
+        <div class="ctas">
+          <button class="btn primary" type="button" data-copy="pnpm add @betterjs-dev/result">
+            <code>pnpm add @betterjs-dev/result</code
+            ><span class="copied" aria-live="polite"></span>
+          </button>
+          <a class="btn ghost" href="#map">See the line map</a>
+        </div>
+      </section>
+
+      <section class="yard" aria-labelledby="yard-h">
+        <div class="yard-top">
+          <h2 class="yard-h" id="yard-h">
+            <span class="l-ok">ok track</span> <span class="l-err">err track</span>
+          </h2>
+          <div class="switch" role="group" aria-label="Pick the input">
+            <span class="switch-label">input</span>
+            <button type="button" class="sw" data-input='{"n":21}' aria-pressed="true">
+              valid JSON
+            </button>
+            <button type="button" class="sw" data-input='{"n":21' aria-pressed="false">
+              broken JSON
+            </button>
+          </div>
+        </div>
+
+        <svg
+          class="track track-h"
+          viewBox="0 0 1000 260"
+          data-state="ok"
+          role="img"
+          aria-labelledby="track-h-t"
+        >
+          <title id="track-h-t">
+            tryCatch splits the input onto an ok track, which runs through map and match, or an err
+            track, which skips map and goes straight to match.
+          </title>
+          <path class="rail rail-in" d="M20 130H210" />
+          <path class="rail rail-ok" d="M210 130C275 130 275 60 340 60H980" />
+          <path class="rail rail-err" d="M210 130C275 130 275 200 340 200H980" />
+          <circle class="stn" cx="32" cy="130" r="13" />
+          <text x="20" y="100">input</text>
+          <circle class="stn" cx="210" cy="130" r="15" />
+          <text x="210" y="178" text-anchor="middle">tryCatch(…)</text>
+          <text class="lbl" x="350" y="40">OK</text>
+          <text class="lbl" x="350" y="236">ERR</text>
+          <circle class="stn stn-ok" cx="560" cy="60" r="13" />
+          <text x="560" y="32" text-anchor="middle">map(…)</text>
+          <rect class="gap" x="538" y="190" width="44" height="20" />
+          <path class="skipline" d="M540 200h40" />
+          <text class="skip" x="560" y="236" text-anchor="middle">map skipped</text>
+          <circle class="stn stn-ok" cx="800" cy="60" r="13" />
+          <circle class="stn stn-err" cx="800" cy="200" r="13" />
+          <path class="link" d="M800 75V185" />
+          <text x="818" y="136">match(…)</text>
+          <rect class="buffer" x="976" y="48" width="8" height="24" />
+          <rect class="buffer" x="976" y="188" width="8" height="24" />
+          <rect class="train train-ok" x="340" y="52" width="46" height="16">
+            <animate attributeName="x" from="340" to="930" dur="3.6s" repeatCount="indefinite" />
+          </rect>
+          <rect class="train train-err" x="340" y="192" width="46" height="16">
+            <animate attributeName="x" from="340" to="930" dur="2.8s" repeatCount="indefinite" />
+          </rect>
+        </svg>
+
+        <svg
+          class="track track-v"
+          viewBox="0 0 360 520"
+          data-state="ok"
+          role="img"
+          aria-labelledby="track-v-t"
+        >
+          <title id="track-v-t">
+            tryCatch splits the input onto an ok track through map and match, or an err track that
+            skips map.
+          </title>
+          <path class="rail rail-in" d="M180 30V140" />
+          <path class="rail rail-ok" d="M180 140C180 190 90 190 90 240V500" />
+          <path class="rail rail-err" d="M180 140C180 190 270 190 270 240V500" />
+          <circle class="stn" cx="180" cy="42" r="12" />
+          <text x="202" y="48">input</text>
+          <circle class="stn" cx="180" cy="140" r="14" />
+          <text x="202" y="146">tryCatch(…)</text>
+          <text class="lbl" x="104" y="262">OK</text>
+          <text class="lbl" x="284" y="262">ERR</text>
+          <circle class="stn stn-ok" cx="90" cy="330" r="12" />
+          <text x="110" y="336">map(…)</text>
+          <rect class="gap" x="260" y="310" width="20" height="40" />
+          <path class="skipline" d="M270 312v36" />
+          <text class="skip" x="288" y="336">skip</text>
+          <circle class="stn stn-ok" cx="90" cy="450" r="12" />
+          <circle class="stn stn-err" cx="270" cy="450" r="12" />
+          <path class="link" d="M104 450H256" />
+          <text x="180" y="438" text-anchor="middle">match</text>
+          <rect class="train train-ok" x="82" y="240" width="16" height="40">
+            <animate attributeName="y" from="240" to="470" dur="3.2s" repeatCount="indefinite" />
+          </rect>
+          <rect class="train train-err" x="262" y="240" width="16" height="40">
+            <animate attributeName="y" from="240" to="470" dur="2.6s" repeatCount="indefinite" />
+          </rect>
+        </svg>
+
+        <div class="yard-run">
+          <figure class="code-card">
+            <figcaption>
+              <span>demo.ts</span
+              ><span class="muted">runs the real @betterjs-dev/result 0.1.0</span>
+            </figcaption>
+            <pre><code data-hl>const parsed = tryCatch(() =&gt; JSON.parse(input));
+const doubled = map(parsed, (v) =&gt; ({ n: v.n * 2 }));
+
+const message = match(doubled, {
+  ok: (value) =&gt; `parsed: ${JSON.stringify(value)}`,
+  err: (error) =&gt; `invalid JSON: ${error.message}`,
+});</code></pre>
+          </figure>
+          <div class="out" aria-live="polite">
+            <p class="out-h">// output</p>
+            <dl>
+              <dt>input</dt>
+              <dd id="o-input">'{"n":21}'</dd>
+              <dt>track</dt>
+              <dd id="o-track" class="t-ok">ok</dd>
+              <dt>message</dt>
+              <dd id="o-msg">parsed: {"n":42}</dd>
+            </dl>
+            <p class="out-note" id="o-note">
+              No try, no catch, nothing thrown. Both outcomes are in the type.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="BetterJS 0.1.0 in numbers">
+        <div><b data-stat="packages">9</b><span>packages</span></div>
+        <div><b data-stat="exports">114</b><span>public exports</span></div>
+        <div><b data-stat="tests">194</b><span>tests</span></div>
+        <div>
+          <b><span data-stat="gzipKB">12.4</span><small>KB</small></b
+          ><span>gzip, all nine</span>
+        </div>
+        <div><b>0</b><span>runtime dependencies</span></div>
+      </section>
+
+      <section class="section" id="map" aria-labelledby="map-h">
+        <p class="kick">// 01 · the line map</p>
+        <h2 id="map-h">9 packages. 3 lines.</h2>
+        <p class="sub">
+          Each station is a package you can install on its own. Pick one to read its spec plate.
+        </p>
+        <div class="lines" id="lines"></div>
+        <p class="note">
+          <b aria-hidden="true">⇄</b> Interchanges are real dependencies: validation and datetime
+          ride the Result line, immutable rides the Types line. Everything else stands alone, and
+          nothing depends on third-party code at runtime.
+        </p>
+      </section>
+
+      <section class="section" id="start" aria-labelledby="start-h">
+        <p class="kick">// 02 · quick start</p>
+        <h2 id="start-h">Three stops to a safer call.</h2>
+        <ol class="route">
+          <li>
+            <p class="stop-h"><span>01</span> Install what you need</p>
+            <p>Every package is separate and ESM-only. Node 20 or newer.</p>
+            <figure class="code-card">
+              <figcaption>
+                <span>terminal</span
+                ><button
+                  class="copy"
+                  type="button"
+                  data-copy="pnpm add @betterjs-dev/result @betterjs-dev/validation"
+                >
+                  copy<span class="sr"> install command</span>
+                </button>
+              </figcaption>
+              <pre><code data-hl="sh">pnpm add @betterjs-dev/result @betterjs-dev/validation
+# or: npm install @betterjs-dev/result @betterjs-dev/validation</code></pre>
+            </figure>
+          </li>
+          <li>
+            <p class="stop-h"><span>02</span> Return a Result instead of throwing</p>
+            <p>
+              The caller sees both tracks in the type and has to handle the error to get the value.
+            </p>
+            <figure class="code-card">
+              <figcaption><span>config.ts</span></figcaption>
+              <pre><code data-hl>import { ok, err, type Result } from "@betterjs-dev/result";
+
+function readPort(raw: string): Result&lt;number, string&gt; {
+  const port = Number(raw);
+  return Number.isInteger(port) ? ok(port) : err(`bad port: ${raw}`);
+}</code></pre>
+            </figure>
+          </li>
+          <li>
+            <p class="stop-h"><span>03</span> Check data at the edge</p>
+            <p>
+              <code>safeParse</code> hands back the same Result, so validation joins the Result
+              line.
+            </p>
+            <figure class="code-card">
+              <figcaption><span>user.ts</span></figcaption>
+              <pre><code data-hl>import { object, string, array } from "@betterjs-dev/validation";
+
+const user = object({ name: string(), tags: array(string()) });
+
+const result = user.safeParse(JSON.parse(raw));
+if (!result.ok) {
+  for (const issue of result.error.issues) {
+    console.log(issue.path.join("."), issue.message);
+  }
+}</code></pre>
+            </figure>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" id="timetable" aria-labelledby="tt-h">
+        <p class="kick">// 03 · timetable</p>
+        <h2 id="tt-h">Where the line goes next.</h2>
+        <div class="board" role="table" aria-label="BetterJS roadmap">
+          <div class="board-row board-head" role="row">
+            <span role="columnheader">phase</span><span role="columnheader">service</span
+            ><span role="columnheader">status</span>
+          </div>
+          <div class="board-row" role="row">
+            <span role="cell">01</span
+            ><span role="cell">Foundation: monorepo, strict TypeScript, CI</span
+            ><span role="cell" class="s-done">departed</span>
+          </div>
+          <div class="board-row" role="row">
+            <span role="cell">02</span><span role="cell">Core ecosystem: all 9 packages on npm</span
+            ><span role="cell" class="s-now">boarding · 9/9</span>
+          </div>
+          <div class="board-row" role="row">
+            <span role="cell">03</span><span role="cell">Ecosystem expansion, from real usage</span
+            ><span role="cell" class="s-next">next</span>
+          </div>
+          <div class="board-row" role="row">
+            <span role="cell">04</span><span role="cell">Developer toolchain</span
+            ><span role="cell" class="s-later">scheduled</span>
+          </div>
+          <div class="board-row" role="row">
+            <span role="cell">05</span><span role="cell">Compiler exploration</span
+            ><span role="cell" class="s-research">research only</span>
+          </div>
+          <div class="board-row" role="row">
+            <span role="cell">06</span><span role="cell">Language exploration</span
+            ><span role="cell" class="s-research">research only</span>
+          </div>
+          <div class="board-row" role="row">
+            <span role="cell">07</span><span role="cell">Public ecosystem maturity</span
+            ><span role="cell" class="s-later">scheduled</span>
+          </div>
+        </div>
+        <p class="note">
+          <b aria-hidden="true">!</b> The language layer is research only. Nothing is implemented
+          and nothing is promised; the packages above are what ships today.
+          <a
+            href="https://github.com/cybercoretech/BetterJS/blob/main/ROADMAP.md"
+            target="_blank"
+            rel="noopener"
+            >Full roadmap ↗<span class="sr"> (opens in a new tab)</span></a
+          >
+        </p>
+      </section>
+    </main>
+
+    <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+      <div class="sheet-bar">
+        <span id="sheet-part">BJS-RES-001</span
+        ><button class="sheet-close" type="button" aria-label="Close spec plate">✕</button>
+      </div>
+      <div class="sheet-body" id="sheet-body"></div>
+    </dialog>
+
+    <section class="cc-contact-band" aria-label="Contact Cybercore Tech">
+      <cybercore-contact repo="BetterJS"
+        ><a href="mailto:dev@cybercoretech.net">dev@cybercoretech.net</a></cybercore-contact
+      >
+    </section>
+    <footer class="footer">
+      <span>Copyright (c) 2026 Cybercore Tech · MIT licence</span>
+      <a href="https://github.com/cybercoretech/BetterJS" target="_blank" rel="noopener"
+        >source ↗<span class="sr"> (opens in a new tab)</span></a
+      >
+      <a href="https://www.npmjs.com/org/betterjs-dev" target="_blank" rel="noopener"
+        >npm ↗<span class="sr"> (opens in a new tab)</span></a
+      >
+    </footer>
+
+    <script type="module" src="https://cybercoretech.github.io/kit/chooser.js"></script>
+    <script type="module" src="https://cybercoretech.github.io/kit/contact.js"></script>
+    <script type="module" src="js/site.js"></script>
+  </body>
+</html>
