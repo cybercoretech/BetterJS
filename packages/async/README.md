@@ -10,14 +10,17 @@ pnpm add @betterjs-dev/async
 
 ## API
 
-| Function                                  | Purpose                                                |
-| ----------------------------------------- | ------------------------------------------------------ |
-| `sleep(ms, { signal? })`                  | Wait, optionally abortable                             |
-| `deferred<T>()`                           | A promise with outside `resolve` / `reject`            |
-| `withTimeout(promise, ms, { signal? })`   | Stop waiting after `ms`, rejecting with `TimeoutError` |
-| `retry(fn, options?)`                     | Retry with exponential backoff                         |
-| `createSemaphore(limit)`                  | Cap how many tasks run at once                         |
-| `mapLimit(items, limit, fn, { signal? })` | `Promise.all` with bounded concurrency                 |
+| Function                                   | Purpose                                                |
+| ------------------------------------------ | ------------------------------------------------------ |
+| `sleep(ms, { signal? })`                   | Wait, optionally abortable                             |
+| `deferred<T>()`                            | A promise with outside `resolve` / `reject`            |
+| `withTimeout(promise, ms, { signal? })`    | Stop waiting after `ms`, rejecting with `TimeoutError` |
+| `retry(fn, options?)`                      | Retry with exponential backoff                         |
+| `createSemaphore(limit)`                   | Cap how many tasks run at once                         |
+| `mapLimit(items, limit, fn, { signal? })`  | `Promise.all` with bounded concurrency                 |
+| `safeRetry(fn, options?)`                  | `retry`, returning `Result<T, unknown>`                |
+| `safeWithTimeout(promise, ms, options?)`   | `withTimeout`, returning `Result<T, unknown>`          |
+| `safeMapLimit(items, limit, fn, options?)` | `mapLimit`, returning `Result<U[], unknown>`           |
 
 ## Usage
 
@@ -43,6 +46,26 @@ try {
 await sleep(250, { signal: controller.signal });
 ```
 
+## Results instead of throws
+
+The `safe*` versions never throw and never reject: every failure comes back as
+an `err` from [`@betterjs-dev/result`](../result), so a whole pipeline can run
+without `try` / `catch`.
+
+```ts
+import { safeRetry, safeWithTimeout, TimeoutError } from "@betterjs-dev/async";
+
+const response = await safeRetry(() => fetch(url), { attempts: 3 });
+if (!response.ok) {
+  console.error("gave up:", response.error);
+}
+
+const page = await safeWithTimeout(fetch(url), 5000);
+if (!page.ok && page.error instanceof TimeoutError) {
+  // took too long
+}
+```
+
 ## Design notes
 
 - `withTimeout` stops waiting; it does not cancel the underlying operation.
@@ -53,3 +76,5 @@ await sleep(250, { signal: controller.signal });
   failure; already-running items finish.
 - Invalid arguments (negative durations, non-positive limits) throw
   `RangeError` rather than silently coercing.
+- `safe*` functions also return invalid arguments (such as `attempts: 0`) as
+  `err(RangeError)` instead of throwing, so they keep the never-throws promise.

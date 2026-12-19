@@ -35,6 +35,9 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint src"
   },
+  "dependencies": {
+    "@betterjs-dev/result": "workspace:*"
+  },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "typescript": "^5.7.0",
