@@ -1,16 +1,16 @@
-# @nothingface1/core
+# @betterjs-dev/core
 
 Shared foundations and common primitives for the BetterJS ecosystem.
 
 **Admission criterion:** `core` holds low-level runtime primitives that other
-`@nothingface1` packages build on. It is **not** an umbrella that re-exports the
+`@betterjs-dev` packages build on. It is **not** an umbrella that re-exports the
 other packages, and it is not a dumping ground for helpers that belong in
 `utils`, `types`, `result` or a focused package.
 
 ## Install
 
 ```sh
-pnpm add @nothingface1/core
+pnpm add @betterjs-dev/core
 ```
 
 ## API
@@ -23,7 +23,7 @@ pnpm add @nothingface1/core
 ## Usage
 
 ```ts
-import { BetterJsError, createEmitter } from "@nothingface1/core";
+import { BetterJsError, createEmitter } from "@betterjs-dev/core";
 
 class TimeoutError extends BetterJsError {
   constructor(ms: number) {

@@ -1,5 +1,5 @@
 {
-  "name": "@nothingface1/types",
+  "name": "@betterjs-dev/types",
   "version": "0.1.0",
   "description": "Reusable TypeScript types and type-level utilities.",
   "type": "module",

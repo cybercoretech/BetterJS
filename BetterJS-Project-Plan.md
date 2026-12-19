@@ -78,15 +78,15 @@ The initial product is a family of focused, composable packages. The proposed pa
 
 | Package | Intended responsibility |
 |---|---|
-| `@nothingface1/core` | Shared foundations and common primitives |
-| `@nothingface1/result` | Explicit success/failure result handling |
-| `@nothingface1/types` | Reusable TypeScript types and type-level utilities |
-| `@nothingface1/async` | Async control-flow and promise-related utilities |
-| `@nothingface1/immutable` | Immutable data helpers and patterns |
-| `@nothingface1/validation` | Runtime validation and data-shape checking |
-| `@nothingface1/datetime` | Date and time utilities |
-| `@nothingface1/collections` | Useful collection abstractions and operations |
-| `@nothingface1/utils` | Carefully selected general-purpose utilities |
+| `@betterjs-dev/core` | Shared foundations and common primitives |
+| `@betterjs-dev/result` | Explicit success/failure result handling |
+| `@betterjs-dev/types` | Reusable TypeScript types and type-level utilities |
+| `@betterjs-dev/async` | Async control-flow and promise-related utilities |
+| `@betterjs-dev/immutable` | Immutable data helpers and patterns |
+| `@betterjs-dev/validation` | Runtime validation and data-shape checking |
+| `@betterjs-dev/datetime` | Date and time utilities |
+| `@betterjs-dev/collections` | Useful collection abstractions and operations |
+| `@betterjs-dev/utils` | Carefully selected general-purpose utilities |
 
 These are the proposed initial package boundaries, not a requirement to implement every package before the first useful release. Keep packages focused and avoid creating a package merely to house a couple of unrelated helpers.
 
@@ -401,15 +401,15 @@ The first implementation should establish a sound repository, not rush into a la
 
 Create package scaffolding for the proposed package family as needed:
 
-- [ ] `@nothingface1/core`
-- [ ] `@nothingface1/result`
-- [ ] `@nothingface1/types`
-- [ ] `@nothingface1/async`
-- [ ] `@nothingface1/immutable`
-- [ ] `@nothingface1/validation`
-- [ ] `@nothingface1/datetime`
-- [ ] `@nothingface1/collections`
-- [ ] `@nothingface1/utils`
+- [ ] `@betterjs-dev/core`
+- [ ] `@betterjs-dev/result`
+- [ ] `@betterjs-dev/types`
+- [ ] `@betterjs-dev/async`
+- [ ] `@betterjs-dev/immutable`
+- [ ] `@betterjs-dev/validation`
+- [ ] `@betterjs-dev/datetime`
+- [ ] `@betterjs-dev/collections`
+- [ ] `@betterjs-dev/utils`
 
 For each package that is created:
 

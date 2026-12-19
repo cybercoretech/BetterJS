@@ -1,4 +1,4 @@
-# @nothingface1/result
+# @betterjs-dev/result
 
 ## 0.1.0
 

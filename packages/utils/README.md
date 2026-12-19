@@ -1,4 +1,4 @@
-# @nothingface1/utils
+# @betterjs-dev/utils
 
 Carefully selected general-purpose utilities for TypeScript and JavaScript.
 
@@ -10,7 +10,7 @@ not a dumping ground.
 ## Install
 
 ```sh
-pnpm add @nothingface1/utils
+pnpm add @betterjs-dev/utils
 ```
 
 ## API
@@ -32,7 +32,7 @@ pnpm add @nothingface1/utils
 ## Usage
 
 ```ts
-import { clamp, deepEqual, invariant, once, typedEntries } from "@nothingface1/utils";
+import { clamp, deepEqual, invariant, once, typedEntries } from "@betterjs-dev/utils";
 
 invariant(config, "config is required");
 

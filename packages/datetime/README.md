@@ -1,4 +1,4 @@
-# @nothingface1/datetime
+# @betterjs-dev/datetime
 
 Date and time utilities for TypeScript and JavaScript. Pure functions over the
 native `Date`: nothing mutates its input.
@@ -6,7 +6,7 @@ native `Date`: nothing mutates its input.
 ## Install
 
 ```sh
-pnpm add @nothingface1/datetime
+pnpm add @betterjs-dev/datetime
 ```
 
 ## API
@@ -34,7 +34,7 @@ import {
   formatDate,
   formatDuration,
   parseIso,
-} from "@nothingface1/datetime";
+} from "@betterjs-dev/datetime";
 
 const parsed = parseIso("2026-12-11");
 if (parsed.ok) {
@@ -50,7 +50,7 @@ console.log(formatDuration(Date.now() - startedAt)); // "2m 14s"
 
 - All calendar functions use **local time**; `parseIso` follows the `Date`
   constructor's ISO rules (a date-only string is UTC midnight).
-- `parseIso` returns a `Result` (from `@nothingface1/result`) rather than throwing,
+- `parseIso` returns a `Result` (from `@betterjs-dev/result`) rather than throwing,
   so callers decide what an invalid date means.
 - `addMonths` clamps: Jan 31 + 1 month is Feb 28 (or 29 in a leap year).
 - `formatDuration` throws `RangeError` for negative or non-finite spans.
