@@ -1,6 +1,6 @@
 {
   "name": "@betterjs-dev/utils",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Carefully selected general-purpose utilities for TypeScript and JavaScript.",
   "type": "module",
   "license": "MIT",
