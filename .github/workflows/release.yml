@@ -11,7 +11,7 @@ concurrency:
 permissions:
   contents: write
   pull-requests: write
-  id-token: write # npm provenance: signs where each package was built
+  id-token: write # npm Trusted Publishing + provenance
 
 jobs:
   release:
@@ -45,6 +45,8 @@ jobs:
           commit-message: "chore: release packages"
           pr-title: "chore: release packages"
           github-token: ${{ secrets.GITHUB_TOKEN }}
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NPM_CONFIG_PROVENANCE: "true"
+        # npm Trusted Publishing: pnpm swaps the job's GitHub identity
+        # (id-token: write) for a short-lived npm token, so no NPM_TOKEN is
+        # stored. Provenance is attached automatically.
+        # Each package needs a trusted publisher on npmjs.com:
+        # cybercoretech / BetterJS / release.yml.
