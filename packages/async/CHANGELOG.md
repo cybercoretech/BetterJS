@@ -1,5 +1,11 @@
 # @betterjs-dev/async
 
+## 0.2.0
+
+### Minor Changes
+
+- 0c3de85: Add `safeRetry`, `safeWithTimeout` and `safeMapLimit`: the same behaviour as `retry`, `withTimeout` and `mapLimit`, but they return a `Result` from `@betterjs-dev/result` and never throw or reject. Every failure, including invalid arguments, comes back as `err`. `@betterjs-dev/async` now depends on `@betterjs-dev/result`.
+
 ## 0.1.1
 
 ### Patch Changes
