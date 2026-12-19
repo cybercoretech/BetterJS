@@ -41,12 +41,6 @@ right to build bigger things later.
 | `@betterjs-dev/immutable`   | ✅ Available | Immutable updates with structural sharing              |
 | `@betterjs-dev/utils`       | ✅ Available | General-purpose helpers: assertions, guards, equality  |
 | `@betterjs-dev/core`        | ✅ Available | Shared primitives: error base, typed emitter           |
-| `@betterjs-dev/types`       | 🚧 Planned   | Reusable TypeScript types and type-level utilities     |
-| `@betterjs-dev/immutable`   | 🚧 Planned   | Immutable data helpers and patterns                    |
-| `@betterjs-dev/validation`  | 🚧 Planned   | Runtime validation and data-shape checking             |
-| `@betterjs-dev/datetime`    | 🚧 Planned   | Date and time utilities                                |
-| `@betterjs-dev/collections` | 🚧 Planned   | Collection abstractions and operations                 |
-| `@betterjs-dev/utils`       | 🚧 Planned   | Carefully selected general-purpose utilities           |
 
 > 🧭 The package list is a direction, not a promise. Packages ship when they are
 > genuinely useful and meet the project's quality bar.
