@@ -83,7 +83,12 @@ $$("[data-stat]").forEach((el) => {
 });
 
 // ── line map ──
-const INTERCHANGE = { validation: "result", datetime: "result", immutable: "types" };
+const INTERCHANGE = {
+  validation: "result",
+  datetime: "result",
+  async: "result",
+  immutable: "types",
+};
 $("#lines").innerHTML = LINES.map(
   (l) => `
   <div class="line" data-line="${l.id}">
@@ -112,7 +117,7 @@ function openSheet(id) {
   $("#sheet-body").innerHTML = `
     <div class="plate-head">
       <span class="ring">${glyph(p.id, { size: 32, stroke: 1.8 })}</span>
-      <div><h3 id="sheet-title">${p.id}</h3><p>${pkg} · 0.1.0</p></div>
+      <div><h3 id="sheet-title">${p.id}</h3><p>${pkg} · ${p.version}</p></div>
     </div>
     <p class="plate-blurb">${esc(p.blurb)}</p>
     <dl class="plate">
