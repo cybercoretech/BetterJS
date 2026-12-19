@@ -252,7 +252,7 @@
           l = lineOf(id);
         root.innerHTML = `<div class="card pkg" style="--c:var(--${l.color})">${lock}<div class="part">${p.part} · ${l.name.toUpperCase()}</div>
     <div class="ring">${glyph(id, { size: 92, stroke: 1.6 })}</div>
-    <div class="name">${id}</div><div class="scope">@betterjs-dev/${id}@${VERSION}</div><div class="what">${p.what}</div>
+    <div class="name">${id}</div><div class="scope">@betterjs-dev/${id}@${p.version}</div><div class="what">${p.what}</div>
     <dl class="plate">
       <div><dt>exports</dt><dd>${p.exports}</dd></div>
       <div><dt>tests</dt><dd>${p.tests}</dd></div>

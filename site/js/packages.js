@@ -1,13 +1,16 @@
 // BetterJS package data for the site and the asset build.
-// Numbers are from the 0.1.0 release: exports = public names in index.ts,
-// tests = test cases, gz = gzipped dist size in bytes, deps = workspace deps.
+// Numbers are from each package's latest release (version): exports = public
+// names in index.ts, tests = test cases, gz = gzipped dist size in bytes,
+// deps = workspace deps.
 // Examples are copied from each package README.
 
-export const VERSION = "0.1.0";
+// Newest release across the packages, for the social card.
+export const VERSION = "0.2.0";
 
 export const PACKAGES = [
   {
     id: "result",
+    version: "0.1.1",
     part: "BJS-RES-001",
     line: "result",
     exports: 18,
@@ -29,16 +32,17 @@ const message = match(parsed, {
   },
   {
     id: "validation",
+    version: "0.2.0",
     part: "BJS-VAL-002",
     line: "result",
-    exports: 12,
-    tests: 22,
-    gz: 1769,
+    exports: 15,
+    tests: 34,
+    gz: 2337,
     deps: ["result"],
     what: "runtime shape checks",
     blurb:
-      "Check unknown data at the edge of your app. parse throws a ValidationError; safeParse hands back a Result.",
-    example: `import { object, string, number, array } from "@betterjs-dev/validation";
+      "Check unknown data at the edge of your app. safeParse hands back a Result, and every validator speaks Standard Schema, both ways.",
+    example: `import { object, string, number, array, fromStandard } from "@betterjs-dev/validation";
 
 const user = object({
   name: string(),
@@ -47,10 +51,15 @@ const user = object({
 });
 
 const result = user.safeParse(JSON.parse(raw));
-if (result.ok) use(result.value);`,
+if (result.ok) use(result.value);
+
+// Standard Schema, both ways: works in tRPC or Hono, and wraps zod or valibot
+const fromZod = fromStandard(z.object({ name: z.string() }));
+const checked = await fromZod.safeParse(input); // Result<{ name: string }, ValidationError>`,
   },
   {
     id: "datetime",
+    version: "0.1.1",
     part: "BJS-DTM-003",
     line: "result",
     exports: 13,
@@ -70,6 +79,7 @@ if (parsed.ok) {
   },
   {
     id: "types",
+    version: "0.1.1",
     part: "BJS-TYP-004",
     line: "types",
     exports: 18,
@@ -87,6 +97,7 @@ type Items = NonEmptyArray<string>;`,
   },
   {
     id: "immutable",
+    version: "0.1.1",
     part: "BJS-IMM-005",
     line: "types",
     exports: 10,
@@ -102,6 +113,7 @@ const merged = mergeDeep(config, { server: { port: 8080 } });`,
   },
   {
     id: "core",
+    version: "0.1.1",
     part: "BJS-COR-006",
     line: "solo",
     exports: 5,
@@ -120,6 +132,7 @@ off();`,
   },
   {
     id: "utils",
+    version: "0.1.1",
     part: "BJS-UTL-007",
     line: "solo",
     exports: 11,
@@ -136,6 +149,7 @@ deepEqual({ a: [1, 2] }, { a: [1, 2] }); // true`,
   },
   {
     id: "collections",
+    version: "0.1.1",
     part: "BJS-COL-008",
     line: "solo",
     exports: 14,
@@ -153,32 +167,42 @@ const ordered = sortBy(people, (p) => p.name);`,
   },
   {
     id: "async",
+    version: "0.2.0",
     part: "BJS-ASY-009",
-    line: "solo",
-    exports: 13,
-    tests: 30,
-    gz: 2279,
-    deps: [],
+    line: "result",
+    exports: 16,
+    tests: 43,
+    gz: 2721,
+    deps: ["result"],
     what: "retry · timeout · limits",
-    blurb: "Bounded async work: retries, timeouts, concurrency limits and abortable sleeps.",
-    example: `import { mapLimit, retry, withTimeout } from "@betterjs-dev/async";
+    blurb:
+      "Bounded async work: retries, timeouts, concurrency limits and abortable sleeps. The safe* versions return a Result instead of throwing.",
+    example: `import { mapLimit, retry, safeWithTimeout, TimeoutError } from "@betterjs-dev/async";
 
 // At most 8 downloads at once
 const pages = await mapLimit(urls, 8, (url) => fetch(url).then((r) => r.text()));
 const response = await retry(() => fetch(url), { attempts: 5, delay: 200 });
-await withTimeout(work(), 5000);`,
+
+// safe* never throws: a timeout comes back on the err track
+const page = await safeWithTimeout(fetch(url), 5000);
+if (!page.ok && page.error instanceof TimeoutError) console.log("too slow");`,
   },
 ];
 
 // Lines of the map. Interchanges are real workspace dependencies.
 export const LINES = [
-  { id: "result", name: "Result line", color: "acid", stops: ["result", "validation", "datetime"] },
+  {
+    id: "result",
+    name: "Result line",
+    color: "acid",
+    stops: ["result", "validation", "datetime", "async"],
+  },
   { id: "types", name: "Types line", color: "cyan", stops: ["types", "immutable"] },
   {
     id: "solo",
     name: "Standalone",
     color: "orange",
-    stops: ["core", "utils", "collections", "async"],
+    stops: ["core", "utils", "collections"],
   },
 ];
 
