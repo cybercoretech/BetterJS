@@ -4,6 +4,15 @@
   "description": "Immutable data helpers and patterns for TypeScript and JavaScript.",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cybercoretech/BetterJS.git",
+    "directory": "packages/immutable"
+  },
+  "homepage": "https://github.com/cybercoretech/BetterJS/tree/main/packages/immutable#readme",
+  "bugs": {
+    "url": "https://github.com/cybercoretech/BetterJS/issues"
+  },
   "sideEffects": false,
   "publishConfig": {
     "access": "public"
