@@ -293,7 +293,7 @@ function onThisPage(pkg) {
         .map((e) => `<li><a href="#${escAttr(e.anchor)}">${escText(e.name)}</a></li>`)
         .join("")}</ul></li>`,
   );
-  return `<details class="api-onpage" open><summary>On this page <span>${pkg.exportCount}</span></summary><ul>${groups.join("")}</ul></details>`;
+  return `<details class="api-onpage"><summary>On this page <span>${pkg.exportCount}</span></summary><ul>${groups.join("")}</ul></details>`;
 }
 
 /** The page for one package. */
