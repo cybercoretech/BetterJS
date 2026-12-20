@@ -10,6 +10,10 @@ Private tooling (not published). Generates the docs on the website:
   `examples/recipes/src/compare/`; the other libraries' code and every claim
   about them live in `src/compare.js`, each claim with a link to its source.
   Re-check those claims against their docs before changing `CHECKED_ON`.
+- `site/docs/migrate/`: the migration guides (from try/catch, from zod). Their
+  content is in `src/migrate.js`; every step's BetterJS code is a tested file in
+  `examples/recipes/src/migrate/`. The try/catch "before" files are tested to
+  behave like the "after" files; zod's code follows zod's docs and isn't run.
 - `site/play/`: the playground. The page, `sucrase.js` (sucrase's TypeScript
   transform built for the browser with esbuild) and `packages.js` (every
   package's `dist/` as one module source each). The starters are the tested
@@ -29,7 +33,8 @@ Both commands also fail when:
 - a recipe has no test, or is missing from `examples/recipes/recipes.json`,
 - a playground starter is missing from `"play"` in that file, or the reverse, or
 - `site/js/packages.js` disagrees with the code about a package's export
-  count or version (the landing page shows those numbers).
+  count, version or size (`gz` and `GZ_ALL`: minified + gzipped, measured by
+  `src/sizes.js` the way bundlejs does, so they match the README badges).
 
 So after changing a doc comment, an export, a version or a recipe: run
 `pnpm docs:build` and commit `site/docs/` and `site/play/` (and `site/js/packages.js` if it
@@ -54,6 +59,8 @@ name it imports from `@betterjs-dev/*` to its API entry, and shows the test.
 | `src/pages.js`   | Page templates (index + one per package), link checker   |
 | `src/recipes.js` | Recipe parsing and pages (index + one per recipe)        |
 | `src/compare.js` | Comparison content (claims + sources) and page           |
+| `src/migrate.js` | Migration guides content and pages                       |
+| `src/sizes.js`   | Minified + gzipped package sizes                         |
 | `src/play.js`    | Playground page, browser builds of sucrase + packages    |
 | `src/cli.js`     | Runs TypeDoc, checks, writes or compares the pages       |
 

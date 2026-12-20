@@ -90,10 +90,10 @@ function openSheet(id) {
     <dl class="plate">
       <div><dt>exports</dt><dd>${p.exports}</dd></div>
       <div><dt>tests</dt><dd>${p.tests}</dd></div>
-      <div><dt>gzip</dt><dd>${(p.gz / 1024).toFixed(1)}<small>KB</small></dd></div>
+      <div><dt>gzip</dt><dd>${p.gz ? `${(p.gz / 1024).toFixed(1)}<small>KB</small>` : "0<small>bytes</small>"}</dd></div>
       <div><dt>depends on</dt><dd>${p.deps.length ? p.deps.join(", ") : "nothing"}</dd></div>
     </dl>
-    <div class="gzbar" style="--w:${Math.max(2, (p.gz / maxGz) * 100).toFixed(1)}%"><span>${p.gz.toLocaleString("en")} bytes gzip · biggest package is ${maxGz.toLocaleString("en")}</span><i></i></div>
+    <div class="gzbar" style="--w:${Math.max(2, (p.gz / maxGz) * 100).toFixed(1)}%"><span>${p.gz.toLocaleString("en")} bytes min + gzip · biggest package is ${maxGz.toLocaleString("en")}</span><i></i></div>
     <figure class="code-card"><figcaption><span>terminal</span><button class="copy" type="button" data-copy="pnpm add ${pkg}">copy<span class="sr"> install command</span></button></figcaption>
       <pre><code data-hl="sh">pnpm add ${pkg}</code></pre></figure>
     <figure class="code-card"><figcaption><span>example.ts</span><span class="muted">from the README</span></figcaption>

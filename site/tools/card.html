@@ -246,7 +246,7 @@
       <text x="440" y="54" font-family="JetBrains Mono" font-weight="700" font-size="18" fill="var(--acid)">ok</text>
       <text x="440" y="92" font-family="JetBrains Mono" font-weight="700" font-size="18" fill="var(--pink)">err</text>
     </svg>
-    <div class="facts"><span><b>${STATS.packages}</b> packages</span><span><b>${STATS.tests}</b> tests</span><span><b>${STATS.gzipKB} KB</b> gzip</span><span><b>0</b> runtime deps</span><span>@betterjs-dev · ${VERSION}</span></div></div>`;
+    <div class="facts"><span><b>${STATS.packages}</b> packages</span><span><b>${STATS.tests}</b> tests</span><span><b>${STATS.gzipKB} KB</b> min + gzip</span><span><b>0</b> runtime deps</span><span>@betterjs-dev · ${VERSION}</span></div></div>`;
       } else if (kind === "pkg") {
         const p = P[id],
           l = lineOf(id);
@@ -256,7 +256,7 @@
     <dl class="plate">
       <div><dt>exports</dt><dd>${p.exports}</dd></div>
       <div><dt>tests</dt><dd>${p.tests}</dd></div>
-      <div><dt>gzip</dt><dd>${(p.gz / 1024).toFixed(1)}<small>KB</small></dd></div>
+      <div><dt>gzip</dt><dd>${p.gz ? `${(p.gz / 1024).toFixed(1)}<small>KB</small>` : "0<small>bytes</small>"}</dd></div>
       <div><dt>depends on</dt><dd>${p.deps.length ? p.deps.join(", ") : "nothing"}</dd></div>
       <div><dt>licence</dt><dd>MIT</dd></div>
     </dl></div>`;

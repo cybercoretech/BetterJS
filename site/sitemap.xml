@@ -96,4 +96,16 @@
     <loc>https://betterjs.pages.dev/play/</loc>
     <lastmod>2026-12-19</lastmod>
   </url>
+  <url>
+    <loc>https://betterjs.pages.dev/docs/migrate/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://betterjs.pages.dev/docs/migrate/try-catch/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://betterjs.pages.dev/docs/migrate/zod/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
 </urlset>

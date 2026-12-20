@@ -1,7 +1,8 @@
 // BetterJS package data for the site and the asset build.
 // Numbers are from each package's latest release (version): exports = public
-// names in index.ts, tests = test cases, gz = gzipped dist size in bytes,
-// deps = workspace deps.
+// names in index.ts, tests = test cases, gz = minified + gzipped bytes (dist
+// bundled with its @betterjs-dev deps, as bundlejs measures), deps = workspace
+// deps. `pnpm docs:build` fails when exports, version or gz drift from the code.
 // Examples are copied from each package README.
 
 // Newest release across the packages, for the social card.
@@ -15,7 +16,7 @@ export const PACKAGES = [
     line: "result",
     exports: 17,
     tests: 23,
-    gz: 1234,
+    gz: 367,
     deps: [],
     what: "ok / err instead of throw",
     blurb:
@@ -37,7 +38,7 @@ const message = match(parsed, {
     line: "result",
     exports: 15,
     tests: 34,
-    gz: 2337,
+    gz: 1215,
     deps: ["result"],
     what: "runtime shape checks",
     blurb:
@@ -64,7 +65,7 @@ const checked = await fromZod.safeParse(input); // Result<{ name: string }, Vali
     line: "result",
     exports: 13,
     tests: 18,
-    gz: 1684,
+    gz: 779,
     deps: ["result"],
     what: "local-time date math",
     blurb:
@@ -84,7 +85,7 @@ if (parsed.ok) {
     line: "types",
     exports: 17,
     tests: 16,
-    gz: 74,
+    gz: 0,
     deps: [],
     what: "type-level utilities",
     blurb:
@@ -102,7 +103,7 @@ type Items = NonEmptyArray<string>;`,
     line: "types",
     exports: 10,
     tests: 23,
-    gz: 1491,
+    gz: 570,
     deps: ["types"],
     what: "structural-sharing updates",
     blurb: "Update deep data without mutating it. Unchanged branches are shared, not copied.",
@@ -118,7 +119,7 @@ const merged = mergeDeep(config, { server: { port: 8080 } });`,
     line: "solo",
     exports: 5,
     tests: 11,
-    gz: 725,
+    gz: 274,
     deps: [],
     what: "error base · typed emitter",
     blurb:
@@ -137,7 +138,7 @@ off();`,
     line: "solo",
     exports: 11,
     tests: 24,
-    gz: 1697,
+    gz: 584,
     deps: [],
     what: "asserts · guards · equality",
     blurb: "General helpers: invariant, clamp, once, typed entries and deep equality.",
@@ -154,7 +155,7 @@ deepEqual({ a: [1, 2] }, { a: [1, 2] }); // true`,
     line: "solo",
     exports: 14,
     tests: 27,
-    gz: 1724,
+    gz: 719,
     deps: [],
     what: "group · partition · sort",
     blurb:
@@ -172,7 +173,7 @@ const ordered = sortBy(people, (p) => p.name);`,
     line: "result",
     exports: 16,
     tests: 43,
-    gz: 2721,
+    gz: 1171,
     deps: ["result"],
     what: "retry · timeout · limits",
     blurb:
@@ -206,11 +207,14 @@ export const LINES = [
   },
 ];
 
+// Every package in one minified + gzipped bundle (shared deps counted once).
+export const GZ_ALL = 4752;
+
 export const STATS = {
   packages: PACKAGES.length,
   exports: PACKAGES.reduce((n, p) => n + p.exports, 0),
   tests: PACKAGES.reduce((n, p) => n + p.tests, 0),
-  gzipKB: (PACKAGES.reduce((n, p) => n + p.gz, 0) / 1024).toFixed(1),
+  gzipKB: (GZ_ALL / 1024).toFixed(1),
   thirdPartyDeps: 0,
 };
 

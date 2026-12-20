@@ -107,16 +107,17 @@
       <h1 class="api-h">When to use BetterJS. And when not to.</h1>
       <p class="sub">BetterJS is small packages that share one <code>Result</code> type. The libraries below go deeper in their own area, and often that's what you need. Each section does the same task both ways and says plainly when to pick the other one.</p>
       <p class="cmp-honest">The BetterJS code is tested in CI. The other code follows each library's own docs and is not run by our CI. Sizes are each project's own figures, measured in different ways, so compare them loosely. Checked against their docs on 2026-12-19; if something has changed, <a href="https://github.com/cybercoretech/BetterJS/issues" target="_blank" rel="noopener">open an issue ↗<span class="sr"> (opens in a new tab)</span></a>.</p>
+      <p class="rcp-migrate">Switching? Step-by-step guides: <a href="/docs/migrate/try-catch/">from try/catch</a> and <a href="/docs/migrate/zod/">from zod</a>.</p>
       <div class="cmp-table-wrap">
         <table class="cmp-table">
           <thead><tr><th scope="col">You need</th><th scope="col">BetterJS</th><th scope="col">Often picked instead</th></tr></thead>
           <tbody>
-            <tr><th scope="row"><a href="#result">ok / err instead of throw</a></th><td><a href="/docs/api/result/">result</a> <small>1.2 KB</small></td><td>neverthrow</td></tr>
-            <tr><th scope="row"><a href="#validation">runtime shape checks</a></th><td><a href="/docs/api/validation/">validation</a> <small>2.3 KB</small></td><td>zod, valibot</td></tr>
-            <tr><th scope="row"><a href="#async">retry · timeout · limits</a></th><td><a href="/docs/api/async/">async</a> <small>2.7 KB</small></td><td>p-retry + p-limit</td></tr>
-            <tr><th scope="row"><a href="#collections">group · partition · sort</a></th><td><a href="/docs/api/collections/">collections</a> <small>1.7 KB</small></td><td>remeda</td></tr>
-            <tr><th scope="row"><a href="#datetime">local-time date math</a></th><td><a href="/docs/api/datetime/">datetime</a> <small>1.6 KB</small></td><td>date-fns</td></tr>
-            <tr><th scope="row"><a href="#immutable">structural-sharing updates</a></th><td><a href="/docs/api/immutable/">immutable</a> <small>1.5 KB</small></td><td>immer</td></tr>
+            <tr><th scope="row"><a href="#result">ok / err instead of throw</a></th><td><a href="/docs/api/result/">result</a> <small>0.4 KB</small></td><td>neverthrow</td></tr>
+            <tr><th scope="row"><a href="#validation">runtime shape checks</a></th><td><a href="/docs/api/validation/">validation</a> <small>1.2 KB</small></td><td>zod, valibot</td></tr>
+            <tr><th scope="row"><a href="#async">retry · timeout · limits</a></th><td><a href="/docs/api/async/">async</a> <small>1.1 KB</small></td><td>p-retry + p-limit</td></tr>
+            <tr><th scope="row"><a href="#collections">group · partition · sort</a></th><td><a href="/docs/api/collections/">collections</a> <small>0.7 KB</small></td><td>remeda</td></tr>
+            <tr><th scope="row"><a href="#datetime">local-time date math</a></th><td><a href="/docs/api/datetime/">datetime</a> <small>0.8 KB</small></td><td>date-fns</td></tr>
+            <tr><th scope="row"><a href="#immutable">structural-sharing updates</a></th><td><a href="/docs/api/immutable/">immutable</a> <small>0.6 KB</small></td><td>immer</td></tr>
           </tbody>
         </table>
       </div>
@@ -155,7 +156,7 @@
     );</code></pre></figure>
         </div>
         <div class="cmp-pick">
-          <div><h3>Pick BetterJS result if</h3><ul><li>Results are plain <code>{ ok, value }</code> objects: they survive <code>JSON.stringify</code>, <code>postMessage</code> and <code>structuredClone</code> as they are.</li><li>You want the same Result type across validation, dates and async helpers.</li></ul><p class="cmp-size">whole package: 1.2 KB gzipped</p></div>
+          <div><h3>Pick BetterJS result if</h3><ul><li>Results are plain <code>{ ok, value }</code> objects: they survive <code>JSON.stringify</code>, <code>postMessage</code> and <code>structuredClone</code> as they are.</li><li>You want the same Result type across validation, dates and async helpers.</li></ul><p class="cmp-size">whole package: 0.4 KB gzipped</p></div>
           <div><h3>Pick neverthrow if</h3><ul><li>You prefer method chaining to nested function calls.</li><li>You chain many async steps: <code>ResultAsync</code> reads better than awaiting each <code>Promise&lt;Result&gt;</code>.</li><li>You need to collect every error from a list (BetterJS <code>all</code> returns the first).</li></ul></div>
         </div>
         <details class="cmp-facts">
@@ -196,7 +197,7 @@
 }</code></pre></figure>
         </div>
         <div class="cmp-pick">
-          <div><h3>Pick BetterJS validation if</h3><ul><li>You want validation that returns the same <code>Result</code> as the rest of your code.</li><li>A small, fixed set of validators is enough: strings, numbers, booleans, literals, arrays, objects, unions, plus <code>refine</code> and <code>transform</code>.</li></ul><p class="cmp-size">whole package: 2.3 KB gzipped</p></div>
+          <div><h3>Pick BetterJS validation if</h3><ul><li>You want validation that returns the same <code>Result</code> as the rest of your code.</li><li>A small, fixed set of validators is enough: strings, numbers, booleans, literals, arrays, objects, unions, plus <code>refine</code> and <code>transform</code>.</li></ul><p class="cmp-size">whole package: 1.2 KB gzipped</p></div>
           <div><h3>Pick zod / valibot if</h3><ul><li>You need built-in formats (email, URL, UUID, dates), error-message i18n or JSON Schema output.</li><li>You want a large ecosystem of form and router integrations built around that library.</li><li>Both implement Standard Schema, so you can mix them: <code>fromStandard</code> runs a zod or valibot schema and returns a Result (recipe 05).</li></ul></div>
         </div>
         <details class="cmp-facts">
@@ -232,7 +233,7 @@
   limit.<span class="tk-f">map</span>(urls, load);</code></pre></figure>
         </div>
         <div class="cmp-pick">
-          <div><h3>Pick BetterJS async if</h3><ul><li>You want a per-attempt deadline: <code>withTimeout</code> inside <code>retry</code> (recipe 03).</li><li>You want failures as values: <code>safeRetry</code>, <code>safeMapLimit</code> and <code>safeWithTimeout</code> return a Result and never reject.</li><li>Defaults sized for UI and API calls: 3 attempts, 100 ms first delay, 5 s cap.</li></ul><p class="cmp-size">whole package: 2.7 KB gzipped</p></div>
+          <div><h3>Pick BetterJS async if</h3><ul><li>You want a per-attempt deadline: <code>withTimeout</code> inside <code>retry</code> (recipe 03).</li><li>You want failures as values: <code>safeRetry</code>, <code>safeMapLimit</code> and <code>safeWithTimeout</code> return a Result and never reject.</li><li>Defaults sized for UI and API calls: 3 attempts, 100 ms first delay, 5 s cap.</li></ul><p class="cmp-size">whole package: 1.1 KB gzipped</p></div>
           <div><h3>Pick p-retry + p-limit if</h3><ul><li>You need jitter or a total retry-time budget.</li><li>You need to inspect or clear the queue of a long-lived limiter.</li></ul></div>
         </div>
         <details class="cmp-facts">
@@ -271,7 +272,7 @@
   );</code></pre></figure>
         </div>
         <div class="cmp-pick">
-          <div><h3>Pick BetterJS collections if</h3><ul><li>You want a dozen array helpers with one plain call style, and nothing to learn about pipes.</li></ul><p class="cmp-size">whole package: 1.7 KB gzipped</p></div>
+          <div><h3>Pick BetterJS collections if</h3><ul><li>You want a dozen array helpers with one plain call style, and nothing to learn about pipes.</li></ul><p class="cmp-size">whole package: 0.7 KB gzipped</p></div>
           <div><h3>Pick remeda if</h3><ul><li>You want object, string and number helpers as well, in one library.</li><li>You like pipelines, or need lazy evaluation over large arrays.</li><li>You sort by several keys (BetterJS <code>sortBy</code> takes one).</li></ul></div>
         </div>
         <details class="cmp-facts">
@@ -302,7 +303,7 @@
 }</code></pre></figure>
         </div>
         <div class="cmp-pick">
-          <div><h3>Pick BetterJS datetime if</h3><ul><li>Local dates are all you handle, and you want a bad date string to be an <code>err</code>, not an Invalid Date that turns up later.</li><li>Thirteen functions are enough: parse, format, add, compare, durations.</li></ul><p class="cmp-size">whole package: 1.6 KB gzipped</p></div>
+          <div><h3>Pick BetterJS datetime if</h3><ul><li>Local dates are all you handle, and you want a bad date string to be an <code>err</code>, not an Invalid Date that turns up later.</li><li>Thirteen functions are enough: parse, format, add, compare, durations.</li></ul><p class="cmp-size">whole package: 0.8 KB gzipped</p></div>
           <div><h3>Pick date-fns if</h3><ul><li>You need locales, time zones, or parsing with custom format strings.</li><li>You need calendar helpers BetterJS doesn't have: weeks, quarters, business days.</li><li>Watch the tokens: BetterJS uses <code>YYYY-MM-DD</code>; date-fns uses <code>yyyy-MM-dd</code>. Patterns don't copy across.</li></ul></div>
         </div>
         <details class="cmp-facts">
@@ -334,7 +335,7 @@
   });</code></pre></figure>
         </div>
         <div class="cmp-pick">
-          <div><h3>Pick BetterJS immutable if</h3><ul><li>Updates are small and few: <code>setIn</code>, <code>updateIn</code>, <code>pick</code>, <code>omit</code>, array <code>push</code> and <code>updateAt</code>, with no drafts or proxies to learn.</li></ul><p class="cmp-size">whole package: 1.5 KB gzipped</p></div>
+          <div><h3>Pick BetterJS immutable if</h3><ul><li>Updates are small and few: <code>setIn</code>, <code>updateIn</code>, <code>pick</code>, <code>omit</code>, array <code>push</code> and <code>updateAt</code>, with no drafts or proxies to learn.</li></ul><p class="cmp-size">whole package: 0.6 KB gzipped</p></div>
           <div><h3>Pick immer if</h3><ul><li>Your updates touch several fields at once: a draft with assignments reads better.</li><li>You want typed paths: immer's draft is fully typed, while a typo in a BetterJS path still compiles.</li><li>You need patches for undo or syncing.</li></ul></div>
         </div>
         <details class="cmp-facts">
