@@ -75,6 +75,7 @@
         <a href="/#map">Line map</a>
         <a href="/#start">Quick start</a>
         <a href="/docs/api/" aria-current="page">API</a>
+        <a href="/docs/recipes/">Recipes</a>
         <a href="https://github.com/cybercoretech/BetterJS" target="_blank" rel="noopener">GitHub ↗<span class="sr"> (opens in a new tab)</span></a>
         <a href="https://www.npmjs.com/org/betterjs-dev" target="_blank" rel="noopener">npm ↗<span class="sr"> (opens in a new tab)</span></a>
       </nav>
@@ -90,6 +91,7 @@
       <a href="/#map">Line map</a>
         <a href="/#start">Quick start</a>
         <a href="/docs/api/" aria-current="page">API</a>
+        <a href="/docs/recipes/">Recipes</a>
         <a href="https://github.com/cybercoretech/BetterJS" target="_blank" rel="noopener">GitHub ↗<span class="sr"> (opens in a new tab)</span></a>
         <a href="https://www.npmjs.com/org/betterjs-dev" target="_blank" rel="noopener">npm ↗<span class="sr"> (opens in a new tab)</span></a>
     </nav>
@@ -165,7 +167,7 @@ back as <code>err</code>.</p><figure class="code-card"><figcaption><span>example
 <p>Never rejects: a <a href="/docs/api/async/#TimeoutError"><code>TimeoutError</code></a>, the input's rejection, an abort
 reason or an invalid timeout comes back as <code>err</code>. Like <code>withTimeout</code>, it
 stops waiting but does not cancel the operation itself.</p><figure class="code-card"><figcaption><span>example.ts</span></figcaption><pre><code><span class="tk-k">const</span> result = <span class="tk-k">await</span> <span class="tk-f">safeWithTimeout</span>(<span class="tk-f">fetch</span>(url), <span class="tk-n">5000</span>);
-<span class="tk-k">if</span> (!result.ok &amp;&amp; result.error instanceof <span class="tk-t">TimeoutError</span>) {
+<span class="tk-k">if</span> (!result.ok &amp;&amp; result.error <span class="tk-k">instanceof</span> <span class="tk-t">TimeoutError</span>) {
   <span class="tk-c">// took too long</span>
 }</code></pre></figure></div></article>
           <article class="api-entry" id="sleep"><header class="api-entry-h"><h3><a href="#sleep">sleep</a></h3><span class="api-kind">function</span><a class="api-src" href="https://github.com/cybercoretech/BetterJS/blob/main/packages/async/src/sleep.ts#L18" target="_blank" rel="noopener">sleep.ts:18 ↗<span class="sr"> (opens in a new tab)</span></a></header><div class="api-doc"><pre class="api-sig"><code><span class="tk-f">sleep</span>(ms: <span class="tk-k">number</span>, options: <a class="tk-t" href="/docs/api/async/#SleepOptions">SleepOptions</a>): <span class="tk-t">Promise</span>&lt;<span class="tk-k">void</span>&gt;</code></pre><p>Resolves after <code>ms</code> milliseconds.</p>
@@ -177,10 +179,10 @@ stops waiting but does not cancel the operation itself.</p><figure class="code-c
   options: <a class="tk-t" href="/docs/api/async/#WithTimeoutOptions">WithTimeoutOptions</a>,
 ): <span class="tk-t">Promise</span>&lt;<span class="tk-t">T</span>&gt;</code></pre><p>Settles with <code>input</code>, or rejects with a <a href="/docs/api/async/#TimeoutError"><code>TimeoutError</code></a> after <code>ms</code>.</p>
 <p>This only stops *waiting*: the underlying operation is not cancelled. If it
-has side effects or keeps resources alive, pass a signal of your own into it.</p><figure class="code-card"><figcaption><span>example.ts</span></figcaption><pre><code>try {
+has side effects or keeps resources alive, pass a signal of your own into it.</p><figure class="code-card"><figcaption><span>example.ts</span></figcaption><pre><code><span class="tk-k">try</span> {
   <span class="tk-k">const</span> data = <span class="tk-k">await</span> <span class="tk-f">withTimeout</span>(<span class="tk-f">fetch</span>(url), <span class="tk-n">5000</span>);
-} catch (error) {
-  <span class="tk-k">if</span> (error instanceof <span class="tk-t">TimeoutError</span>) {
+} <span class="tk-k">catch</span> (error) {
+  <span class="tk-k">if</span> (error <span class="tk-k">instanceof</span> <span class="tk-t">TimeoutError</span>) {
     <span class="tk-c">// took too long</span>
   }
 }</code></pre></figure></div></article>

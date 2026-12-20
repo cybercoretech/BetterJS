@@ -207,6 +207,43 @@ importers:
         specifier: ^8.75.0
         version: 8.75.0(eslint@10.16.0)(typescript@5.9.3)
 
+  examples/recipes:
+    dependencies:
+      '@betterjs-dev/async':
+        specifier: workspace:*
+        version: link:../../packages/async
+      '@betterjs-dev/collections':
+        specifier: workspace:*
+        version: link:../../packages/collections
+      '@betterjs-dev/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@betterjs-dev/datetime':
+        specifier: workspace:*
+        version: link:../../packages/datetime
+      '@betterjs-dev/immutable':
+        specifier: workspace:*
+        version: link:../../packages/immutable
+      '@betterjs-dev/result':
+        specifier: workspace:*
+        version: link:../../packages/result
+      '@betterjs-dev/types':
+        specifier: workspace:*
+        version: link:../../packages/types
+      '@betterjs-dev/utils':
+        specifier: workspace:*
+        version: link:../../packages/utils
+      '@betterjs-dev/validation':
+        specifier: workspace:*
+        version: link:../../packages/validation
+    devDependencies:
+      typescript:
+        specifier: ^5.7.0
+        version: 5.9.3
+      vitest:
+        specifier: ^2.1.0
+        version: 2.1.9(@types/node@26.6.12)
+
   packages/async:
     dependencies:
       '@betterjs-dev/result':

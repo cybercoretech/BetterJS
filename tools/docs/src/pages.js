@@ -28,16 +28,16 @@ const KIND_LABEL = {
   2097152: "type",
 };
 
-const escText = (s) =>
+export const escText = (s) =>
   String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
-const escAttr = (s) => escText(s).replaceAll('"', "&quot;");
+export const escAttr = (s) => escText(s).replaceAll('"', "&quot;");
 
 const PKG = Object.fromEntries(PACKAGES.map((p) => [p.id, p]));
 const LINE = Object.fromEntries(LINES.map((l) => [l.id, l]));
 const lineOf = (id) => LINE[PKG[id]?.line] ?? LINE.solo;
 
 const NEW_TAB = '<span class="sr"> (opens in a new tab)</span>';
-const external = (href, label, cls = "") =>
+export const external = (href, label, cls = "") =>
   `<a${cls ? ` class="${cls}"` : ""} href="${escAttr(href)}" target="_blank" rel="noopener">${label} ↗${NEW_TAB}</a>`;
 
 // ── shared chrome ──────────────────────────────────────────────────────────
@@ -70,7 +70,7 @@ const MOBILE_FIRST = `<style id="cc-mobile-first">
       }
     </style>`;
 
-function head({ title, description, path, image, imageAlt }) {
+export function head({ title, description, path, image, imageAlt }) {
   return `<!doctype html>
 <html lang="en">
   <head>
@@ -111,19 +111,21 @@ const NAV_LINKS = [
   ["/#map", "Line map"],
   ["/#start", "Quick start"],
   [API_BASE, "API"],
+  ["/docs/recipes/", "Recipes"],
 ];
 
-function navLinks() {
+function navLinks(current) {
   return (
     NAV_LINKS.map(
       ([href, label]) =>
-        `<a href="${href}"${href === API_BASE ? ' aria-current="page"' : ""}>${label}</a>`,
+        `<a href="${href}"${href === current ? ' aria-current="page"' : ""}>${label}</a>`,
     ).join("\n        ") +
     `\n        ${external(REPO, "GitHub")}\n        ${external(NPM_ORG, "npm")}`
   );
 }
 
-function bodyStart() {
+/** Skip link, header bar and drawer; `current` is the nav link to mark. */
+export function bodyStart(current = API_BASE) {
   return `
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -139,7 +141,7 @@ function bodyStart() {
         <span>BetterJS</span>
       </a>
       <nav class="nav" aria-label="Primary">
-        ${navLinks()}
+        ${navLinks(current)}
       </nav>
       <span class="spacer"></span>
       ${external("https://cybercoretech.github.io/cybercore/docs.html", "MASTER DOCS", "md").replace("<a ", "<a data-cybercore-master-docs ")}
@@ -150,12 +152,12 @@ function bodyStart() {
     </header>
 
     <nav class="drawer" id="drawer" aria-label="Site" hidden>
-      ${navLinks()}
+      ${navLinks(current)}
     </nav>
 `;
 }
 
-const BODY_END = `
+export const BODY_END = `
     <section class="cc-contact-band" aria-label="Contact Cybercore Tech">
       <cybercore-contact repo="BetterJS"><a href="mailto:dev@cybercoretech.net">dev@cybercoretech.net</a></cybercore-contact>
     </section>
@@ -412,7 +414,7 @@ export function renderIndexPage(model) {
   );
 }
 
-/** Internal /docs/api/ links whose page or anchor does not exist: "from → href". */
+/** Internal /docs/ links whose page or anchor does not exist: "from → href". */
 export function checkLinks(pages) {
   const ids = new Map(
     [...pages].map(([path, html]) => [
@@ -422,7 +424,7 @@ export function checkLinks(pages) {
   );
   const broken = [];
   for (const [from, html] of pages) {
-    for (const [, href] of html.matchAll(/href="(\/docs\/api\/[^"]*)"/g)) {
+    for (const [, href] of html.matchAll(/href="(\/docs\/(?:api|recipes)\/[^"]*)"/g)) {
       const [path, anchor] = href.split("#");
       const target = path === "" ? from : path;
       if (!ids.has(target) || (anchor && !ids.get(target).has(anchor)))

@@ -20,6 +20,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "verify:artifacts": "node scripts/verify-artifacts.mjs",
+    "docs:build": "pnpm --filter @betterjs-dev/docs-tools api",
     "docs:api": "pnpm --filter @betterjs-dev/docs-tools api",
     "changeset": "changeset",
     "version-packages": "changeset version",

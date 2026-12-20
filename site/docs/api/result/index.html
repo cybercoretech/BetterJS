@@ -75,6 +75,7 @@
         <a href="/#map">Line map</a>
         <a href="/#start">Quick start</a>
         <a href="/docs/api/" aria-current="page">API</a>
+        <a href="/docs/recipes/">Recipes</a>
         <a href="https://github.com/cybercoretech/BetterJS" target="_blank" rel="noopener">GitHub ↗<span class="sr"> (opens in a new tab)</span></a>
         <a href="https://www.npmjs.com/org/betterjs-dev" target="_blank" rel="noopener">npm ↗<span class="sr"> (opens in a new tab)</span></a>
       </nav>
@@ -90,6 +91,7 @@
       <a href="/#map">Line map</a>
         <a href="/#start">Quick start</a>
         <a href="/docs/api/" aria-current="page">API</a>
+        <a href="/docs/recipes/">Recipes</a>
         <a href="https://github.com/cybercoretech/BetterJS" target="_blank" rel="noopener">GitHub ↗<span class="sr"> (opens in a new tab)</span></a>
         <a href="https://www.npmjs.com/org/betterjs-dev" target="_blank" rel="noopener">npm ↗<span class="sr"> (opens in a new tab)</span></a>
     </nav>
@@ -165,10 +167,10 @@ with <a href="/docs/api/result/#mapErr"><code>mapErr</code></a> if the failure m
           <article class="api-entry" id="Result"><header class="api-entry-h"><h3><a href="#Result">Result</a></h3><span class="api-kind">type</span><a class="api-src" href="https://github.com/cybercoretech/BetterJS/blob/main/packages/result/src/result.ts#L32" target="_blank" rel="noopener">result.ts:32 ↗<span class="sr"> (opens in a new tab)</span></a></header><div class="api-doc"><pre class="api-sig"><code><span class="tk-k">type</span> <span class="tk-t">Result</span>&lt;<span class="tk-t">T</span>, <span class="tk-t">E</span> = <span class="tk-t">Error</span>&gt; = <a class="tk-t" href="/docs/api/result/#Ok">Ok</a>&lt;<span class="tk-t">T</span>&gt; | <a class="tk-t" href="/docs/api/result/#Err">Err</a>&lt;<span class="tk-t">E</span>&gt;</code></pre><p>Either an <a href="/docs/api/result/#Ok"><code>Ok</code></a> or an <a href="/docs/api/result/#Err"><code>Err</code></a>.</p>
 <p><code>E</code> defaults to <code>Error</code>, which fits the common case of catching thrown
 exceptions. Use a narrower error type when the failure modes are known.</p><figure class="code-card"><figcaption><span>example.ts</span></figcaption><pre><code><span class="tk-k">function</span> <span class="tk-f">parse</span>(json: string): <span class="tk-t">Result</span>&lt;unknown, <span class="tk-t">SyntaxError</span>&gt; {
-  try {
+  <span class="tk-k">try</span> {
     <span class="tk-k">return</span> <span class="tk-f">ok</span>(<span class="tk-t">JSON</span>.<span class="tk-f">parse</span>(json));
-  } catch (e) {
-    <span class="tk-k">return</span> <span class="tk-f">err</span>(e as <span class="tk-t">SyntaxError</span>);
+  } <span class="tk-k">catch</span> (e) {
+    <span class="tk-k">return</span> <span class="tk-f">err</span>(e <span class="tk-k">as</span> <span class="tk-t">SyntaxError</span>);
   }
 }</code></pre></figure></div></article>
         </section>

@@ -75,6 +75,7 @@
         <a href="/#map">Line map</a>
         <a href="/#start">Quick start</a>
         <a href="/docs/api/" aria-current="page">API</a>
+        <a href="/docs/recipes/">Recipes</a>
         <a href="https://github.com/cybercoretech/BetterJS" target="_blank" rel="noopener">GitHub ↗<span class="sr"> (opens in a new tab)</span></a>
         <a href="https://www.npmjs.com/org/betterjs-dev" target="_blank" rel="noopener">npm ↗<span class="sr"> (opens in a new tab)</span></a>
       </nav>
@@ -90,6 +91,7 @@
       <a href="/#map">Line map</a>
         <a href="/#start">Quick start</a>
         <a href="/docs/api/" aria-current="page">API</a>
+        <a href="/docs/recipes/">Recipes</a>
         <a href="https://github.com/cybercoretech/BetterJS" target="_blank" rel="noopener">GitHub ↗<span class="sr"> (opens in a new tab)</span></a>
         <a href="https://www.npmjs.com/org/betterjs-dev" target="_blank" rel="noopener">npm ↗<span class="sr"> (opens in a new tab)</span></a>
     </nav>
@@ -160,7 +162,7 @@ objects.</p><figure class="code-card"><figcaption><span>example.ts</span></figca
   value: <span class="tk-t">T</span>,
   path: <span class="tk-k">readonly</span> <span class="tk-t">PropertyKey</span>[],
   updater: (current: <span class="tk-k">unknown</span>) =&gt; <span class="tk-k">unknown</span>,
-): <span class="tk-t">T</span></code></pre><p>Applies <code>updater</code> to the value at <code>path</code>, returning a copy of <code>value</code>.</p><figure class="code-card"><figcaption><span>example.ts</span></figcaption><pre><code><span class="tk-f">updateIn</span>(cart, [<span class="tk-s">&quot;items&quot;</span>, <span class="tk-n">0</span>, <span class="tk-s">&quot;qty&quot;</span>], (qty) =&gt; (qty as number) + <span class="tk-n">1</span>);</code></pre></figure></div></article>
+): <span class="tk-t">T</span></code></pre><p>Applies <code>updater</code> to the value at <code>path</code>, returning a copy of <code>value</code>.</p><figure class="code-card"><figcaption><span>example.ts</span></figcaption><pre><code><span class="tk-f">updateIn</span>(cart, [<span class="tk-s">&quot;items&quot;</span>, <span class="tk-n">0</span>, <span class="tk-s">&quot;qty&quot;</span>], (qty) =&gt; (qty <span class="tk-k">as</span> number) + <span class="tk-n">1</span>);</code></pre></figure></div></article>
         </section>
       </article>
     </main>
