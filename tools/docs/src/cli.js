@@ -1,9 +1,11 @@
-// Generates the API reference into site/docs/api/ from the package sources.
+// Generates site/docs/: the API reference (site/docs/api/) from the package
+// sources, and the recipes (site/docs/recipes/) from examples/recipes.
 //
-//   pnpm docs:api            write the pages
-//   pnpm docs:api --check    write nothing; fail if the pages on disk are stale
+//   pnpm docs:build           write the pages (`pnpm docs:api` is the same command)
+//   pnpm docs:build --check   write nothing; fail if the pages on disk are stale
 //
-// Both modes also fail when an internal link points at a missing anchor, or
+// Both modes also fail when an internal link points at a missing anchor, when
+// a recipe has no test or is missing from examples/recipes/recipes.json, or
 // when site/js/packages.js disagrees with the code about export counts or
 // versions. Run `pnpm build` first: packages resolve each other through dist.
 import fs from "node:fs";
@@ -13,9 +15,11 @@ import { Application, LogLevel } from "typedoc";
 import { PACKAGES } from "../../../site/js/packages.js";
 import { API_BASE, buildModel } from "./model.js";
 import { checkLinks, renderIndexPage, renderPackagePage } from "./pages.js";
+import { RECIPES_BASE, parseRecipe, renderRecipePage, renderRecipesIndex } from "./recipes.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
-const OUT = path.join(ROOT, "site", "docs", "api");
+const OUT = path.join(ROOT, "site", "docs");
+const RECIPES = path.join(ROOT, "examples", "recipes");
 const check = process.argv.includes("--check");
 
 async function convert() {
@@ -67,14 +71,45 @@ function siteDataProblems(model) {
   return problems;
 }
 
-function render(model) {
+/** Reads the recipes in their listed order; problems for missing tests or listings. */
+function readRecipes() {
+  const dir = path.join(RECIPES, "src");
+  const { order } = JSON.parse(fs.readFileSync(path.join(RECIPES, "recipes.json"), "utf8"));
+  const files = fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith(".ts") && !f.endsWith(".test.ts"))
+    .map((f) => f.slice(0, -3));
+  const problems = [
+    ...files
+      .filter((s) => !order.includes(s))
+      .map((s) => `examples/recipes/src/${s}.ts is not listed in recipes.json`),
+    ...order
+      .filter((s) => !files.includes(s))
+      .map((s) => `recipes.json lists ${s}, but src/${s}.ts does not exist`),
+    ...files
+      .filter((s) => !fs.existsSync(path.join(dir, `${s}.test.ts`)))
+      .map((s) => `examples/recipes/src/${s}.ts has no ${s}.test.ts`),
+  ];
+  if (problems.length) return { recipes: [], tests: {}, problems };
+  const read = (f) => fs.readFileSync(path.join(dir, f), "utf8");
+  return {
+    recipes: order.map((s) => parseRecipe(s, read(`${s}.ts`))),
+    tests: Object.fromEntries(order.map((s) => [s, read(`${s}.test.ts`)])),
+    problems,
+  };
+}
+
+function render(model, { recipes, tests }) {
   const pages = new Map([[API_BASE, renderIndexPage(model)]]);
   for (const pkg of model.packages)
     pages.set(`${API_BASE}${pkg.id}/`, renderPackagePage(model, pkg));
+  pages.set(RECIPES_BASE, renderRecipesIndex(recipes));
+  for (const r of recipes)
+    pages.set(`${RECIPES_BASE}${r.slug}/`, renderRecipePage(r, { test: tests[r.slug], recipes }));
   return pages;
 }
 
-const fileFor = (urlPath) => path.join(OUT, urlPath.slice(API_BASE.length), "index.html");
+const fileFor = (urlPath) => path.join(OUT, urlPath.slice("/docs/".length), "index.html");
 
 function listExisting(dir) {
   if (!fs.existsSync(dir)) return [];
@@ -85,8 +120,13 @@ function listExisting(dir) {
 }
 
 const model = buildModel(await convert(), { versions: versions() });
-const pages = render(model);
-const problems = [...checkLinks(pages).map((b) => `broken link: ${b}`), ...siteDataProblems(model)];
+const recipes = readRecipes();
+const pages = render(model, recipes);
+const problems = [
+  ...recipes.problems,
+  ...checkLinks(pages).map((b) => `broken link: ${b}`),
+  ...siteDataProblems(model),
+];
 
 if (problems.length) {
   console.error(problems.map((p) => `✗ ${p}`).join("\n"));
@@ -106,12 +146,12 @@ if (check) {
       [
         ...stale.map((p) => `✗ out of date: ${p}`),
         ...extra.map((f) => `✗ not generated: ${path.relative(ROOT, f)}`),
-      ].join("\n") + "\nRun `pnpm build && pnpm docs:api` and commit site/docs/api.",
+      ].join("\n") + "\nRun `pnpm build && pnpm docs:build` and commit site/docs.",
     );
     process.exit(1);
   }
   console.log(
-    `✓ API reference is up to date (${pages.size} pages, ${model.packages.reduce((n, p) => n + p.exportCount, 0)} exports)`,
+    `✓ docs are up to date (${pages.size} pages: ${model.packages.reduce((n, p) => n + p.exportCount, 0)} exports, ${recipes.recipes.length} recipes)`,
   );
 } else {
   for (const [p, html] of pages) {

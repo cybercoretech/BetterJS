@@ -1,0 +1,28 @@
+{
+  "name": "@betterjs-dev/recipes",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Tested recipes shown on betterjs.pages.dev/docs/recipes/. Not published.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "@betterjs-dev/async": "workspace:*",
+    "@betterjs-dev/collections": "workspace:*",
+    "@betterjs-dev/core": "workspace:*",
+    "@betterjs-dev/datetime": "workspace:*",
+    "@betterjs-dev/immutable": "workspace:*",
+    "@betterjs-dev/result": "workspace:*",
+    "@betterjs-dev/types": "workspace:*",
+    "@betterjs-dev/utils": "workspace:*",
+    "@betterjs-dev/validation": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  }
+}

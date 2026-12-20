@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Update nested state without changing the original · BetterJS recipes</title>
+    <meta name="description" content="UI state (React, Redux, signals) must be replaced, not edited, so the framework can see what changed." />
+    <meta name="theme-color" content="#0a0c10" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href="https://betterjs.pages.dev/docs/recipes/nested-state/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BetterJS" />
+    <meta property="og:title" content="Update nested state without changing the original · BetterJS recipes" />
+    <meta property="og:description" content="UI state (React, Redux, signals) must be replaced, not edited, so the framework can see what changed." />
+    <meta property="og:url" content="https://betterjs.pages.dev/docs/recipes/nested-state/" />
+    <meta property="og:image" content="https://betterjs.pages.dev/assets/cards/social.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="BetterJS: a rail switch splits one track into an ok track and an err track" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="https://cybercoretech.github.io/kit/chooser.css" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <script>
+      window.SITE = { siteLabel: "BETTERJS · SIGNAL YARD" };
+    </script>
+    <style id="cc-mobile-first">
+      @media (max-width: 1024px) {
+        .nav { display: none; }
+        .burger { display: inline-flex; }
+        .bar { gap: 14px; }
+        .api { grid-template-columns: minmax(0, 1fr); }
+        .api-side { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); padding: 18px var(--pad); }
+        .api-pkgs ul { display: flex; flex-wrap: wrap; gap: 6px; }
+        .api-pkgs a { border: 1px solid var(--line); padding: 6px 10px; min-height: 32px; }
+      }
+      @media (max-width: 760px) {
+        .plate { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .plate > div:nth-child(3) { border-left: 0; }
+        .plate > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+        .api-entry-h { flex-wrap: wrap; }
+        .api-src { margin-left: 0; width: 100%; }
+        .api-index { grid-template-columns: minmax(0, 1fr); }
+      }
+      @media (max-width: 420px) {
+        .mark span { font-size: 17px; }
+        .md { font-size: 11px; }
+        .bar { gap: 10px; padding-left: 12px; padding-right: 12px; }
+      }
+      @media (pointer: coarse) {
+        .footer a, .api-src, .api-links a, .api-chips a, .api-onpage a { min-height: 24px; display: inline-flex; align-items: center; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="bar">
+      <a class="mark" href="/" aria-label="BetterJS home">
+        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path class="m-in" d="M2 16H11" />
+          <path class="m-ok" d="M11 16L17 8H30" />
+          <path class="m-err" d="M11 16L17 24H30" />
+          <circle cx="3.5" cy="16" r="3.5" />
+        </svg>
+        <span>BetterJS</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/#map">Line map</a>
+        <a href="/#start">Quick start</a>
+        <a href="/docs/api/">API</a>
+        <a href="/docs/recipes/" aria-current="page">Recipes</a>
+        <a href="https://github.com/cybercoretech/BetterJS" target="_blank" rel="noopener">GitHub ↗<span class="sr"> (opens in a new tab)</span></a>
+        <a href="https://www.npmjs.com/org/betterjs-dev" target="_blank" rel="noopener">npm ↗<span class="sr"> (opens in a new tab)</span></a>
+      </nav>
+      <span class="spacer"></span>
+      <a data-cybercore-master-docs class="md" href="https://cybercoretech.github.io/cybercore/docs.html" target="_blank" rel="noopener">MASTER DOCS ↗<span class="sr"> (opens in a new tab)</span></a>
+      <cybercore-theme-chooser compact match=".nav a"></cybercore-theme-chooser>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <nav class="drawer" id="drawer" aria-label="Site" hidden>
+      <a href="/#map">Line map</a>
+        <a href="/#start">Quick start</a>
+        <a href="/docs/api/">API</a>
+        <a href="/docs/recipes/" aria-current="page">Recipes</a>
+        <a href="https://github.com/cybercoretech/BetterJS" target="_blank" rel="noopener">GitHub ↗<span class="sr"> (opens in a new tab)</span></a>
+        <a href="https://www.npmjs.com/org/betterjs-dev" target="_blank" rel="noopener">npm ↗<span class="sr"> (opens in a new tab)</span></a>
+    </nav>
+
+    <main id="main" class="section rcp">
+      <p class="kick"><a href="/docs/recipes/">// recipes</a> · 07</p>
+      <h1 class="api-h rcp-h">Update nested state without changing the original</h1>
+      <div class="rcp-intro"><p>UI state (React, Redux, signals) must be replaced, not edited, so the framework can see what changed. <code>setIn</code> and <code>updateIn</code> copy only the path they change and reuse every other branch, so unchanged parts keep their identity and skip re-rendering. <code>freezeDeep</code> makes the starting state throw on any accidental edit, and <code>DeepReadonly</code> makes such an edit a compile error before that.</p></div>
+      <div class="rcp-uses"><p class="api-label">uses</p><ul class="api-chips"><li style="--c: var(--cyan)"><a href="/docs/api/immutable/#freezeDeep">freezeDeep</a></li><li style="--c: var(--cyan)"><a href="/docs/api/immutable/#push">push</a></li><li style="--c: var(--cyan)"><a href="/docs/api/immutable/#setIn">setIn</a></li><li style="--c: var(--cyan)"><a href="/docs/api/immutable/#updateIn">updateIn</a></li><li style="--c: var(--cyan)"><a href="/docs/api/types/#DeepReadonly">DeepReadonly</a></li></ul></div>
+      <figure class="code-card"><figcaption><span>nested-state.ts</span><button class="copy" type="button" data-copy="import { freezeDeep, push, setIn, updateIn } from &quot;@betterjs-dev/immutable&quot;;
+import type { DeepReadonly } from &quot;@betterjs-dev/types&quot;;
+
+export interface CartItem {
+  sku: string;
+  qty: number;
+}
+
+type Theme = &quot;dark&quot; | &quot;light&quot;;
+
+export type State = DeepReadonly&lt;{
+  user: { name: string; settings: { theme: Theme } };
+  cart: { items: CartItem[] };
+}&gt;;
+
+export const initialState: State = freezeDeep({
+  user: { name: &quot;Ada&quot;, settings: { theme: &quot;dark&quot; as Theme } },
+  cart: { items: [{ sku: &quot;tee&quot;, qty: 2 }] },
+});
+
+export const setTheme = (state: State, theme: Theme): State =&gt;
+  setIn(state, [&quot;user&quot;, &quot;settings&quot;, &quot;theme&quot;], theme);
+
+export const addToCart = (state: State, item: CartItem): State =&gt;
+  updateIn(state, [&quot;cart&quot;, &quot;items&quot;], (items) =&gt; push(items as readonly CartItem[], item));
+">copy<span class="sr"> recipe</span></button></figcaption><pre><code><span class="tk-k">import</span> { freezeDeep, push, setIn, updateIn } <span class="tk-k">from</span> <span class="tk-s">&quot;@betterjs-dev/immutable&quot;</span>;
+<span class="tk-k">import</span> <span class="tk-k">type</span> { <span class="tk-t">DeepReadonly</span> } <span class="tk-k">from</span> <span class="tk-s">&quot;@betterjs-dev/types&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">interface</span> <span class="tk-t">CartItem</span> {
+  sku: string;
+  qty: number;
+}
+
+<span class="tk-k">type</span> <span class="tk-t">Theme</span> = <span class="tk-s">&quot;dark&quot;</span> | <span class="tk-s">&quot;light&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">type</span> <span class="tk-t">State</span> = <span class="tk-t">DeepReadonly</span>&lt;{
+  user: { name: string; settings: { theme: <span class="tk-t">Theme</span> } };
+  cart: { items: <span class="tk-t">CartItem</span>[] };
+}&gt;;
+
+<span class="tk-k">export</span> <span class="tk-k">const</span> initialState: <span class="tk-t">State</span> = <span class="tk-f">freezeDeep</span>({
+  user: { name: <span class="tk-s">&quot;Ada&quot;</span>, settings: { theme: <span class="tk-s">&quot;dark&quot;</span> <span class="tk-k">as</span> <span class="tk-t">Theme</span> } },
+  cart: { items: [{ sku: <span class="tk-s">&quot;tee&quot;</span>, qty: <span class="tk-n">2</span> }] },
+});
+
+<span class="tk-k">export</span> <span class="tk-k">const</span> setTheme = (state: <span class="tk-t">State</span>, theme: <span class="tk-t">Theme</span>): <span class="tk-t">State</span> =&gt;
+  <span class="tk-f">setIn</span>(state, [<span class="tk-s">&quot;user&quot;</span>, <span class="tk-s">&quot;settings&quot;</span>, <span class="tk-s">&quot;theme&quot;</span>], theme);
+
+<span class="tk-k">export</span> <span class="tk-k">const</span> addToCart = (state: <span class="tk-t">State</span>, item: <span class="tk-t">CartItem</span>): <span class="tk-t">State</span> =&gt;
+  <span class="tk-f">updateIn</span>(state, [<span class="tk-s">&quot;cart&quot;</span>, <span class="tk-s">&quot;items&quot;</span>], (items) =&gt; <span class="tk-f">push</span>(items <span class="tk-k">as</span> <span class="tk-k">readonly</span> <span class="tk-t">CartItem</span>[], item));</code></pre></figure>
+      <details class="rcp-test">
+        <summary>The test that checks it <span>nested-state.test.ts</span></summary>
+        <figure class="code-card"><figcaption><span>nested-state.test.ts</span><button class="copy" type="button" data-copy="import { describe, expect, it } from &quot;vitest&quot;;
+import { addToCart, initialState, setTheme } from &quot;./nested-state.js&quot;;
+
+describe(&quot;nested state updates&quot;, () =&gt; {
+  it(&quot;changes one nested value and leaves the original alone&quot;, () =&gt; {
+    const next = setTheme(initialState, &quot;light&quot;);
+    expect(next.user.settings.theme).toBe(&quot;light&quot;);
+    expect(initialState.user.settings.theme).toBe(&quot;dark&quot;);
+  });
+
+  it(&quot;reuses every branch it did not touch&quot;, () =&gt; {
+    const next = setTheme(initialState, &quot;light&quot;);
+    expect(next.cart).toBe(initialState.cart);
+  });
+
+  it(&quot;adds to a nested list without mutating it&quot;, () =&gt; {
+    const next = addToCart(initialState, { sku: &quot;mug&quot;, qty: 1 });
+    expect(next.cart.items.map((i) =&gt; i.sku)).toEqual([&quot;tee&quot;, &quot;mug&quot;]);
+    expect(initialState.cart.items).toHaveLength(1);
+  });
+
+  it(&quot;the starting state is frozen, so mutation throws&quot;, () =&gt; {
+    expect(() =&gt; {
+      (initialState.user.settings as { theme: string }).theme = &quot;x&quot;;
+    }).toThrow(TypeError);
+  });
+});
+">copy<span class="sr"> test</span></button></figcaption><pre><code><span class="tk-k">import</span> { describe, expect, it } <span class="tk-k">from</span> <span class="tk-s">&quot;vitest&quot;</span>;
+<span class="tk-k">import</span> { addToCart, initialState, setTheme } <span class="tk-k">from</span> <span class="tk-s">&quot;./nested-state.js&quot;</span>;
+
+<span class="tk-f">describe</span>(<span class="tk-s">&quot;nested state updates&quot;</span>, () =&gt; {
+  <span class="tk-f">it</span>(<span class="tk-s">&quot;changes one nested value and leaves the original alone&quot;</span>, () =&gt; {
+    <span class="tk-k">const</span> next = <span class="tk-f">setTheme</span>(initialState, <span class="tk-s">&quot;light&quot;</span>);
+    <span class="tk-f">expect</span>(next.user.settings.theme).<span class="tk-f">toBe</span>(<span class="tk-s">&quot;light&quot;</span>);
+    <span class="tk-f">expect</span>(initialState.user.settings.theme).<span class="tk-f">toBe</span>(<span class="tk-s">&quot;dark&quot;</span>);
+  });
+
+  <span class="tk-f">it</span>(<span class="tk-s">&quot;reuses every branch it did not touch&quot;</span>, () =&gt; {
+    <span class="tk-k">const</span> next = <span class="tk-f">setTheme</span>(initialState, <span class="tk-s">&quot;light&quot;</span>);
+    <span class="tk-f">expect</span>(next.cart).<span class="tk-f">toBe</span>(initialState.cart);
+  });
+
+  <span class="tk-f">it</span>(<span class="tk-s">&quot;adds to a nested list without mutating it&quot;</span>, () =&gt; {
+    <span class="tk-k">const</span> next = <span class="tk-f">addToCart</span>(initialState, { sku: <span class="tk-s">&quot;mug&quot;</span>, qty: <span class="tk-n">1</span> });
+    <span class="tk-f">expect</span>(next.cart.items.<span class="tk-f">map</span>((i) =&gt; i.sku)).<span class="tk-f">toEqual</span>([<span class="tk-s">&quot;tee&quot;</span>, <span class="tk-s">&quot;mug&quot;</span>]);
+    <span class="tk-f">expect</span>(initialState.cart.items).<span class="tk-f">toHaveLength</span>(<span class="tk-n">1</span>);
+  });
+
+  <span class="tk-f">it</span>(<span class="tk-s">&quot;the starting state is frozen, so mutation throws&quot;</span>, () =&gt; {
+    <span class="tk-f">expect</span>(() =&gt; {
+      (initialState.user.settings <span class="tk-k">as</span> { theme: string }).theme = <span class="tk-s">&quot;x&quot;</span>;
+    }).<span class="tk-f">toThrow</span>(<span class="tk-t">TypeError</span>);
+  });
+});</code></pre></figure>
+      </details>
+      <p class="api-links"><a href="https://github.com/cybercoretech/BetterJS/blob/main/examples/recipes/src/nested-state.ts" target="_blank" rel="noopener">recipe source ↗<span class="sr"> (opens in a new tab)</span></a> <a href="https://github.com/cybercoretech/BetterJS/blob/main/examples/recipes/src/nested-state.test.ts" target="_blank" rel="noopener">test source ↗<span class="sr"> (opens in a new tab)</span></a></p>
+      <nav class="rcp-pager" aria-label="Recipes"><a class="rcp-prev" href="/docs/recipes/group-totals/"><small>← previous</small>Group and total records</a><a class="rcp-next" href="/docs/recipes/dates/"><small>next →</small>Work out a monthly renewal date</a></nav>
+    </main>
+
+    <section class="cc-contact-band" aria-label="Contact Cybercore Tech">
+      <cybercore-contact repo="BetterJS"><a href="mailto:dev@cybercoretech.net">dev@cybercoretech.net</a></cybercore-contact>
+    </section>
+    <footer class="footer">
+      <span>Copyright (c) 2026 Cybercore Tech · MIT licence</span>
+      <a href="https://github.com/cybercoretech/BetterJS" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a>
+      <a href="https://www.npmjs.com/org/betterjs-dev" target="_blank" rel="noopener">npm ↗<span class="sr"> (opens in a new tab)</span></a>
+    </footer>
+
+    <script type="module" src="https://cybercoretech.github.io/kit/chooser.js"></script>
+    <script type="module" src="https://cybercoretech.github.io/kit/contact.js"></script>
+    <script type="module" src="/js/docs.js"></script>
+  </body>
+</html>

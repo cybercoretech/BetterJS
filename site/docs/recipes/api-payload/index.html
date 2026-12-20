@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Validate an API request and report every problem · BetterJS recipes</title>
+    <meta name="description" content="The request body is unknown until it is checked." />
+    <meta name="theme-color" content="#0a0c10" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href="https://betterjs.pages.dev/docs/recipes/api-payload/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BetterJS" />
+    <meta property="og:title" content="Validate an API request and report every problem · BetterJS recipes" />
+    <meta property="og:description" content="The request body is unknown until it is checked." />
+    <meta property="og:url" content="https://betterjs.pages.dev/docs/recipes/api-payload/" />
+    <meta property="og:image" content="https://betterjs.pages.dev/assets/cards/social.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="BetterJS: a rail switch splits one track into an ok track and an err track" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="https://cybercoretech.github.io/kit/chooser.css" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <script>
+      window.SITE = { siteLabel: "BETTERJS · SIGNAL YARD" };
+    </script>
+    <style id="cc-mobile-first">
+      @media (max-width: 1024px) {
+        .nav { display: none; }
+        .burger { display: inline-flex; }
+        .bar { gap: 14px; }
+        .api { grid-template-columns: minmax(0, 1fr); }
+        .api-side { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); padding: 18px var(--pad); }
+        .api-pkgs ul { display: flex; flex-wrap: wrap; gap: 6px; }
+        .api-pkgs a { border: 1px solid var(--line); padding: 6px 10px; min-height: 32px; }
+      }
+      @media (max-width: 760px) {
+        .plate { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .plate > div:nth-child(3) { border-left: 0; }
+        .plate > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+        .api-entry-h { flex-wrap: wrap; }
+        .api-src { margin-left: 0; width: 100%; }
+        .api-index { grid-template-columns: minmax(0, 1fr); }
+      }
+      @media (max-width: 420px) {
+        .mark span { font-size: 17px; }
+        .md { font-size: 11px; }
+        .bar { gap: 10px; padding-left: 12px; padding-right: 12px; }
+      }
+      @media (pointer: coarse) {
+        .footer a, .api-src, .api-links a, .api-chips a, .api-onpage a { min-height: 24px; display: inline-flex; align-items: center; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="bar">
+      <a class="mark" href="/" aria-label="BetterJS home">
+        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path class="m-in" d="M2 16H11" />
+          <path class="m-ok" d="M11 16L17 8H30" />
+          <path class="m-err" d="M11 16L17 24H30" />
+          <circle cx="3.5" cy="16" r="3.5" />
+        </svg>
+        <span>BetterJS</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/#map">Line map</a>
+        <a href="/#start">Quick start</a>
+        <a href="/docs/api/">API</a>
+        <a href="/docs/recipes/" aria-current="page">Recipes</a>
+        <a href="https://github.com/cybercoretech/BetterJS" target="_blank" rel="noopener">GitHub ↗<span class="sr"> (opens in a new tab)</span></a>
+        <a href="https://www.npmjs.com/org/betterjs-dev" target="_blank" rel="noopener">npm ↗<span class="sr"> (opens in a new tab)</span></a>
+      </nav>
+      <span class="spacer"></span>
+      <a data-cybercore-master-docs class="md" href="https://cybercoretech.github.io/cybercore/docs.html" target="_blank" rel="noopener">MASTER DOCS ↗<span class="sr"> (opens in a new tab)</span></a>
+      <cybercore-theme-chooser compact match=".nav a"></cybercore-theme-chooser>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <nav class="drawer" id="drawer" aria-label="Site" hidden>
+      <a href="/#map">Line map</a>
+        <a href="/#start">Quick start</a>
+        <a href="/docs/api/">API</a>
+        <a href="/docs/recipes/" aria-current="page">Recipes</a>
+        <a href="https://github.com/cybercoretech/BetterJS" target="_blank" rel="noopener">GitHub ↗<span class="sr"> (opens in a new tab)</span></a>
+        <a href="https://www.npmjs.com/org/betterjs-dev" target="_blank" rel="noopener">npm ↗<span class="sr"> (opens in a new tab)</span></a>
+    </nav>
+
+    <main id="main" class="section rcp">
+      <p class="kick"><a href="/docs/recipes/">// recipes</a> · 02</p>
+      <h1 class="api-h rcp-h">Validate an API request and report every problem</h1>
+      <div class="rcp-intro"><p>The request body is <code>unknown</code> until it is checked. One validator both checks it and gives you its TypeScript type, so the two can't drift apart. When it fails, the response lists one message per field, which is the shape most form libraries expect. <code>Brand</code> marks the email as checked: a plain string can't be passed where an <code>Email</code> is required.</p></div>
+      <div class="rcp-uses"><p class="api-label">uses</p><ul class="api-chips"><li style="--c: var(--acid)"><a href="/docs/api/result/#match">match</a></li><li style="--c: var(--cyan)"><a href="/docs/api/types/#Brand">Brand</a></li><li style="--c: var(--acid)"><a href="/docs/api/validation/#literal">literal</a></li><li style="--c: var(--acid)"><a href="/docs/api/validation/#number">number</a></li><li style="--c: var(--acid)"><a href="/docs/api/validation/#object">object</a></li><li style="--c: var(--acid)"><a href="/docs/api/validation/#string">string</a></li><li style="--c: var(--acid)"><a href="/docs/api/validation/#union">union</a></li><li style="--c: var(--acid)"><a href="/docs/api/validation/#Infer">Infer</a></li><li style="--c: var(--acid)"><a href="/docs/api/validation/#ValidationIssue">ValidationIssue</a></li></ul></div>
+      <figure class="code-card"><figcaption><span>api-payload.ts</span><button class="copy" type="button" data-copy="import { match } from &quot;@betterjs-dev/result&quot;;
+import type { Brand } from &quot;@betterjs-dev/types&quot;;
+import {
+  literal,
+  number,
+  object,
+  string,
+  union,
+  type Infer,
+  type ValidationIssue,
+} from &quot;@betterjs-dev/validation&quot;;
+
+export type Email = Brand&lt;string, &quot;Email&quot;&gt;;
+
+const Signup = object({
+  email: string()
+    .refine((s) =&gt; /^[^@\s]+@[^@\s]+$/.test(s), &quot;must be an email address&quot;)
+    .transform((s) =&gt; s as Email),
+  age: number().refine((n) =&gt; n &gt;= 13, &quot;must be 13 or older&quot;),
+  plan: union([literal(&quot;free&quot;), literal(&quot;pro&quot;)]),
+});
+
+export type Signup = Infer&lt;typeof Signup&gt;;
+
+export type SignupResponse =
+  { status: 201; body: Signup } | { status: 422; body: { errors: Record&lt;string, string&gt; } };
+
+/** The first message for each field, keyed by its path. */
+function byField(issues: readonly ValidationIssue[]): Record&lt;string, string&gt; {
+  const errors: Record&lt;string, string&gt; = {};
+  for (const issue of issues) errors[issue.path.join(&quot;.&quot;) || &quot;(body)&quot;] ??= issue.message;
+  return errors;
+}
+
+export function handleSignup(body: unknown): SignupResponse {
+  return match(Signup.safeParse(body), {
+    ok: (user): SignupResponse =&gt; ({ status: 201, body: user }),
+    err: (error): SignupResponse =&gt; ({ status: 422, body: { errors: byField(error.issues) } }),
+  });
+}
+">copy<span class="sr"> recipe</span></button></figcaption><pre><code><span class="tk-k">import</span> { match } <span class="tk-k">from</span> <span class="tk-s">&quot;@betterjs-dev/result&quot;</span>;
+<span class="tk-k">import</span> <span class="tk-k">type</span> { <span class="tk-t">Brand</span> } <span class="tk-k">from</span> <span class="tk-s">&quot;@betterjs-dev/types&quot;</span>;
+<span class="tk-k">import</span> {
+  literal,
+  number,
+  object,
+  string,
+  union,
+  <span class="tk-k">type</span> <span class="tk-t">Infer</span>,
+  <span class="tk-k">type</span> <span class="tk-t">ValidationIssue</span>,
+} <span class="tk-k">from</span> <span class="tk-s">&quot;@betterjs-dev/validation&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">type</span> <span class="tk-t">Email</span> = <span class="tk-t">Brand</span>&lt;string, <span class="tk-s">&quot;Email&quot;</span>&gt;;
+
+<span class="tk-k">const</span> <span class="tk-t">Signup</span> = <span class="tk-f">object</span>({
+  email: <span class="tk-f">string</span>()
+    .<span class="tk-f">refine</span>((s) =&gt; /^[^@\s]+@[^@\s]+$/.<span class="tk-f">test</span>(s), <span class="tk-s">&quot;must be an email address&quot;</span>)
+    .<span class="tk-f">transform</span>((s) =&gt; s <span class="tk-k">as</span> <span class="tk-t">Email</span>),
+  age: <span class="tk-f">number</span>().<span class="tk-f">refine</span>((n) =&gt; n &gt;= <span class="tk-n">13</span>, <span class="tk-s">&quot;must be 13 or older&quot;</span>),
+  plan: <span class="tk-f">union</span>([<span class="tk-f">literal</span>(<span class="tk-s">&quot;free&quot;</span>), <span class="tk-f">literal</span>(<span class="tk-s">&quot;pro&quot;</span>)]),
+});
+
+<span class="tk-k">export</span> <span class="tk-k">type</span> <span class="tk-t">Signup</span> = <span class="tk-t">Infer</span>&lt;<span class="tk-k">typeof</span> <span class="tk-t">Signup</span>&gt;;
+
+<span class="tk-k">export</span> <span class="tk-k">type</span> <span class="tk-t">SignupResponse</span> =
+  { status: <span class="tk-n">201</span>; body: <span class="tk-t">Signup</span> } | { status: <span class="tk-n">422</span>; body: { errors: <span class="tk-t">Record</span>&lt;string, string&gt; } };
+
+<span class="tk-c">/** The first message for each field, keyed by its path. */</span>
+<span class="tk-k">function</span> <span class="tk-f">byField</span>(issues: <span class="tk-k">readonly</span> <span class="tk-t">ValidationIssue</span>[]): <span class="tk-t">Record</span>&lt;string, string&gt; {
+  <span class="tk-k">const</span> errors: <span class="tk-t">Record</span>&lt;string, string&gt; = {};
+  <span class="tk-k">for</span> (<span class="tk-k">const</span> issue <span class="tk-k">of</span> issues) errors[issue.path.<span class="tk-f">join</span>(<span class="tk-s">&quot;.&quot;</span>) || <span class="tk-s">&quot;(body)&quot;</span>] ??= issue.message;
+  <span class="tk-k">return</span> errors;
+}
+
+<span class="tk-k">export</span> <span class="tk-k">function</span> <span class="tk-f">handleSignup</span>(body: unknown): <span class="tk-t">SignupResponse</span> {
+  <span class="tk-k">return</span> <span class="tk-f">match</span>(<span class="tk-t">Signup</span>.<span class="tk-f">safeParse</span>(body), {
+    ok: (user): <span class="tk-t">SignupResponse</span> =&gt; ({ status: <span class="tk-n">201</span>, body: user }),
+    err: (error): <span class="tk-t">SignupResponse</span> =&gt; ({ status: <span class="tk-n">422</span>, body: { errors: <span class="tk-f">byField</span>(error.issues) } }),
+  });
+}</code></pre></figure>
+      <details class="rcp-test">
+        <summary>The test that checks it <span>api-payload.test.ts</span></summary>
+        <figure class="code-card"><figcaption><span>api-payload.test.ts</span><button class="copy" type="button" data-copy="import { describe, expect, it } from &quot;vitest&quot;;
+import { handleSignup } from &quot;./api-payload.js&quot;;
+
+describe(&quot;handleSignup&quot;, () =&gt; {
+  it(&quot;creates the user from a valid body&quot;, () =&gt; {
+    expect(handleSignup({ email: &quot;ada@example.com&quot;, age: 36, plan: &quot;pro&quot; })).toEqual({
+      status: 201,
+      body: { email: &quot;ada@example.com&quot;, age: 36, plan: &quot;pro&quot; },
+    });
+  });
+
+  it(&quot;answers 422 with one message per bad field&quot;, () =&gt; {
+    expect(handleSignup({ email: &quot;nope&quot;, age: 9, plan: &quot;gold&quot; })).toEqual({
+      status: 422,
+      body: {
+        errors: {
+          email: &quot;must be an email address&quot;,
+          age: &quot;must be 13 or older&quot;,
+          plan: 'no union variant matched (expected &quot;free&quot;, got &quot;gold&quot;; expected &quot;pro&quot;, got &quot;gold&quot;)',
+        },
+      },
+    });
+  });
+
+  it(&quot;rejects a body that is not an object&quot;, () =&gt; {
+    expect(handleSignup(&quot;hello&quot;)).toEqual({
+      status: 422,
+      body: { errors: { &quot;(body)&quot;: &quot;expected object, got string&quot; } },
+    });
+  });
+});
+">copy<span class="sr"> test</span></button></figcaption><pre><code><span class="tk-k">import</span> { describe, expect, it } <span class="tk-k">from</span> <span class="tk-s">&quot;vitest&quot;</span>;
+<span class="tk-k">import</span> { handleSignup } <span class="tk-k">from</span> <span class="tk-s">&quot;./api-payload.js&quot;</span>;
+
+<span class="tk-f">describe</span>(<span class="tk-s">&quot;handleSignup&quot;</span>, () =&gt; {
+  <span class="tk-f">it</span>(<span class="tk-s">&quot;creates the user from a valid body&quot;</span>, () =&gt; {
+    <span class="tk-f">expect</span>(<span class="tk-f">handleSignup</span>({ email: <span class="tk-s">&quot;ada@example.com&quot;</span>, age: <span class="tk-n">36</span>, plan: <span class="tk-s">&quot;pro&quot;</span> })).<span class="tk-f">toEqual</span>({
+      status: <span class="tk-n">201</span>,
+      body: { email: <span class="tk-s">&quot;ada@example.com&quot;</span>, age: <span class="tk-n">36</span>, plan: <span class="tk-s">&quot;pro&quot;</span> },
+    });
+  });
+
+  <span class="tk-f">it</span>(<span class="tk-s">&quot;answers 422 with one message per bad field&quot;</span>, () =&gt; {
+    <span class="tk-f">expect</span>(<span class="tk-f">handleSignup</span>({ email: <span class="tk-s">&quot;nope&quot;</span>, age: <span class="tk-n">9</span>, plan: <span class="tk-s">&quot;gold&quot;</span> })).<span class="tk-f">toEqual</span>({
+      status: <span class="tk-n">422</span>,
+      body: {
+        errors: {
+          email: <span class="tk-s">&quot;must be an email address&quot;</span>,
+          age: <span class="tk-s">&quot;must be 13 or older&quot;</span>,
+          plan: <span class="tk-s">'no union variant matched (expected &quot;free&quot;, got &quot;gold&quot;; expected &quot;pro&quot;, got &quot;gold&quot;)'</span>,
+        },
+      },
+    });
+  });
+
+  <span class="tk-f">it</span>(<span class="tk-s">&quot;rejects a body that is not an object&quot;</span>, () =&gt; {
+    <span class="tk-f">expect</span>(<span class="tk-f">handleSignup</span>(<span class="tk-s">&quot;hello&quot;</span>)).<span class="tk-f">toEqual</span>({
+      status: <span class="tk-n">422</span>,
+      body: { errors: { <span class="tk-s">&quot;(body)&quot;</span>: <span class="tk-s">&quot;expected object, got string&quot;</span> } },
+    });
+  });
+});</code></pre></figure>
+      </details>
+      <p class="api-links"><a href="https://github.com/cybercoretech/BetterJS/blob/main/examples/recipes/src/api-payload.ts" target="_blank" rel="noopener">recipe source ↗<span class="sr"> (opens in a new tab)</span></a> <a href="https://github.com/cybercoretech/BetterJS/blob/main/examples/recipes/src/api-payload.test.ts" target="_blank" rel="noopener">test source ↗<span class="sr"> (opens in a new tab)</span></a></p>
+      <nav class="rcp-pager" aria-label="Recipes"><a class="rcp-prev" href="/docs/recipes/config-file/"><small>← previous</small>Read a config file that might be broken</a><a class="rcp-next" href="/docs/recipes/fetch-retry/"><small>next →</small>Fetch with retries and a timeout</a></nav>
+    </main>
+
+    <section class="cc-contact-band" aria-label="Contact Cybercore Tech">
+      <cybercore-contact repo="BetterJS"><a href="mailto:dev@cybercoretech.net">dev@cybercoretech.net</a></cybercore-contact>
+    </section>
+    <footer class="footer">
+      <span>Copyright (c) 2026 Cybercore Tech · MIT licence</span>
+      <a href="https://github.com/cybercoretech/BetterJS" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a>
+      <a href="https://www.npmjs.com/org/betterjs-dev" target="_blank" rel="noopener">npm ↗<span class="sr"> (opens in a new tab)</span></a>
+    </footer>
+
+    <script type="module" src="https://cybercoretech.github.io/kit/chooser.js"></script>
+    <script type="module" src="https://cybercoretech.github.io/kit/contact.js"></script>
+    <script type="module" src="/js/docs.js"></script>
+  </body>
+</html>

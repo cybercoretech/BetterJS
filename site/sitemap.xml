@@ -44,4 +44,48 @@
     <loc>https://betterjs.pages.dev/docs/api/validation/</loc>
     <lastmod>2026-12-19</lastmod>
   </url>
+  <url>
+    <loc>https://betterjs.pages.dev/docs/recipes/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://betterjs.pages.dev/docs/recipes/config-file/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://betterjs.pages.dev/docs/recipes/api-payload/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://betterjs.pages.dev/docs/recipes/fetch-retry/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://betterjs.pages.dev/docs/recipes/batch-limit/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://betterjs.pages.dev/docs/recipes/standard-schema/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://betterjs.pages.dev/docs/recipes/group-totals/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://betterjs.pages.dev/docs/recipes/nested-state/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://betterjs.pages.dev/docs/recipes/dates/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://betterjs.pages.dev/docs/recipes/exhaustive-switch/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://betterjs.pages.dev/docs/recipes/typed-events/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
 </urlset>

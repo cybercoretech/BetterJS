@@ -1,0 +1,15 @@
+{
+  "$comment": "Order of the recipes on betterjs.pages.dev/docs/recipes/. Every src/<slug>.ts must be listed and have src/<slug>.test.ts.",
+  "order": [
+    "config-file",
+    "api-payload",
+    "fetch-retry",
+    "batch-limit",
+    "standard-schema",
+    "group-totals",
+    "nested-state",
+    "dates",
+    "exhaustive-switch",
+    "typed-events"
+  ]
+}

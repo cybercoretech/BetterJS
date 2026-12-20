@@ -41,7 +41,7 @@ jobs:
       - name: Format check
         run: pnpm format:check
 
-      - name: API reference up to date
+      - name: API reference and recipes up to date
         run: pnpm --filter @betterjs-dev/docs-tools api:check
 
       - name: Verify package artifacts

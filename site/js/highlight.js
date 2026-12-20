@@ -7,9 +7,9 @@ export const esc = (s) =>
     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
   );
 
-// ── tiny highlighter (TS + shell), enough for the snippets on this page ──
+// ── tiny highlighter (TS + shell): snippets, API examples and recipe files ──
 const TS =
-  /(\/\/[^\n]*)|(`(?:\\.|[^`])*`|"(?:\\.|[^"])*"|'(?:\\.|[^'])*')|\b(import|from|export|const|let|if|for|of|return|await|async|function|type|class|extends|new|super|this|true|false)\b|\b([A-Z][A-Za-z]+)\b|\b(\d+)\b|\b([a-z][A-Za-z]*)(?=\()/g;
+  /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|(`(?:\\.|[^`])*`|"(?:\\.|[^"])*"|'(?:\\.|[^'])*')|\b(import|from|export|const|let|if|else|for|of|while|switch|case|default|try|catch|throw|return|await|async|function|type|interface|readonly|as|typeof|instanceof|keyof|class|extends|new|super|this|true|false|null|undefined|void)\b|\b([A-Z][A-Za-z]+)\b|\b(\d+)\b|\b([a-z][A-Za-z]*)(?=\()/g;
 const SH = /(#[^\n]*)|\b(pnpm|npm|add|install)\b/g;
 export function highlight(code, lang) {
   const re = lang === "sh" ? SH : TS;

@@ -165,6 +165,7 @@ describe("checkLinks", () => {
     const pages = new Map([
       ["/docs/api/async/", page],
       ["/docs/api/", index],
+      ["/docs/recipes/", "<p>the nav links here; the CLI renders the real page</p>"],
     ]);
     expect(checkLinks(pages)).toEqual([]);
     pages.set("/docs/api/broken/", '<a href="/docs/api/async/#nope">x</a>');

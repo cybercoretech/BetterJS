@@ -1,22 +1,39 @@
 # @betterjs-dev/docs-tools
 
-Private tooling (not published). Generates the API reference on the website,
-`site/docs/api/`, from the package sources with [TypeDoc](https://typedoc.org).
+Private tooling (not published). Generates the docs on the website:
+
+- `site/docs/api/`: the API reference, from the package sources with
+  [TypeDoc](https://typedoc.org);
+- `site/docs/recipes/`: the recipes, from the tested files in
+  [`examples/recipes`](../../examples/recipes).
 
 ```sh
 pnpm build            # packages resolve each other through dist/
-pnpm docs:api         # write site/docs/api/
+pnpm docs:build       # write site/docs/ (`pnpm docs:api` is the same command)
 pnpm --filter @betterjs-dev/docs-tools api:check   # CI: fail if the pages are stale
 ```
 
 Both commands also fail when:
 
-- an internal link points at an anchor that does not exist, or
+- an internal link points at an anchor that does not exist,
+- a recipe has no test, or is missing from `examples/recipes/recipes.json`, or
 - `site/js/packages.js` disagrees with the code about a package's export
   count or version (the landing page shows those numbers).
 
-So after changing a doc comment, an export or a version: run `pnpm docs:api`
-and commit `site/docs/api/` (and `site/js/packages.js` if it complains).
+So after changing a doc comment, an export, a version or a recipe: run
+`pnpm docs:build` and commit `site/docs/` (and `site/js/packages.js` if it
+complains).
+
+## Adding a recipe
+
+1. Write `examples/recipes/src/<slug>.test.ts` first, then `<slug>.ts`.
+2. Start `<slug>.ts` with a `/** … */` comment: the first line is the title,
+   the paragraphs after it are the intro (`backticks` become code).
+3. Add the slug to `examples/recipes/recipes.json` where it should appear.
+4. `pnpm build && pnpm docs:build`, then commit.
+
+The page shows the file as it is (minus the header comment), links every
+name it imports from `@betterjs-dev/*` to its API entry, and shows the test.
 
 | File             | Does                                                     |
 | ---------------- | -------------------------------------------------------- |
@@ -24,6 +41,7 @@ and commit `site/docs/api/` (and `site/js/packages.js` if it complains).
 | `src/comment.js` | Doc comments → HTML (paragraphs, code, `{@link}`)        |
 | `src/model.js`   | Groups exports per package, resolves link targets        |
 | `src/pages.js`   | Page templates (index + one per package), link checker   |
+| `src/recipes.js` | Recipe parsing and pages (index + one per recipe)        |
 | `src/cli.js`     | Runs TypeDoc, checks, writes or compares the pages       |
 
 Code examples are highlighted at build time with `site/js/highlight.js`, the
