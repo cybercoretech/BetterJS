@@ -1,5 +1,9 @@
 # @betterjs-dev/result
 
+[![npm](https://img.shields.io/npm/v/@betterjs-dev/result?label=npm)](https://www.npmjs.com/package/@betterjs-dev/result)
+[![size](https://img.shields.io/bundlejs/size/@betterjs-dev/result?label=gzip)](https://bundlejs.com/?q=@betterjs-dev/result)
+[![licence: MIT](https://img.shields.io/npm/l/@betterjs-dev/result)](https://github.com/cybercoretech/BetterJS/blob/main/LICENSE)
+
 Explicit success/failure handling for TypeScript and JavaScript.
 
 `Result<T, E>` is either an `Ok<T>` holding a value or an `Err<E>` holding an

@@ -1,5 +1,9 @@
 # @betterjs-dev/datetime
 
+[![npm](https://img.shields.io/npm/v/@betterjs-dev/datetime?label=npm)](https://www.npmjs.com/package/@betterjs-dev/datetime)
+[![size](https://img.shields.io/bundlejs/size/@betterjs-dev/datetime?label=gzip)](https://bundlejs.com/?q=@betterjs-dev/datetime)
+[![licence: MIT](https://img.shields.io/npm/l/@betterjs-dev/datetime)](https://github.com/cybercoretech/BetterJS/blob/main/LICENSE)
+
 Date and time utilities for TypeScript and JavaScript. Pure functions over the
 native `Date`: nothing mutates its input.
 

@@ -1,5 +1,10 @@
 # 🧰 BetterJS
 
+[![CI](https://img.shields.io/github/actions/workflow/status/cybercoretech/BetterJS/ci.yml?branch=main&label=CI)](https://github.com/cybercoretech/BetterJS/actions/workflows/ci.yml)
+[![licence: MIT](https://img.shields.io/npm/l/@betterjs-dev/result)](LICENSE)
+[![types: TypeScript](https://img.shields.io/npm/types/@betterjs-dev/result)](https://betterjs.pages.dev/docs/api/)
+[![docs](https://img.shields.io/badge/docs-betterjs.pages.dev-c6f432)](https://betterjs.pages.dev)
+
 > ⚡ Making JavaScript development safer, more expressive, and more consistent.
 
 BetterJS is a TypeScript-first ecosystem of focused, composable packages for
@@ -30,17 +35,17 @@ right to build bigger things later.
 
 ## 📦 Packages
 
-| Package                     | Status       | Purpose                                                |
-| --------------------------- | ------------ | ------------------------------------------------------ |
-| `@betterjs-dev/result`      | ✅ Available | Explicit success/failure handling with `Result<T, E>`  |
-| `@betterjs-dev/async`       | ✅ Available | Bounded async control flow: retry, timeout, semaphores |
-| `@betterjs-dev/validation`  | ✅ Available | Runtime validation and data-shape checking             |
-| `@betterjs-dev/types`       | ✅ Available | Reusable TypeScript types and type-level utilities     |
-| `@betterjs-dev/collections` | ✅ Available | Collection operations: grouping, partitioning, sorting |
-| `@betterjs-dev/datetime`    | ✅ Available | Local-time date math, formatting and durations         |
-| `@betterjs-dev/immutable`   | ✅ Available | Immutable updates with structural sharing              |
-| `@betterjs-dev/utils`       | ✅ Available | General-purpose helpers: assertions, guards, equality  |
-| `@betterjs-dev/core`        | ✅ Available | Shared primitives: error base, typed emitter           |
+| Package                     | Version                                                                                                                             | Size                                                                                                                                    | Status       | Purpose                                                |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ------------ | ------------------------------------------------------ |
+| `@betterjs-dev/result`      | [![npm](https://img.shields.io/npm/v/@betterjs-dev/result?label=npm)](https://www.npmjs.com/package/@betterjs-dev/result)           | [![size](https://img.shields.io/bundlejs/size/@betterjs-dev/result?label=gzip)](https://bundlejs.com/?q=@betterjs-dev/result)           | ✅ Available | Explicit success/failure handling with `Result<T, E>`  |
+| `@betterjs-dev/async`       | [![npm](https://img.shields.io/npm/v/@betterjs-dev/async?label=npm)](https://www.npmjs.com/package/@betterjs-dev/async)             | [![size](https://img.shields.io/bundlejs/size/@betterjs-dev/async?label=gzip)](https://bundlejs.com/?q=@betterjs-dev/async)             | ✅ Available | Bounded async control flow: retry, timeout, semaphores |
+| `@betterjs-dev/validation`  | [![npm](https://img.shields.io/npm/v/@betterjs-dev/validation?label=npm)](https://www.npmjs.com/package/@betterjs-dev/validation)   | [![size](https://img.shields.io/bundlejs/size/@betterjs-dev/validation?label=gzip)](https://bundlejs.com/?q=@betterjs-dev/validation)   | ✅ Available | Runtime validation and data-shape checking             |
+| `@betterjs-dev/types`       | [![npm](https://img.shields.io/npm/v/@betterjs-dev/types?label=npm)](https://www.npmjs.com/package/@betterjs-dev/types)             | types only                                                                                                                              | ✅ Available | Reusable TypeScript types and type-level utilities     |
+| `@betterjs-dev/collections` | [![npm](https://img.shields.io/npm/v/@betterjs-dev/collections?label=npm)](https://www.npmjs.com/package/@betterjs-dev/collections) | [![size](https://img.shields.io/bundlejs/size/@betterjs-dev/collections?label=gzip)](https://bundlejs.com/?q=@betterjs-dev/collections) | ✅ Available | Collection operations: grouping, partitioning, sorting |
+| `@betterjs-dev/datetime`    | [![npm](https://img.shields.io/npm/v/@betterjs-dev/datetime?label=npm)](https://www.npmjs.com/package/@betterjs-dev/datetime)       | [![size](https://img.shields.io/bundlejs/size/@betterjs-dev/datetime?label=gzip)](https://bundlejs.com/?q=@betterjs-dev/datetime)       | ✅ Available | Local-time date math, formatting and durations         |
+| `@betterjs-dev/immutable`   | [![npm](https://img.shields.io/npm/v/@betterjs-dev/immutable?label=npm)](https://www.npmjs.com/package/@betterjs-dev/immutable)     | [![size](https://img.shields.io/bundlejs/size/@betterjs-dev/immutable?label=gzip)](https://bundlejs.com/?q=@betterjs-dev/immutable)     | ✅ Available | Immutable updates with structural sharing              |
+| `@betterjs-dev/utils`       | [![npm](https://img.shields.io/npm/v/@betterjs-dev/utils?label=npm)](https://www.npmjs.com/package/@betterjs-dev/utils)             | [![size](https://img.shields.io/bundlejs/size/@betterjs-dev/utils?label=gzip)](https://bundlejs.com/?q=@betterjs-dev/utils)             | ✅ Available | General-purpose helpers: assertions, guards, equality  |
+| `@betterjs-dev/core`        | [![npm](https://img.shields.io/npm/v/@betterjs-dev/core?label=npm)](https://www.npmjs.com/package/@betterjs-dev/core)               | [![size](https://img.shields.io/bundlejs/size/@betterjs-dev/core?label=gzip)](https://bundlejs.com/?q=@betterjs-dev/core)               | ✅ Available | Shared primitives: error base, typed emitter           |
 
 > 🧭 The package list is a direction, not a promise. Packages ship when they are
 > genuinely useful and meet the project's quality bar.
@@ -91,7 +96,7 @@ pnpm build
 # Run the test suites
 pnpm test
 
-# Type-check everything
+# Type-check everything, type tests included
 pnpm typecheck
 
 # Lint
@@ -117,6 +122,12 @@ A package is release-ready only when it is strict-typed, tested on both happy
 and failure paths, documented, and builds to usable JavaScript with type
 declarations. TypeScript's compile-time checks are never treated as runtime
 validation.
+
+The types are tested too: `expectTypeOf` assertions, and `// @ts-expect-error`
+lines for code that must not compile. Type-only tests live in each package's
+`src/types.test-d.ts`, which Vitest never runs; others sit beside the runtime
+tests. `pnpm typecheck` compiles all of them (through each package's
+`tsconfig.test.json`), so a broken type fails CI.
 
 ---
 

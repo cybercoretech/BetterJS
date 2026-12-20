@@ -1,5 +1,9 @@
 # @betterjs-dev/immutable
 
+[![npm](https://img.shields.io/npm/v/@betterjs-dev/immutable?label=npm)](https://www.npmjs.com/package/@betterjs-dev/immutable)
+[![size](https://img.shields.io/bundlejs/size/@betterjs-dev/immutable?label=gzip)](https://bundlejs.com/?q=@betterjs-dev/immutable)
+[![licence: MIT](https://img.shields.io/npm/l/@betterjs-dev/immutable)](https://github.com/cybercoretech/BetterJS/blob/main/LICENSE)
+
 Immutable data helpers and patterns for TypeScript and JavaScript. Every
 function returns a new value (or a frozen one) and never changes its input's
 contents.

@@ -1,5 +1,9 @@
 # @betterjs-dev/core
 
+[![npm](https://img.shields.io/npm/v/@betterjs-dev/core?label=npm)](https://www.npmjs.com/package/@betterjs-dev/core)
+[![size](https://img.shields.io/bundlejs/size/@betterjs-dev/core?label=gzip)](https://bundlejs.com/?q=@betterjs-dev/core)
+[![licence: MIT](https://img.shields.io/npm/l/@betterjs-dev/core)](https://github.com/cybercoretech/BetterJS/blob/main/LICENSE)
+
 Shared foundations and common primitives for the BetterJS ecosystem.
 
 **Admission criterion:** `core` holds low-level runtime primitives that other
