@@ -1,5 +1,9 @@
 # @betterjs-dev/validation
 
+[![npm](https://img.shields.io/npm/v/@betterjs-dev/validation?label=npm)](https://www.npmjs.com/package/@betterjs-dev/validation)
+[![size](https://img.shields.io/bundlejs/size/@betterjs-dev/validation?label=gzip)](https://bundlejs.com/?q=@betterjs-dev/validation)
+[![licence: MIT](https://img.shields.io/npm/l/@betterjs-dev/validation)](https://github.com/cybercoretech/BetterJS/blob/main/LICENSE)
+
 Runtime validation and data-shape checking for TypeScript and JavaScript.
 
 TypeScript types vanish at runtime. This package checks the data that actually

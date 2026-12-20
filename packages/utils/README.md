@@ -1,5 +1,9 @@
 # @betterjs-dev/utils
 
+[![npm](https://img.shields.io/npm/v/@betterjs-dev/utils?label=npm)](https://www.npmjs.com/package/@betterjs-dev/utils)
+[![size](https://img.shields.io/bundlejs/size/@betterjs-dev/utils?label=gzip)](https://bundlejs.com/?q=@betterjs-dev/utils)
+[![licence: MIT](https://img.shields.io/npm/l/@betterjs-dev/utils)](https://github.com/cybercoretech/BetterJS/blob/main/LICENSE)
+
 Carefully selected general-purpose utilities for TypeScript and JavaScript.
 
 **Admission criterion:** a function belongs here only if it is general-purpose,

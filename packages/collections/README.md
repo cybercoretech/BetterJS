@@ -1,5 +1,9 @@
 # @betterjs-dev/collections
 
+[![npm](https://img.shields.io/npm/v/@betterjs-dev/collections?label=npm)](https://www.npmjs.com/package/@betterjs-dev/collections)
+[![size](https://img.shields.io/bundlejs/size/@betterjs-dev/collections?label=gzip)](https://bundlejs.com/?q=@betterjs-dev/collections)
+[![licence: MIT](https://img.shields.io/npm/l/@betterjs-dev/collections)](https://github.com/cybercoretech/BetterJS/blob/main/LICENSE)
+
 Useful collection abstractions and operations for TypeScript and JavaScript.
 
 Plain functions over plain arrays and objects: no wrapper classes, no hidden

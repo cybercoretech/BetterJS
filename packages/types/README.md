@@ -1,5 +1,8 @@
 # @betterjs-dev/types
 
+[![npm](https://img.shields.io/npm/v/@betterjs-dev/types?label=npm)](https://www.npmjs.com/package/@betterjs-dev/types)
+[![licence: MIT](https://img.shields.io/npm/l/@betterjs-dev/types)](https://github.com/cybercoretech/BetterJS/blob/main/LICENSE)
+
 Reusable TypeScript types and type-level utilities. Types only: nothing is
 emitted at runtime.
 
