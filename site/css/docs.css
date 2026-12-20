@@ -1,0 +1,475 @@
+/* BetterJS API reference pages (generated into docs/api/ by tools/docs).
+   Same 11 chooser variables as site.css; --c is the package's line colour. */
+
+.nav a[aria-current="page"],
+.drawer a[aria-current="page"] {
+  color: var(--white);
+  box-shadow: inset 0 -2px 0 var(--acid);
+}
+
+/* ── layout ── */
+.api {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  align-items: start;
+}
+.api-side {
+  position: sticky;
+  top: 61px;
+  max-height: calc(100dvh - 61px);
+  overflow-y: auto;
+  padding: 32px 18px 40px var(--pad);
+  border-right: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  align-content: start;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) var(--bg);
+}
+.api-side::-webkit-scrollbar {
+  width: 8px;
+}
+.api-side::-webkit-scrollbar-thumb {
+  background: var(--line);
+}
+.api-side ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.api-label {
+  font: 600 11px/1.2 var(--mono);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* package list */
+.api-pkgs ul {
+  display: grid;
+  gap: 2px;
+  margin-top: 12px;
+}
+.api-pkgs a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 8px;
+  font: 500 13px/1.3 var(--mono);
+  color: var(--soft);
+  text-decoration: none;
+}
+.api-pkgs a:hover {
+  color: var(--white);
+}
+.api-pkgs i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--c);
+  flex: none;
+}
+.api-pkgs a[aria-current="page"] {
+  color: var(--white);
+  background: color-mix(in srgb, var(--c) 14%, transparent);
+}
+.api-pkgs a[aria-current="page"] i {
+  background: var(--c);
+}
+
+/* on this page */
+.api-onpage summary {
+  cursor: pointer;
+  font: 600 12px/1 var(--mono);
+  color: var(--pink);
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+  padding: 6px 0;
+  min-height: 24px;
+}
+.api-onpage summary::before {
+  content: "// ";
+}
+.api-onpage summary span {
+  color: var(--muted);
+}
+.api-onpage > ul {
+  display: grid;
+  gap: 16px;
+  margin-top: 14px;
+}
+.api-onpage li ul {
+  margin-top: 6px;
+}
+.api-onpage li li a {
+  display: block;
+  padding: 4px 8px;
+  font: 400 13px/1.35 var(--mono);
+  color: var(--soft);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.api-onpage li li a:hover {
+  color: var(--white);
+  background: color-mix(in srgb, var(--white) 5%, transparent);
+}
+
+/* ── package header ── */
+.api-main {
+  padding: 40px var(--pad) 72px;
+  min-width: 0;
+  max-width: 1000px;
+}
+.api-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  padding-bottom: 34px;
+  border-bottom: 1px solid var(--line);
+}
+.api-head .sub {
+  margin-top: 0;
+}
+.api-title {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+.api-title .ring,
+.api-card .ring {
+  border-radius: 50%;
+  background: var(--bg);
+  border: 5px solid var(--c);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.api-title .ring {
+  width: 66px;
+  height: 66px;
+}
+.api-h {
+  margin: 0;
+  max-width: none;
+  font: 900 clamp(34px, 5.4vw, 66px)/0.95 var(--sans);
+  font-stretch: 118%;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.api-pkg {
+  margin-top: 8px;
+  font: 400 13px/1.4 var(--mono);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.api-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  font: 500 13px/1.4 var(--mono);
+}
+.api-links a {
+  color: var(--c);
+  text-decoration: none;
+}
+.api-links a:hover {
+  text-decoration: underline;
+}
+
+/* ── entries ── */
+.api-group {
+  padding-top: 52px;
+}
+.api-gh {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--c);
+  font: 900 22px/1 var(--sans);
+  font-stretch: 118%;
+  letter-spacing: 0.02em;
+}
+.api-gh span {
+  font: 500 12px/1 var(--mono);
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.api-entry {
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+}
+.api-entry:target {
+  box-shadow: inset 3px 0 0 var(--c);
+  padding-left: 16px;
+}
+.api-entry-h {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+}
+.api-entry-h h3 {
+  font: 700 19px/1.35 var(--mono);
+  overflow-wrap: anywhere;
+}
+.api-entry-h h3 a {
+  display: inline-block;
+  min-width: 24px;
+  color: var(--white);
+  text-decoration: none;
+}
+.api-entry-h h3 a:hover {
+  color: var(--c);
+}
+.api-kind {
+  font: 600 11px/1 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--c);
+  border: 1px solid color-mix(in srgb, var(--c) 50%, transparent);
+  padding: 4px 6px;
+  flex: none;
+}
+.api-src {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  font: 400 12px/1.3 var(--mono);
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.api-src:hover {
+  color: var(--white);
+}
+.api-doc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 16px;
+  min-width: 0;
+}
+.api-doc p,
+.api-member dd p {
+  color: var(--soft);
+  max-width: 72ch;
+}
+.api-doc p code,
+.api-member dd code,
+.api-head .sub code {
+  font: 400 0.88em/1 var(--mono);
+  padding: 2px 5px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.api-doc p a,
+.api-member dd a {
+  color: var(--c);
+  text-decoration: none;
+}
+.api-doc p a code,
+.api-member dd a code {
+  color: var(--c);
+  border-color: color-mix(in srgb, var(--c) 40%, var(--line));
+}
+.api-doc p a:hover code,
+.api-member dd a:hover code {
+  background: color-mix(in srgb, var(--c) 12%, var(--panel));
+}
+.api-sig {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--c);
+  overflow-x: auto;
+  font: 400 13.5px/1.6 var(--mono);
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) var(--panel);
+}
+.api-sig a.tk-t,
+.api-member a.tk-t {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  /* a 24px+ tap area without moving the code: padding, cancelled sideways */
+  padding: 4px;
+  margin-inline: -4px;
+}
+.api-throws {
+  border-left: 3px solid var(--pink);
+  padding: 4px 0 4px 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.api-throws .api-label {
+  color: var(--pink);
+}
+
+/* members of interfaces, classes and namespaces */
+.api-members {
+  margin: 0;
+  border: 1px solid var(--line);
+}
+.api-member {
+  padding: 12px 14px;
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+.api-member:first-child {
+  border-top: 0;
+}
+.api-member:target {
+  box-shadow: inset 3px 0 0 var(--c);
+}
+.api-member pre {
+  margin: 0;
+  overflow-x: auto;
+  font: 400 13px/1.55 var(--mono);
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) var(--bg);
+}
+.api-member dd {
+  margin: 6px 0 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.api-member dd:empty {
+  display: none;
+}
+.api-member dd p {
+  font-size: 14.5px;
+}
+.api-ns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.api-ns > .api-label {
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--white);
+}
+.api-ns-body {
+  margin-top: 6px !important;
+  color: var(--soft);
+}
+
+/* ── index ── */
+.api-home {
+  padding-bottom: 72px;
+}
+.api-home .api-h {
+  margin-top: 12px;
+}
+.api-filter {
+  margin-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.api-filter label {
+  font: 600 12px/1 var(--mono);
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+.api-filter input {
+  flex: 1 1 260px;
+  max-width: 460px;
+  min-height: 44px;
+  padding: 10px 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--white);
+  font: 400 14px/1.3 var(--mono);
+  border-radius: 0;
+}
+.api-filter input::placeholder {
+  color: var(--muted);
+}
+.api-filter input:focus-visible {
+  outline-offset: 0;
+}
+#api-count {
+  font: 400 12px/1.3 var(--mono);
+  color: var(--muted);
+}
+.api-line {
+  margin-top: 46px;
+}
+.api-index {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: 16px;
+}
+.api-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  align-content: start;
+  padding: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--c);
+  min-width: 0;
+}
+.api-card > a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--white);
+  text-decoration: none;
+}
+.api-card .ring {
+  width: 46px;
+  height: 46px;
+  border-width: 4px;
+}
+.api-card b {
+  display: block;
+  font: 700 17px/1.2 var(--mono);
+}
+.api-card small {
+  display: block;
+  margin-top: 2px;
+  font: 400 13px/1.3 var(--sans);
+  color: var(--muted);
+}
+.api-card > a:hover b {
+  color: var(--c);
+}
+.api-meta {
+  font: 400 12px/1.4 var(--mono);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.api-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.api-chips a {
+  display: inline-block;
+  padding: 3px 7px;
+  font: 400 12.5px/1.3 var(--mono);
+  color: var(--soft);
+  border: 1px solid var(--line);
+  text-decoration: none;
+}
+.api-chips a:hover {
+  color: var(--white);
+  border-color: var(--c);
+}

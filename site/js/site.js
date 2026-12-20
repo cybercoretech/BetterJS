@@ -1,48 +1,15 @@
-// BetterJS site: live Result demo, line map, spec plates, copy buttons, drawer.
+// BetterJS landing page: live Result demo, line map, spec plates (copy buttons
+// and the drawer live in chrome.js).
 import { tryCatch, map, match } from "../vendor/betterjs-result-0.1.0.js";
 import { PACKAGES, LINES, STATS, glyph } from "./packages.js";
+import { esc, highlight } from "./highlight.js";
+import "./chrome.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const esc = (s) =>
-  String(s).replace(
-    /[&<>"]/g,
-    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
-  );
 const P = Object.fromEntries(PACKAGES.map((p) => [p.id, p]));
 const LINE = Object.fromEntries(LINES.map((l) => [l.id, l]));
 
-// ── tiny highlighter (TS + shell), enough for the snippets on this page ──
-const TS =
-  /(\/\/[^\n]*)|(`(?:\\.|[^`])*`|"(?:\\.|[^"])*"|'(?:\\.|[^'])*')|\b(import|from|export|const|let|if|for|of|return|await|async|function|type|class|extends|new|super|this|true|false)\b|\b([A-Z][A-Za-z]+)\b|\b(\d+)\b|\b([a-z][A-Za-z]*)(?=\()/g;
-const SH = /(#[^\n]*)|\b(pnpm|npm|add|install)\b/g;
-function highlight(code, lang) {
-  const re = lang === "sh" ? SH : TS;
-  let out = "",
-    last = 0;
-  for (const m of code.matchAll(re)) {
-    out += esc(code.slice(last, m.index));
-    const cls =
-      lang === "sh"
-        ? m[1]
-          ? "c"
-          : "f"
-        : m[1]
-          ? "c"
-          : m[2]
-            ? "s"
-            : m[3]
-              ? "k"
-              : m[4]
-                ? "t"
-                : m[5]
-                  ? "n"
-                  : "f";
-    out += `<span class="tk-${cls}">${esc(m[0])}</span>`;
-    last = m.index + m[0].length;
-  }
-  return out + esc(code.slice(last));
-}
 function paintCode(root = document) {
   $$("code[data-hl]", root).forEach((el) => {
     el.innerHTML = highlight(el.textContent, el.dataset.hl);
@@ -146,53 +113,6 @@ $("#lines").addEventListener("click", (e) => {
 $(".sheet-close").addEventListener("click", () => sheet.close());
 sheet.addEventListener("click", (e) => {
   if (e.target === sheet) sheet.close();
-});
-
-// ── copy buttons ──
-document.addEventListener("click", async (e) => {
-  const btn = e.target.closest("[data-copy]");
-  if (!btn) return;
-  try {
-    await navigator.clipboard.writeText(btn.dataset.copy);
-    const flag = btn.querySelector(".copied");
-    if (flag) {
-      flag.textContent = "copied";
-      setTimeout(() => {
-        flag.textContent = "";
-      }, 1600);
-    } else {
-      const was = btn.firstChild.textContent;
-      btn.firstChild.textContent = "copied";
-      setTimeout(() => {
-        btn.firstChild.textContent = was;
-      }, 1600);
-    }
-  } catch {
-    /* clipboard blocked: the command is visible on the button */
-  }
-});
-
-// ── drawer ──
-const burger = $(".burger"),
-  drawer = $("#drawer");
-function setDrawer(open) {
-  drawer.style.top = `${$(".bar").getBoundingClientRect().bottom}px`;
-  drawer.hidden = !open;
-  burger.setAttribute("aria-expanded", String(open));
-  burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-}
-burger.addEventListener("click", () => setDrawer(drawer.hidden));
-drawer.addEventListener("click", (e) => {
-  if (e.target.closest("a")) setDrawer(false);
-});
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !drawer.hidden) {
-    setDrawer(false);
-    burger.focus();
-  }
-});
-matchMedia("(min-width: 1025px)").addEventListener("change", (e) => {
-  if (e.matches) setDrawer(false);
 });
 
 paintCode();
