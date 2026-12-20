@@ -1106,3 +1106,17 @@ h2 {
     transition: none;
   }
 }
+
+.hero-post {
+  margin-top: 18px;
+  font: 400 15px/1.5 var(--sans);
+}
+.hero-post a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--soft);
+}
+.hero-post a:hover {
+  color: var(--acid);
+}
