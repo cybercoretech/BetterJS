@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BetterJS compared · neverthrow, zod, valibot, p-retry, remeda, date-fns, immer</title>
+    <meta name="description" content="When to use BetterJS, and when to pick neverthrow, zod, valibot, p-retry, p-limit, remeda, date-fns or immer instead. Every claim links to that library's docs." />
+    <meta name="theme-color" content="#0a0c10" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href="https://betterjs.pages.dev/docs/compare/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BetterJS" />
+    <meta property="og:title" content="BetterJS compared · neverthrow, zod, valibot, p-retry, remeda, date-fns, immer" />
+    <meta property="og:description" content="When to use BetterJS, and when to pick neverthrow, zod, valibot, p-retry, p-limit, remeda, date-fns or immer instead. Every claim links to that library's docs." />
+    <meta property="og:url" content="https://betterjs.pages.dev/docs/compare/" />
+    <meta property="og:image" content="https://betterjs.pages.dev/assets/cards/social.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="BetterJS: a rail switch splits one track into an ok track and an err track" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="https://cybercoretech.github.io/kit/chooser.css" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <script>
+      window.SITE = { siteLabel: "BETTERJS · SIGNAL YARD" };
+    </script>
+    <style id="cc-mobile-first">
+      @media (max-width: 1024px) {
+        .nav { display: none; }
+        .burger { display: inline-flex; }
+        .bar { gap: 14px; }
+        .api { grid-template-columns: minmax(0, 1fr); }
+        .api-side { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); padding: 18px var(--pad); }
+        .api-pkgs ul { display: flex; flex-wrap: wrap; gap: 6px; }
+        .api-pkgs a { border: 1px solid var(--line); padding: 6px 10px; min-height: 32px; }
+      }
+      @media (max-width: 760px) {
+        .plate { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .plate > div:nth-child(3) { border-left: 0; }
+        .plate > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+        .api-entry-h { flex-wrap: wrap; }
+        .api-src { margin-left: 0; width: 100%; }
+        .api-index { grid-template-columns: minmax(0, 1fr); }
+      }
+      @media (max-width: 420px) {
+        .mark span { font-size: 17px; }
+        .md { font-size: 11px; }
+        .bar { gap: 10px; padding-left: 12px; padding-right: 12px; }
+      }
+      @media (pointer: coarse) {
+        .footer a, .api-src, .api-links a, .api-chips a, .api-onpage a { min-height: 24px; display: inline-flex; align-items: center; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="bar">
+      <a class="mark" href="/" aria-label="BetterJS home">
+        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path class="m-in" d="M2 16H11" />
+          <path class="m-ok" d="M11 16L17 8H30" />
+          <path class="m-err" d="M11 16L17 24H30" />
+          <circle cx="3.5" cy="16" r="3.5" />
+        </svg>
+        <span>BetterJS</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/#map">Line map</a>
+        <a href="/#start">Quick start</a>
+        <a href="/docs/api/">API</a>
+        <a href="/docs/recipes/">Recipes</a>
+        <a href="/docs/compare/" aria-current="page">Compare</a>
+        <a href="https://github.com/cybercoretech/BetterJS" target="_blank" rel="noopener">GitHub ↗<span class="sr"> (opens in a new tab)</span></a>
+        <a href="https://www.npmjs.com/org/betterjs-dev" target="_blank" rel="noopener">npm ↗<span class="sr"> (opens in a new tab)</span></a>
+      </nav>
+      <span class="spacer"></span>
+      <a data-cybercore-master-docs class="md" href="https://cybercoretech.github.io/cybercore/docs.html" target="_blank" rel="noopener">MASTER DOCS ↗<span class="sr"> (opens in a new tab)</span></a>
+      <cybercore-theme-chooser compact match=".nav a"></cybercore-theme-chooser>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <nav class="drawer" id="drawer" aria-label="Site" hidden>
+      <a href="/#map">Line map</a>
+        <a href="/#start">Quick start</a>
+        <a href="/docs/api/">API</a>
+        <a href="/docs/recipes/">Recipes</a>
+        <a href="/docs/compare/" aria-current="page">Compare</a>
+        <a href="https://github.com/cybercoretech/BetterJS" target="_blank" rel="noopener">GitHub ↗<span class="sr"> (opens in a new tab)</span></a>
+        <a href="https://www.npmjs.com/org/betterjs-dev" target="_blank" rel="noopener">npm ↗<span class="sr"> (opens in a new tab)</span></a>
+    </nav>
+
+    <main id="main" class="section cmp-page">
+      <p class="kick">// compare</p>
+      <h1 class="api-h">When to use BetterJS. And when not to.</h1>
+      <p class="sub">BetterJS is small packages that share one <code>Result</code> type. The libraries below go deeper in their own area, and often that's what you need. Each section does the same task both ways and says plainly when to pick the other one.</p>
+      <p class="cmp-honest">The BetterJS code is tested in CI. The other code follows each library's own docs and is not run by our CI. Sizes are each project's own figures, measured in different ways, so compare them loosely. Checked against their docs on 2026-12-19; if something has changed, <a href="https://github.com/cybercoretech/BetterJS/issues" target="_blank" rel="noopener">open an issue ↗<span class="sr"> (opens in a new tab)</span></a>.</p>
+      <div class="cmp-table-wrap">
+        <table class="cmp-table">
+          <thead><tr><th scope="col">You need</th><th scope="col">BetterJS</th><th scope="col">Often picked instead</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="#result">ok / err instead of throw</a></th><td><a href="/docs/api/result/">result</a> <small>1.2 KB</small></td><td>neverthrow</td></tr>
+            <tr><th scope="row"><a href="#validation">runtime shape checks</a></th><td><a href="/docs/api/validation/">validation</a> <small>2.3 KB</small></td><td>zod, valibot</td></tr>
+            <tr><th scope="row"><a href="#async">retry · timeout · limits</a></th><td><a href="/docs/api/async/">async</a> <small>2.7 KB</small></td><td>p-retry + p-limit</td></tr>
+            <tr><th scope="row"><a href="#collections">group · partition · sort</a></th><td><a href="/docs/api/collections/">collections</a> <small>1.7 KB</small></td><td>remeda</td></tr>
+            <tr><th scope="row"><a href="#datetime">local-time date math</a></th><td><a href="/docs/api/datetime/">datetime</a> <small>1.6 KB</small></td><td>date-fns</td></tr>
+            <tr><th scope="row"><a href="#immutable">structural-sharing updates</a></th><td><a href="/docs/api/immutable/">immutable</a> <small>1.5 KB</small></td><td>immer</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <section class="cmp" id="result" aria-labelledby="h-result">
+        <p class="kick">// 01 · <a href="/docs/api/result/">result</a> vs <a href="https://github.com/supermacro/neverthrow#readme" target="_blank" rel="noopener">neverthrow ↗<span class="sr"> (opens in a new tab)</span></a></p>
+        <h2 class="cmp-h" id="h-result">Parse a port number, then describe it</h2>
+        <div class="cmp-pair">
+          <figure class="code-card cmp-code"><figcaption><span>betterjs-result.ts</span><span class="cmp-note">tested in CI · <a href="https://github.com/cybercoretech/BetterJS/blob/main/examples/recipes/src/compare/result.ts" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></span></figcaption><pre><code><span class="tk-k">import</span> { err, map, match, ok, <span class="tk-k">type</span> <span class="tk-t">Result</span> } <span class="tk-k">from</span> <span class="tk-s">&quot;@betterjs-dev/result&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">function</span> <span class="tk-f">parsePort</span>(text: string): <span class="tk-t">Result</span>&lt;number, string&gt; {
+  <span class="tk-k">const</span> n = <span class="tk-t">Number</span>(text);
+  <span class="tk-k">return</span> <span class="tk-t">Number</span>.<span class="tk-f">isInteger</span>(n) &amp;&amp; n &gt;= <span class="tk-n">1</span> &amp;&amp; n &lt;= <span class="tk-n">65535</span> ? <span class="tk-f">ok</span>(n) : <span class="tk-f">err</span>(<span class="tk-s">`not a port: ${text}`</span>);
+}
+
+<span class="tk-k">export</span> <span class="tk-k">const</span> nextPort = (text: string) =&gt;
+  <span class="tk-f">match</span>(
+    <span class="tk-f">map</span>(<span class="tk-f">parsePort</span>(text), (port) =&gt; port + <span class="tk-n">1</span>),
+    {
+      ok: (next) =&gt; <span class="tk-s">`next port is ${next}`</span>,
+      err: (message) =&gt; message,
+    },
+  );</code></pre></figure>
+          <figure class="code-card cmp-code"><figcaption><span>neverthrow.ts</span><span class="cmp-note">from their docs · not run by our CI</span></figcaption><pre><code><span class="tk-k">import</span> { err, ok, <span class="tk-k">type</span> <span class="tk-t">Result</span> } <span class="tk-k">from</span> <span class="tk-s">&quot;neverthrow&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">function</span> <span class="tk-f">parsePort</span>(text: string): <span class="tk-t">Result</span>&lt;number, string&gt; {
+  <span class="tk-k">const</span> n = <span class="tk-t">Number</span>(text);
+  <span class="tk-k">return</span> <span class="tk-t">Number</span>.<span class="tk-f">isInteger</span>(n) &amp;&amp; n &gt;= <span class="tk-n">1</span> &amp;&amp; n &lt;= <span class="tk-n">65535</span> ? <span class="tk-f">ok</span>(n) : <span class="tk-f">err</span>(<span class="tk-s">`not a port: ${text}`</span>);
+}
+
+<span class="tk-k">export</span> <span class="tk-k">const</span> nextPort = (text: string) =&gt;
+  <span class="tk-f">parsePort</span>(text)
+    .<span class="tk-f">map</span>((port) =&gt; port + <span class="tk-n">1</span>)
+    .<span class="tk-f">match</span>(
+      (next) =&gt; <span class="tk-s">`next port is ${next}`</span>,
+      (message) =&gt; message,
+    );</code></pre></figure>
+        </div>
+        <div class="cmp-pick">
+          <div><h3>Pick BetterJS result if</h3><ul><li>Results are plain <code>{ ok, value }</code> objects: they survive <code>JSON.stringify</code>, <code>postMessage</code> and <code>structuredClone</code> as they are.</li><li>You want the same Result type across validation, dates and async helpers.</li></ul><p class="cmp-size">whole package: 1.2 KB gzipped</p></div>
+          <div><h3>Pick neverthrow if</h3><ul><li>You prefer method chaining to nested function calls.</li><li>You chain many async steps: <code>ResultAsync</code> reads better than awaiting each <code>Promise&lt;Result&gt;</code>.</li><li>You need to collect every error from a list (BetterJS <code>all</code> returns the first).</li></ul></div>
+        </div>
+        <details class="cmp-facts">
+          <summary>What their docs say <span>3 sources</span></summary>
+          <ul><li>Results are classes: you chain <code>.map</code>, <code>.andThen</code> and <code>.match</code> on the value itself. <a href="https://github.com/supermacro/neverthrow#readme" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></li><li><code>ResultAsync</code> wraps a promise of a Result, so async steps chain the same way. <a href="https://github.com/supermacro/neverthrow#readme" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></li><li><code>combine</code> stops at the first error; <code>combineWithAllErrors</code> collects every error. <a href="https://github.com/supermacro/neverthrow#readme" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></li></ul>
+        </details>
+      </section>
+      <section class="cmp" id="validation" aria-labelledby="h-validation">
+        <p class="kick">// 02 · <a href="/docs/api/validation/">validation</a> vs <a href="https://zod.dev" target="_blank" rel="noopener">zod ↗<span class="sr"> (opens in a new tab)</span></a> <a href="https://valibot.dev" target="_blank" rel="noopener">valibot ↗<span class="sr"> (opens in a new tab)</span></a></p>
+        <h2 class="cmp-h" id="h-validation">Check a user object and list every problem</h2>
+        <div class="cmp-pair">
+          <figure class="code-card cmp-code"><figcaption><span>betterjs-validation.ts</span><span class="cmp-note">tested in CI · <a href="https://github.com/cybercoretech/BetterJS/blob/main/examples/recipes/src/compare/validation.ts" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></span></figcaption><pre><code><span class="tk-k">import</span> { number, object, string } <span class="tk-k">from</span> <span class="tk-s">&quot;@betterjs-dev/validation&quot;</span>;
+
+<span class="tk-k">const</span> <span class="tk-t">User</span> = <span class="tk-f">object</span>({
+  name: <span class="tk-f">string</span>(),
+  age: <span class="tk-f">number</span>().<span class="tk-f">refine</span>((n) =&gt; n &gt;= <span class="tk-n">0</span>, <span class="tk-s">&quot;must be 0 or more&quot;</span>),
+});
+
+<span class="tk-k">export</span> <span class="tk-k">function</span> <span class="tk-f">checkUser</span>(input: unknown) {
+  <span class="tk-k">const</span> result = <span class="tk-t">User</span>.<span class="tk-f">safeParse</span>(input);
+  <span class="tk-k">return</span> result.ok ? <span class="tk-s">`hello ${result.value.name}`</span> : result.error.issues.<span class="tk-f">map</span>((i) =&gt; i.message);
+}</code></pre></figure>
+          <figure class="code-card cmp-code"><figcaption><span>zod.ts</span><span class="cmp-note">from their docs · not run by our CI</span></figcaption><pre><code><span class="tk-k">import</span> * <span class="tk-k">as</span> z <span class="tk-k">from</span> <span class="tk-s">&quot;zod&quot;</span>;
+
+<span class="tk-k">const</span> <span class="tk-t">User</span> = z.<span class="tk-f">object</span>({ name: z.<span class="tk-f">string</span>(), age: z.<span class="tk-f">number</span>().<span class="tk-f">min</span>(<span class="tk-n">0</span>) });
+
+<span class="tk-k">export</span> <span class="tk-k">function</span> <span class="tk-f">checkUser</span>(input: unknown) {
+  <span class="tk-k">const</span> result = <span class="tk-t">User</span>.<span class="tk-f">safeParse</span>(input);
+  <span class="tk-k">return</span> result.success ? <span class="tk-s">`hello ${result.data.name}`</span> : result.error.issues.<span class="tk-f">map</span>((i) =&gt; i.message);
+}</code></pre></figure>
+          <figure class="code-card cmp-code"><figcaption><span>valibot.ts</span><span class="cmp-note">from their docs · not run by our CI</span></figcaption><pre><code><span class="tk-k">import</span> * <span class="tk-k">as</span> v <span class="tk-k">from</span> <span class="tk-s">&quot;valibot&quot;</span>;
+
+<span class="tk-k">const</span> <span class="tk-t">User</span> = v.<span class="tk-f">object</span>({ name: v.<span class="tk-f">string</span>(), age: v.<span class="tk-f">pipe</span>(v.<span class="tk-f">number</span>(), v.<span class="tk-f">minValue</span>(<span class="tk-n">0</span>)) });
+
+<span class="tk-k">export</span> <span class="tk-k">function</span> <span class="tk-f">checkUser</span>(input: unknown) {
+  <span class="tk-k">const</span> result = v.<span class="tk-f">safeParse</span>(<span class="tk-t">User</span>, input);
+  <span class="tk-k">return</span> result.success ? <span class="tk-s">`hello ${result.output.name}`</span> : result.issues.<span class="tk-f">map</span>((i) =&gt; i.message);
+}</code></pre></figure>
+        </div>
+        <div class="cmp-pick">
+          <div><h3>Pick BetterJS validation if</h3><ul><li>You want validation that returns the same <code>Result</code> as the rest of your code.</li><li>A small, fixed set of validators is enough: strings, numbers, booleans, literals, arrays, objects, unions, plus <code>refine</code> and <code>transform</code>.</li></ul><p class="cmp-size">whole package: 2.3 KB gzipped</p></div>
+          <div><h3>Pick zod / valibot if</h3><ul><li>You need built-in formats (email, URL, UUID, dates), error-message i18n or JSON Schema output.</li><li>You want a large ecosystem of form and router integrations built around that library.</li><li>Both implement Standard Schema, so you can mix them: <code>fromStandard</code> runs a zod or valibot schema and returns a Result (recipe 05).</li></ul></div>
+        </div>
+        <details class="cmp-facts">
+          <summary>What their docs say <span>4 sources</span></summary>
+          <ul><li>Every Zod 4 schema implements Standard Schema (vendor <code>zod</code>, version 1). <a href="https://github.com/colinhacks/zod/blob/main/packages/zod/src/v4/core/schemas.ts" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></li><li>Zod's own figures for a four-key object schema: 24.1 KB with <code>zod</code>, 4.6 KB with Zod Mini. <a href="https://github.com/colinhacks/zod/blob/main/packages/docs/content/compile.mdx" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></li><li>Valibot's own figure for a login form schema: 1.4 kB, thanks to tree shaking. <a href="https://valibot.dev/guides/comparison/" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></li><li>Valibot schemas work through the Standard Schema interface too. <a href="https://valibot.dev/guides/integrate-valibot/" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></li></ul>
+        </details>
+      </section>
+      <section class="cmp" id="async" aria-labelledby="h-async">
+        <p class="kick">// 03 · <a href="/docs/api/async/">async</a> vs <a href="https://github.com/sindresorhus/p-retry#options" target="_blank" rel="noopener">p-retry + p-limit ↗<span class="sr"> (opens in a new tab)</span></a></p>
+        <h2 class="cmp-h" id="h-async">Retry a flaky call, and fetch many URLs 5 at a time</h2>
+        <div class="cmp-pair">
+          <figure class="code-card cmp-code"><figcaption><span>betterjs-async.ts</span><span class="cmp-note">tested in CI · <a href="https://github.com/cybercoretech/BetterJS/blob/main/examples/recipes/src/compare/async.ts" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></span></figcaption><pre><code><span class="tk-k">import</span> { mapLimit, safeRetry } <span class="tk-k">from</span> <span class="tk-s">&quot;@betterjs-dev/async&quot;</span>;
+
+<span class="tk-c">// 3 attempts in total, waiting 200 ms, then 400 ms. Never rejects: returns a Result.</span>
+<span class="tk-k">export</span> <span class="tk-k">const</span> getWithRetry = (load: () =&gt; <span class="tk-t">Promise</span>&lt;string&gt;) =&gt;
+  <span class="tk-f">safeRetry</span>(load, { attempts: <span class="tk-n">3</span>, delay: <span class="tk-n">200</span> });
+
+<span class="tk-c">// At most 5 at once, results in input order. Rejects on the first failure.</span>
+<span class="tk-k">export</span> <span class="tk-k">const</span> loadAll = (urls: <span class="tk-k">readonly</span> string[], load: (url: string) =&gt; <span class="tk-t">Promise</span>&lt;string&gt;) =&gt;
+  <span class="tk-f">mapLimit</span>(urls, <span class="tk-n">5</span>, load);</code></pre></figure>
+          <figure class="code-card cmp-code"><figcaption><span>p-retry-p-limit.ts</span><span class="cmp-note">from their docs · not run by our CI</span></figcaption><pre><code><span class="tk-k">import</span> pRetry <span class="tk-k">from</span> <span class="tk-s">&quot;p-retry&quot;</span>;
+<span class="tk-k">import</span> pLimit <span class="tk-k">from</span> <span class="tk-s">&quot;p-limit&quot;</span>;
+
+<span class="tk-c">// `retries` counts the retries after the first try: 2 retries = 3 attempts.</span>
+<span class="tk-c">// Waits 200 ms, then 400 ms. Rejects after the last failure.</span>
+<span class="tk-k">export</span> <span class="tk-k">const</span> getWithRetry = (load: () =&gt; <span class="tk-t">Promise</span>&lt;string&gt;) =&gt;
+  <span class="tk-f">pRetry</span>(load, { retries: <span class="tk-n">2</span>, minTimeout: <span class="tk-n">200</span> });
+
+<span class="tk-k">const</span> limit = <span class="tk-f">pLimit</span>(<span class="tk-n">5</span>);
+
+<span class="tk-c">// Like Promise.all with at most 5 running: rejects on the first failure.</span>
+<span class="tk-k">export</span> <span class="tk-k">const</span> loadAll = (urls: <span class="tk-k">readonly</span> string[], load: (url: string) =&gt; <span class="tk-t">Promise</span>&lt;string&gt;) =&gt;
+  limit.<span class="tk-f">map</span>(urls, load);</code></pre></figure>
+        </div>
+        <div class="cmp-pick">
+          <div><h3>Pick BetterJS async if</h3><ul><li>You want a per-attempt deadline: <code>withTimeout</code> inside <code>retry</code> (recipe 03).</li><li>You want failures as values: <code>safeRetry</code>, <code>safeMapLimit</code> and <code>safeWithTimeout</code> return a Result and never reject.</li><li>Defaults sized for UI and API calls: 3 attempts, 100 ms first delay, 5 s cap.</li></ul><p class="cmp-size">whole package: 2.7 KB gzipped</p></div>
+          <div><h3>Pick p-retry + p-limit if</h3><ul><li>You need jitter or a total retry-time budget.</li><li>You need to inspect or clear the queue of a long-lived limiter.</li></ul></div>
+        </div>
+        <details class="cmp-facts">
+          <summary>What their docs say <span>4 sources</span></summary>
+          <ul><li>p-retry defaults: 10 retries, 1000 ms before the first retry, factor 2. <a href="https://github.com/sindresorhus/p-retry#options" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></li><li>p-retry has random jitter (<code>randomize</code>), a total time budget (<code>maxRetryTime</code>) and an <code>onFailedAttempt</code> hook. <a href="https://github.com/sindresorhus/p-retry#options" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></li><li>p-retry's options have no per-attempt timeout; a hung attempt is not interrupted. <a href="https://github.com/sindresorhus/p-retry#options" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></li><li>p-limit exposes <code>activeCount</code>, <code>pendingCount</code> and <code>clearQueue</code>, and <code>limit.map</code> behaves like <code>Promise.all</code>. <a href="https://github.com/sindresorhus/p-limit#readme" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></li></ul>
+        </details>
+      </section>
+      <section class="cmp" id="collections" aria-labelledby="h-collections">
+        <p class="kick">// 04 · <a href="/docs/api/collections/">collections</a> vs <a href="https://github.com/remeda/remeda#readme" target="_blank" rel="noopener">remeda ↗<span class="sr"> (opens in a new tab)</span></a></p>
+        <h2 class="cmp-h" id="h-collections">Total each customer's orders, biggest first</h2>
+        <div class="cmp-pair">
+          <figure class="code-card cmp-code"><figcaption><span>betterjs-collections.ts</span><span class="cmp-note">tested in CI · <a href="https://github.com/cybercoretech/BetterJS/blob/main/examples/recipes/src/compare/collections.ts" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></span></figcaption><pre><code><span class="tk-k">import</span> { groupBy, sortBy, sumBy } <span class="tk-k">from</span> <span class="tk-s">&quot;@betterjs-dev/collections&quot;</span>;
+<span class="tk-k">import</span> { typedEntries } <span class="tk-k">from</span> <span class="tk-s">&quot;@betterjs-dev/utils&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">interface</span> <span class="tk-t">Order</span> {
+  customer: string;
+  total: number;
+}
+
+<span class="tk-k">export</span> <span class="tk-k">function</span> <span class="tk-f">totals</span>(orders: <span class="tk-k">readonly</span> <span class="tk-t">Order</span>[]) {
+  <span class="tk-k">const</span> groups = <span class="tk-f">groupBy</span>(orders, (o) =&gt; o.customer);
+  <span class="tk-k">const</span> rows = <span class="tk-f">typedEntries</span>(groups).<span class="tk-f">map</span>(
+    ([customer, list]) =&gt; [customer, <span class="tk-f">sumBy</span>(list, (o) =&gt; o.total)] <span class="tk-k">as</span> <span class="tk-k">const</span>,
+  );
+  <span class="tk-k">return</span> <span class="tk-f">sortBy</span>(rows, ([, total]) =&gt; -total); <span class="tk-c">// biggest first</span>
+}</code></pre></figure>
+          <figure class="code-card cmp-code"><figcaption><span>remeda.ts</span><span class="cmp-note">from their docs · not run by our CI</span></figcaption><pre><code><span class="tk-k">import</span> * <span class="tk-k">as</span> R <span class="tk-k">from</span> <span class="tk-s">&quot;remeda&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">const</span> totals = (orders: <span class="tk-k">readonly</span> { customer: string; total: number }[]) =&gt;
+  R.<span class="tk-f">pipe</span>(
+    orders,
+    R.<span class="tk-f">groupBy</span>((o) =&gt; o.customer),
+    R.<span class="tk-f">mapValues</span>((list) =&gt; R.<span class="tk-f">sum</span>(list.<span class="tk-f">map</span>((o) =&gt; o.total))),
+    R.<span class="tk-f">entries</span>(),
+    R.<span class="tk-f">sortBy</span>([([, total]) =&gt; total, <span class="tk-s">&quot;desc&quot;</span>]),
+  );</code></pre></figure>
+        </div>
+        <div class="cmp-pick">
+          <div><h3>Pick BetterJS collections if</h3><ul><li>You want a dozen array helpers with one plain call style, and nothing to learn about pipes.</li></ul><p class="cmp-size">whole package: 1.7 KB gzipped</p></div>
+          <div><h3>Pick remeda if</h3><ul><li>You want object, string and number helpers as well, in one library.</li><li>You like pipelines, or need lazy evaluation over large arrays.</li><li>You sort by several keys (BetterJS <code>sortBy</code> takes one).</li></ul></div>
+        </div>
+        <details class="cmp-facts">
+          <summary>What their docs say <span>3 sources</span></summary>
+          <ul><li>Every function works data-first, <code>fn(data, …)</code>, or data-last inside <code>pipe</code>. <a href="https://github.com/remeda/remeda#readme" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></li><li><code>pipe</code> evaluates lazily where it can: <code>take(3)</code> stops after three items. <a href="https://github.com/remeda/remeda#readme" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></li><li><code>sortBy</code> takes several criteria, each optionally <code>"desc"</code>. <a href="https://github.com/remeda/remeda#readme" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></li></ul>
+        </details>
+      </section>
+      <section class="cmp" id="datetime" aria-labelledby="h-datetime">
+        <p class="kick">// 05 · <a href="/docs/api/datetime/">datetime</a> vs <a href="https://date-fns.org" target="_blank" rel="noopener">date-fns ↗<span class="sr"> (opens in a new tab)</span></a></p>
+        <h2 class="cmp-h" id="h-datetime">Format a date and count the days until it</h2>
+        <div class="cmp-pair">
+          <figure class="code-card cmp-code"><figcaption><span>betterjs-datetime.ts</span><span class="cmp-note">tested in CI · <a href="https://github.com/cybercoretech/BetterJS/blob/main/examples/recipes/src/compare/datetime.ts" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></span></figcaption><pre><code><span class="tk-k">import</span> { daysBetween, formatDate, parseIso, startOfDay } <span class="tk-k">from</span> <span class="tk-s">&quot;@betterjs-dev/datetime&quot;</span>;
+<span class="tk-k">import</span> { map } <span class="tk-k">from</span> <span class="tk-s">&quot;@betterjs-dev/result&quot;</span>;
+
+<span class="tk-c">// parseIso returns a Result: a string it can't read is an err, not an Invalid Date.</span>
+<span class="tk-k">export</span> <span class="tk-k">const</span> countdown = (iso: string, today: <span class="tk-t">Date</span>) =&gt;
+  <span class="tk-f">map</span>(<span class="tk-f">parseIso</span>(iso), (date) =&gt; {
+    <span class="tk-k">const</span> days = <span class="tk-f">daysBetween</span>(<span class="tk-f">startOfDay</span>(today), <span class="tk-f">startOfDay</span>(date));
+    <span class="tk-k">return</span> <span class="tk-s">`${formatDate(date, &quot;DD/MM/YYYY&quot;)} is in ${days} days`</span>;
+  });</code></pre></figure>
+          <figure class="code-card cmp-code"><figcaption><span>date-fns.ts</span><span class="cmp-note">from their docs · not run by our CI</span></figcaption><pre><code><span class="tk-k">import</span> { differenceInCalendarDays, format, isValid, parseISO } <span class="tk-k">from</span> <span class="tk-s">&quot;date-fns&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">function</span> <span class="tk-f">countdown</span>(iso: string, today: <span class="tk-t">Date</span>) {
+  <span class="tk-k">const</span> date = <span class="tk-f">parseISO</span>(iso);
+  <span class="tk-k">if</span> (!<span class="tk-f">isValid</span>(date)) <span class="tk-k">return</span> <span class="tk-k">undefined</span>; <span class="tk-c">// parseISO returns an Invalid Date, it doesn't throw</span>
+  <span class="tk-c">// Unicode tokens: dd/MM/yyyy. &quot;DD&quot; and &quot;YYYY&quot; mean day-of-year and week-year.</span>
+  <span class="tk-k">return</span> <span class="tk-s">`${format(date, &quot;dd/MM/yyyy&quot;)} is in ${differenceInCalendarDays(date, today)} days`</span>;
+}</code></pre></figure>
+        </div>
+        <div class="cmp-pick">
+          <div><h3>Pick BetterJS datetime if</h3><ul><li>Local dates are all you handle, and you want a bad date string to be an <code>err</code>, not an Invalid Date that turns up later.</li><li>Thirteen functions are enough: parse, format, add, compare, durations.</li></ul><p class="cmp-size">whole package: 1.6 KB gzipped</p></div>
+          <div><h3>Pick date-fns if</h3><ul><li>You need locales, time zones, or parsing with custom format strings.</li><li>You need calendar helpers BetterJS doesn't have: weeks, quarters, business days.</li><li>Watch the tokens: BetterJS uses <code>YYYY-MM-DD</code>; date-fns uses <code>yyyy-MM-dd</code>. Patterns don't copy across.</li></ul></div>
+        </div>
+        <details class="cmp-facts">
+          <summary>What their docs say <span>6 sources</span></summary>
+          <ul><li><code>parseISO</code> returns an Invalid Date for input it can't read, instead of throwing. <a href="https://github.com/date-fns/date-fns/blob/main/pkgs/core/src/parseISO/index.ts" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></li><li><code>format</code> throws <code>RangeError("Invalid time value")</code> when given an Invalid Date. <a href="https://github.com/date-fns/date-fns/blob/main/pkgs/core/src/format/index.ts" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></li><li>Format tokens are Unicode: <code>yyyy</code> and <code>dd</code>. <code>YYYY</code> and <code>DD</code> are rejected unless you opt in. <a href="https://github.com/date-fns/date-fns/blob/main/pkgs/core/docs/unicodeTokens.md" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></li><li>Locales for formatting are built in. <a href="https://github.com/date-fns/date-fns/blob/main/pkgs/core/docs/i18n.md" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></li><li>Time zones come from the separate <code>@date-fns/tz</code> package. <a href="https://github.com/date-fns/tz#readme" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></li><li><code>addMonths</code> clamps to the end of the month, like BetterJS: Jan 30 + 1 month is Feb 28. <a href="https://github.com/date-fns/date-fns/blob/main/pkgs/core/src/addMonths/index.ts" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></li></ul>
+        </details>
+      </section>
+      <section class="cmp" id="immutable" aria-labelledby="h-immutable">
+        <p class="kick">// 06 · <a href="/docs/api/immutable/">immutable</a> vs <a href="https://immerjs.github.io/immer/produce" target="_blank" rel="noopener">immer ↗<span class="sr"> (opens in a new tab)</span></a></p>
+        <h2 class="cmp-h" id="h-immutable">Change one nested value without touching the original</h2>
+        <div class="cmp-pair">
+          <figure class="code-card cmp-code"><figcaption><span>betterjs-immutable.ts</span><span class="cmp-note">tested in CI · <a href="https://github.com/cybercoretech/BetterJS/blob/main/examples/recipes/src/compare/immutable.ts" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></span></figcaption><pre><code><span class="tk-k">import</span> { setIn } <span class="tk-k">from</span> <span class="tk-s">&quot;@betterjs-dev/immutable&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">interface</span> <span class="tk-t">State</span> {
+  user: { settings: { theme: <span class="tk-s">&quot;dark&quot;</span> | <span class="tk-s">&quot;light&quot;</span> } };
+  cart: { items: string[] };
+}
+
+<span class="tk-c">// Copies only the path it changes. The path is not type-checked: a typo compiles.</span>
+<span class="tk-k">export</span> <span class="tk-k">const</span> setTheme = (state: <span class="tk-t">State</span>, theme: <span class="tk-s">&quot;dark&quot;</span> | <span class="tk-s">&quot;light&quot;</span>): <span class="tk-t">State</span> =&gt;
+  <span class="tk-f">setIn</span>(state, [<span class="tk-s">&quot;user&quot;</span>, <span class="tk-s">&quot;settings&quot;</span>, <span class="tk-s">&quot;theme&quot;</span>], theme);</code></pre></figure>
+          <figure class="code-card cmp-code"><figcaption><span>immer.ts</span><span class="cmp-note">from their docs · not run by our CI</span></figcaption><pre><code><span class="tk-k">import</span> { produce } <span class="tk-k">from</span> <span class="tk-s">&quot;immer&quot;</span>;
+<span class="tk-k">import</span> <span class="tk-k">type</span> { <span class="tk-t">State</span> } <span class="tk-k">from</span> <span class="tk-s">&quot;./betterjs-immutable&quot;</span>; <span class="tk-c">// the same State interface</span>
+
+<span class="tk-c">// You edit a draft; immer builds the new state from your edits.</span>
+<span class="tk-k">export</span> <span class="tk-k">const</span> setTheme = (state: <span class="tk-t">State</span>, theme: <span class="tk-s">&quot;dark&quot;</span> | <span class="tk-s">&quot;light&quot;</span>) =&gt;
+  <span class="tk-f">produce</span>(state, (draft) =&gt; {
+    draft.user.settings.theme = theme;
+  });</code></pre></figure>
+        </div>
+        <div class="cmp-pick">
+          <div><h3>Pick BetterJS immutable if</h3><ul><li>Updates are small and few: <code>setIn</code>, <code>updateIn</code>, <code>pick</code>, <code>omit</code>, array <code>push</code> and <code>updateAt</code>, with no drafts or proxies to learn.</li></ul><p class="cmp-size">whole package: 1.5 KB gzipped</p></div>
+          <div><h3>Pick immer if</h3><ul><li>Your updates touch several fields at once: a draft with assignments reads better.</li><li>You want typed paths: immer's draft is fully typed, while a typo in a BetterJS path still compiles.</li><li>You need patches for undo or syncing.</li></ul></div>
+        </div>
+        <details class="cmp-facts">
+          <summary>What their docs say <span>3 sources</span></summary>
+          <ul><li><code>produce</code> lets you edit a draft with plain assignments; unchanged branches are shared. <a href="https://immerjs.github.io/immer/produce" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></li><li>Results are frozen automatically (<code>setAutoFreeze</code>, on by default). <a href="https://immerjs.github.io/immer/api" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></li><li>It can record changes as patches (<code>produceWithPatches</code>). <a href="https://immerjs.github.io/immer/api" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></li></ul>
+        </details>
+      </section>
+    </main>
+
+    <section class="cc-contact-band" aria-label="Contact Cybercore Tech">
+      <cybercore-contact repo="BetterJS"><a href="mailto:dev@cybercoretech.net">dev@cybercoretech.net</a></cybercore-contact>
+    </section>
+    <footer class="footer">
+      <span>Copyright (c) 2026 Cybercore Tech · MIT licence</span>
+      <a href="https://github.com/cybercoretech/BetterJS" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a>
+      <a href="https://www.npmjs.com/org/betterjs-dev" target="_blank" rel="noopener">npm ↗<span class="sr"> (opens in a new tab)</span></a>
+    </footer>
+
+    <script type="module" src="https://cybercoretech.github.io/kit/chooser.js"></script>
+    <script type="module" src="https://cybercoretech.github.io/kit/contact.js"></script>
+    <script type="module" src="/js/docs.js"></script>
+  </body>
+</html>

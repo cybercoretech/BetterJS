@@ -1,5 +1,7 @@
 // Generates site/docs/: the API reference (site/docs/api/) from the package
-// sources, and the recipes (site/docs/recipes/) from examples/recipes.
+// sources, the recipes (site/docs/recipes/) from examples/recipes, and the
+// comparison page (site/docs/compare/) with its tested files from
+// examples/recipes/src/compare.
 //
 //   pnpm docs:build           write the pages (`pnpm docs:api` is the same command)
 //   pnpm docs:build --check   write nothing; fail if the pages on disk are stale
@@ -16,6 +18,7 @@ import { PACKAGES } from "../../../site/js/packages.js";
 import { API_BASE, buildModel } from "./model.js";
 import { checkLinks, renderIndexPage, renderPackagePage } from "./pages.js";
 import { RECIPES_BASE, parseRecipe, renderRecipePage, renderRecipesIndex } from "./recipes.js";
+import { COMPARE_PATH, COMPARISONS, renderComparePage } from "./compare.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const OUT = path.join(ROOT, "site", "docs");
@@ -99,6 +102,17 @@ function readRecipes() {
   };
 }
 
+/** The tested BetterJS side of each comparison, by id. */
+function compareFiles() {
+  const dir = path.join(RECIPES, "src", "compare");
+  return Object.fromEntries(
+    COMPARISONS.filter((c) => fs.existsSync(path.join(dir, `${c.id}.ts`))).map((c) => [
+      c.id,
+      fs.readFileSync(path.join(dir, `${c.id}.ts`), "utf8"),
+    ]),
+  );
+}
+
 function render(model, { recipes, tests }) {
   const pages = new Map([[API_BASE, renderIndexPage(model)]]);
   for (const pkg of model.packages)
@@ -106,6 +120,7 @@ function render(model, { recipes, tests }) {
   pages.set(RECIPES_BASE, renderRecipesIndex(recipes));
   for (const r of recipes)
     pages.set(`${RECIPES_BASE}${r.slug}/`, renderRecipePage(r, { test: tests[r.slug], recipes }));
+  pages.set(COMPARE_PATH, renderComparePage(compareFiles()));
   return pages;
 }
 

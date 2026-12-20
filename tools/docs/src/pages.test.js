@@ -166,6 +166,7 @@ describe("checkLinks", () => {
       ["/docs/api/async/", page],
       ["/docs/api/", index],
       ["/docs/recipes/", "<p>the nav links here; the CLI renders the real page</p>"],
+      ["/docs/compare/", "<p>the nav links here too</p>"],
     ]);
     expect(checkLinks(pages)).toEqual([]);
     pages.set("/docs/api/broken/", '<a href="/docs/api/async/#nope">x</a>');
