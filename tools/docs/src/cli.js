@@ -187,6 +187,7 @@ function render(model, { recipes, tests }) {
   pages.set(
     POST_PATH,
     renderPost(postFiles, {
+      packages: PACKAGES.length,
       tests: PACKAGES.reduce((n, p) => n + p.tests, 0),
       gzAll: GZ_ALL,
       gzResult: PACKAGES.find((p) => p.id === "result").gz,
