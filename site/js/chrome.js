@@ -45,6 +45,6 @@ document.addEventListener("keydown", (e) => {
     burger.focus();
   }
 });
-matchMedia("(min-width: 1025px)").addEventListener("change", (e) => {
+matchMedia("(min-width: 1280px)").addEventListener("change", (e) => {
   if (e.matches) setDrawer(false);
 });

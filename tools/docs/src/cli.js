@@ -1,7 +1,8 @@
 // Generates site/docs/: the API reference (site/docs/api/) from the package
 // sources, the recipes (site/docs/recipes/) from examples/recipes, and the
 // comparison page (site/docs/compare/) with its tested files from
-// examples/recipes/src/compare.
+// examples/recipes/src/compare, and the playground (site/play/: the page,
+// sucrase built for the browser, and every package as a module source).
 //
 //   pnpm docs:build           write the pages (`pnpm docs:api` is the same command)
 //   pnpm docs:build --check   write nothing; fail if the pages on disk are stale
@@ -19,9 +20,11 @@ import { API_BASE, buildModel } from "./model.js";
 import { checkLinks, renderIndexPage, renderPackagePage } from "./pages.js";
 import { RECIPES_BASE, parseRecipe, renderRecipePage, renderRecipesIndex } from "./recipes.js";
 import { COMPARE_PATH, COMPARISONS, renderComparePage } from "./compare.js";
+import { PLAY_PATH, buildPlayAssets, renderPlayPage } from "./play.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
-const OUT = path.join(ROOT, "site", "docs");
+const SITE = path.join(ROOT, "site");
+const OUT_DIRS = [path.join(SITE, "docs"), path.join(SITE, "play")];
 const RECIPES = path.join(ROOT, "examples", "recipes");
 const check = process.argv.includes("--check");
 
@@ -113,6 +116,34 @@ function compareFiles() {
   );
 }
 
+/** The playground starters, in the order listed in recipes.json. */
+function readStarters() {
+  const dir = path.join(RECIPES, "src", "play");
+  const { play } = JSON.parse(fs.readFileSync(path.join(RECIPES, "recipes.json"), "utf8"));
+  const files = fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith(".ts") && !f.endsWith(".test.ts"))
+    .map((f) => f.slice(0, -3));
+  const problems = [
+    ...files
+      .filter((s) => !play.includes(s))
+      .map((s) => `examples/recipes/src/play/${s}.ts is not listed under "play" in recipes.json`),
+    ...play
+      .filter((s) => !files.includes(s))
+      .map((s) => `recipes.json lists play starter ${s}, but src/play/${s}.ts does not exist`),
+  ];
+  const starters = problems.length
+    ? []
+    : play.map((slug) => {
+        const { title, code } = parseRecipe(
+          slug,
+          fs.readFileSync(path.join(dir, `${slug}.ts`), "utf8"),
+        );
+        return { slug, title, code };
+      });
+  return { starters, problems };
+}
+
 function render(model, { recipes, tests }) {
   const pages = new Map([[API_BASE, renderIndexPage(model)]]);
   for (const pkg of model.packages)
@@ -124,22 +155,42 @@ function render(model, { recipes, tests }) {
   return pages;
 }
 
-const fileFor = (urlPath) => path.join(OUT, urlPath.slice("/docs/".length), "index.html");
+/** Everything generated, by path under site/: pages, then playground assets. */
+async function outputs(model, recipes, starters) {
+  const files = new Map();
+  for (const [urlPath, html] of render(model, recipes))
+    files.set(`${urlPath.slice(1)}index.html`, html);
+  const ids = model.packages.map((p) => p.id);
+  const versions = Object.fromEntries(model.packages.map((p) => [p.id, p.version]));
+  files.set(`${PLAY_PATH.slice(1)}index.html`, renderPlayPage(starters, versions));
+  for (const [file, text] of await buildPlayAssets(ROOT, ids, versions)) files.set(file, text);
+  return files;
+}
 
-function listExisting(dir) {
-  if (!fs.existsSync(dir)) return [];
-  return fs
-    .readdirSync(dir, { recursive: true })
-    .filter((f) => f.endsWith(".html"))
-    .map((f) => path.join(dir, f));
+const fileFor = (rel) => path.join(SITE, rel);
+
+function listExisting() {
+  return OUT_DIRS.filter((dir) => fs.existsSync(dir)).flatMap((dir) =>
+    fs
+      .readdirSync(dir, { recursive: true })
+      .filter((f) => f.endsWith(".html") || f.endsWith(".js"))
+      .map((f) => path.join(dir, f)),
+  );
 }
 
 const model = buildModel(await convert(), { versions: versions() });
 const recipes = readRecipes();
-const pages = render(model, recipes);
+const { starters, problems: starterProblems } = readStarters();
+const files = await outputs(model, recipes, starters);
+const htmlPages = new Map(
+  [...files]
+    .filter(([f]) => f.endsWith(".html"))
+    .map(([f, html]) => [`/${f.slice(0, -"index.html".length)}`, html]),
+);
 const problems = [
   ...recipes.problems,
-  ...checkLinks(pages).map((b) => `broken link: ${b}`),
+  ...starterProblems,
+  ...checkLinks(htmlPages).map((b) => `broken link: ${b}`),
   ...siteDataProblems(model),
 ];
 
@@ -148,33 +199,32 @@ if (problems.length) {
   process.exit(1);
 }
 
-const wanted = new Set([...pages.keys()].map(fileFor));
+const wanted = new Set([...files.keys()].map(fileFor));
+const summary = `${htmlPages.size} pages + ${files.size - htmlPages.size} playground files: ${model.packages.reduce((n, p) => n + p.exportCount, 0)} exports, ${recipes.recipes.length} recipes, ${starters.length} starters`;
 if (check) {
-  const stale = [...pages]
+  const stale = [...files]
     .filter(
-      ([p, html]) => !fs.existsSync(fileFor(p)) || fs.readFileSync(fileFor(p), "utf8") !== html,
+      ([f, text]) => !fs.existsSync(fileFor(f)) || fs.readFileSync(fileFor(f), "utf8") !== text,
     )
-    .map(([p]) => p);
-  const extra = listExisting(OUT).filter((f) => !wanted.has(f));
+    .map(([f]) => f);
+  const extra = listExisting().filter((f) => !wanted.has(f));
   if (stale.length || extra.length) {
     console.error(
       [
-        ...stale.map((p) => `✗ out of date: ${p}`),
+        ...stale.map((f) => `✗ out of date: site/${f}`),
         ...extra.map((f) => `✗ not generated: ${path.relative(ROOT, f)}`),
-      ].join("\n") + "\nRun `pnpm build && pnpm docs:build` and commit site/docs.",
+      ].join("\n") + "\nRun `pnpm build && pnpm docs:build` and commit site/docs and site/play.",
     );
     process.exit(1);
   }
-  console.log(
-    `✓ docs are up to date (${pages.size} pages: ${model.packages.reduce((n, p) => n + p.exportCount, 0)} exports, ${recipes.recipes.length} recipes)`,
-  );
+  console.log(`✓ docs are up to date (${summary})`);
 } else {
-  for (const [p, html] of pages) {
-    fs.mkdirSync(path.dirname(fileFor(p)), { recursive: true });
-    fs.writeFileSync(fileFor(p), html);
+  for (const [f, text] of files) {
+    fs.mkdirSync(path.dirname(fileFor(f)), { recursive: true });
+    fs.writeFileSync(fileFor(f), text);
   }
-  for (const f of listExisting(OUT).filter((f) => !wanted.has(f))) {
+  for (const f of listExisting().filter((f) => !wanted.has(f))) {
     console.log(`note: ${path.relative(ROOT, f)} is no longer generated; delete it`);
   }
-  console.log(`✓ wrote ${pages.size} pages to ${path.relative(ROOT, OUT)}`);
+  console.log(`✓ wrote ${summary}`);
 }

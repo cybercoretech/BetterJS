@@ -43,10 +43,12 @@ export const external = (href, label, cls = "") =>
 // ── shared chrome ──────────────────────────────────────────────────────────
 
 const MOBILE_FIRST = `<style id="cc-mobile-first">
-      @media (max-width: 1024px) {
+      @media (max-width: 1279px) {
         .nav { display: none; }
         .burger { display: inline-flex; }
         .bar { gap: 14px; }
+      }
+      @media (max-width: 1024px) {
         .api { grid-template-columns: minmax(0, 1fr); }
         .api-side { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); padding: 18px var(--pad); }
         .api-pkgs ul { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -113,6 +115,7 @@ const NAV_LINKS = [
   [API_BASE, "API"],
   ["/docs/recipes/", "Recipes"],
   ["/docs/compare/", "Compare"],
+  ["/play/", "Playground"],
 ];
 
 function navLinks(current) {
@@ -415,7 +418,7 @@ export function renderIndexPage(model) {
   );
 }
 
-/** Internal /docs/ links whose page or anchor does not exist: "from → href". */
+/** Internal /docs/ and /play/ links whose page or anchor does not exist: "from → href". */
 export function checkLinks(pages) {
   const ids = new Map(
     [...pages].map(([path, html]) => [
@@ -425,7 +428,9 @@ export function checkLinks(pages) {
   );
   const broken = [];
   for (const [from, html] of pages) {
-    for (const [, href] of html.matchAll(/href="(\/docs\/(?:api|recipes|compare)\/[^"]*)"/g)) {
+    for (const [, href] of html.matchAll(
+      /href="(\/(?:docs\/(?:api|recipes|compare)|play)\/[^"]*)"/g,
+    )) {
       const [path, anchor] = href.split("#");
       const target = path === "" ? from : path;
       if (!ids.has(target) || (anchor && !ids.get(target).has(anchor)))
