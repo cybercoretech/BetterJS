@@ -23,10 +23,11 @@ import { COMPARE_PATH, COMPARISONS, renderComparePage } from "./compare.js";
 import { PLAY_PATH, buildPlayAssets, renderPlayPage } from "./play.js";
 import { GUIDES, MIGRATE_BASE, renderGuidePage, renderMigrateIndex } from "./migrate.js";
 import { measureSizes } from "./sizes.js";
+import { POST_PATH, renderPost } from "./blog.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const SITE = path.join(ROOT, "site");
-const OUT_DIRS = [path.join(SITE, "docs"), path.join(SITE, "play")];
+const OUT_DIRS = [path.join(SITE, "docs"), path.join(SITE, "play"), path.join(SITE, "blog")];
 const RECIPES = path.join(ROOT, "examples", "recipes");
 const check = process.argv.includes("--check");
 
@@ -177,6 +178,20 @@ function render(model, { recipes, tests }) {
   pages.set(MIGRATE_BASE, renderMigrateIndex());
   const migrate = migrateFiles();
   for (const g of GUIDES) pages.set(`${MIGRATE_BASE}${g.slug}/`, renderGuidePage(g, migrate));
+  const src = (f) => path.join(RECIPES, "src", f);
+  const postFiles = Object.fromEntries(
+    ["blog/throwing.ts", "compare/result.ts", "blog/safe-path.ts"]
+      .filter((f) => fs.existsSync(src(f)))
+      .map((f) => [f, fs.readFileSync(src(f), "utf8")]),
+  );
+  pages.set(
+    POST_PATH,
+    renderPost(postFiles, {
+      tests: PACKAGES.reduce((n, p) => n + p.tests, 0),
+      gzAll: GZ_ALL,
+      gzResult: PACKAGES.find((p) => p.id === "result").gz,
+    }),
+  );
   return pages;
 }
 

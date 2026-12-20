@@ -72,7 +72,7 @@ const MOBILE_FIRST = `<style id="cc-mobile-first">
       }
     </style>`;
 
-export function head({ title, description, path, image, imageAlt }) {
+export function head({ title, description, path, image, imageAlt, type = "website" }) {
   return `<!doctype html>
 <html lang="en">
   <head>
@@ -83,7 +83,7 @@ export function head({ title, description, path, image, imageAlt }) {
     <meta name="theme-color" content="#0a0c10" />
     <meta name="color-scheme" content="dark" />
     <link rel="canonical" href="${ORIGIN}${path}" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="${type}" />
     <meta property="og:site_name" content="BetterJS" />
     <meta property="og:title" content="${escAttr(title)}" />
     <meta property="og:description" content="${escAttr(description)}" />
@@ -429,7 +429,7 @@ export function checkLinks(pages) {
   const broken = [];
   for (const [from, html] of pages) {
     for (const [, href] of html.matchAll(
-      /href="(\/(?:docs\/(?:api|recipes|compare|migrate)|play)\/[^"]*)"/g,
+      /href="(\/(?:docs\/(?:api|recipes|compare|migrate)|play|blog)\/[^"]*)"/g,
     )) {
       const [path, anchor] = href.split("#");
       const target = path === "" ? from : path;
