@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Playground · BetterJS</title>
+    <meta name="description" content="Run TypeScript with any BetterJS package in your browser. Nothing is installed and nothing is sent anywhere." />
+    <meta name="theme-color" content="#0a0c10" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href="https://betterjs.pages.dev/play/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BetterJS" />
+    <meta property="og:title" content="Playground · BetterJS" />
+    <meta property="og:description" content="Run TypeScript with any BetterJS package in your browser. Nothing is installed and nothing is sent anywhere." />
+    <meta property="og:url" content="https://betterjs.pages.dev/play/" />
+    <meta property="og:image" content="https://betterjs.pages.dev/assets/cards/social.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="BetterJS: a rail switch splits one track into an ok track and an err track" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="https://cybercoretech.github.io/kit/chooser.css" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <script>
+      window.SITE = { siteLabel: "BETTERJS · SIGNAL YARD" };
+    </script>
+    <style id="cc-mobile-first">
+      @media (max-width: 1279px) {
+        .nav { display: none; }
+        .burger { display: inline-flex; }
+        .bar { gap: 14px; }
+      }
+      @media (max-width: 1024px) {
+        .api { grid-template-columns: minmax(0, 1fr); }
+        .api-side { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); padding: 18px var(--pad); }
+        .api-pkgs ul { display: flex; flex-wrap: wrap; gap: 6px; }
+        .api-pkgs a { border: 1px solid var(--line); padding: 6px 10px; min-height: 32px; }
+      }
+      @media (max-width: 760px) {
+        .plate { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .plate > div:nth-child(3) { border-left: 0; }
+        .plate > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+        .api-entry-h { flex-wrap: wrap; }
+        .api-src { margin-left: 0; width: 100%; }
+        .api-index { grid-template-columns: minmax(0, 1fr); }
+      }
+      @media (max-width: 420px) {
+        .mark span { font-size: 17px; }
+        .md { font-size: 11px; }
+        .bar { gap: 10px; padding-left: 12px; padding-right: 12px; }
+      }
+      @media (pointer: coarse) {
+        .footer a, .api-src, .api-links a, .api-chips a, .api-onpage a { min-height: 24px; display: inline-flex; align-items: center; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="bar">
+      <a class="mark" href="/" aria-label="BetterJS home">
+        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path class="m-in" d="M2 16H11" />
+          <path class="m-ok" d="M11 16L17 8H30" />
+          <path class="m-err" d="M11 16L17 24H30" />
+          <circle cx="3.5" cy="16" r="3.5" />
+        </svg>
+        <span>BetterJS</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/#map">Line map</a>
+        <a href="/#start">Quick start</a>
+        <a href="/docs/api/">API</a>
+        <a href="/docs/recipes/">Recipes</a>
+        <a href="/docs/compare/">Compare</a>
+        <a href="/play/" aria-current="page">Playground</a>
+        <a href="https://github.com/cybercoretech/BetterJS" target="_blank" rel="noopener">GitHub ↗<span class="sr"> (opens in a new tab)</span></a>
+        <a href="https://www.npmjs.com/org/betterjs-dev" target="_blank" rel="noopener">npm ↗<span class="sr"> (opens in a new tab)</span></a>
+      </nav>
+      <span class="spacer"></span>
+      <a data-cybercore-master-docs class="md" href="https://cybercoretech.github.io/cybercore/docs.html" target="_blank" rel="noopener">MASTER DOCS ↗<span class="sr"> (opens in a new tab)</span></a>
+      <cybercore-theme-chooser compact match=".nav a"></cybercore-theme-chooser>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <nav class="drawer" id="drawer" aria-label="Site" hidden>
+      <a href="/#map">Line map</a>
+        <a href="/#start">Quick start</a>
+        <a href="/docs/api/">API</a>
+        <a href="/docs/recipes/">Recipes</a>
+        <a href="/docs/compare/">Compare</a>
+        <a href="/play/" aria-current="page">Playground</a>
+        <a href="https://github.com/cybercoretech/BetterJS" target="_blank" rel="noopener">GitHub ↗<span class="sr"> (opens in a new tab)</span></a>
+        <a href="https://www.npmjs.com/org/betterjs-dev" target="_blank" rel="noopener">npm ↗<span class="sr"> (opens in a new tab)</span></a>
+    </nav>
+
+    <main id="main" class="section play">
+      <p class="kick">// playground</p>
+      <h1 class="api-h">Try it here.</h1>
+      <p class="sub">Write TypeScript with any BetterJS package and run it in your browser. Nothing is installed, and your code is never sent anywhere.</p>
+      <div class="play-grid">
+        <section class="play-pane" aria-labelledby="play-code-h">
+          <div class="play-bar">
+            <h2 class="play-title" id="play-code-h">playground.ts</h2>
+            <label class="sr" for="play-starter">Example</label>
+            <select id="play-starter"><option value="results">Results instead of exceptions</option><option value="validation">Validate unknown data</option><option value="retry">Retry something flaky</option><option value="collections">Count, chunk and split arrays</option><option value="dates">Dates without surprises</option><option value="immutable">Update nested state immutably</option></select>
+            <span class="spacer"></span>
+            <button class="play-btn" id="play-share" type="button">share</button>
+            <button class="play-btn play-run" id="play-run" type="button" aria-keyshortcuts="Control+Enter Meta+Enter">run <span aria-hidden="true">▶</span></button>
+          </div>
+          <textarea id="play-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="TypeScript code. Control or Command plus Enter runs it.">import { err, map, match, ok, type Result } from "@betterjs-dev/result";
+
+function parsePort(text: string): Result&lt;number, string&gt; {
+  const n = Number(text);
+  return Number.isInteger(n) &amp;&amp; n &gt;= 1 &amp;&amp; n &lt;= 65535 ? ok(n) : err(`not a port: ${text}`);
+}
+
+for (const input of ["8080", "http"]) {
+  const next = map(parsePort(input), (port) =&gt; port + 1);
+  console.log(match(next, { ok: (n) =&gt; `next port is ${n}`, err: (message) =&gt; message }));
+}
+
+// A Result is a plain object: easy to log, store or send.
+console.log(parsePort("http"));
+</textarea>
+        </section>
+        <section class="play-pane" aria-labelledby="play-out-h">
+          <div class="play-bar">
+            <h2 class="play-title" id="play-out-h">output</h2>
+            <span class="play-status" id="play-status" role="status"></span>
+            <span class="spacer"></span>
+            <button class="play-btn" id="play-clear" type="button">clear</button>
+          </div>
+          <pre class="play-out" id="play-out" tabindex="0" aria-live="polite" aria-labelledby="play-out-h"><span class="play-hint">Press run (Ctrl+Enter) to see the output here.</span></pre>
+        </section>
+      </div>
+      <ul class="play-notes">
+        <li>Your code runs in a Web Worker in this tab: it can't touch this page, and it is stopped after 5 seconds.</li>
+        <li>Types are removed with <a href="https://github.com/alangpierce/sucrase" target="_blank" rel="noopener">sucrase ↗<span class="sr"> (opens in a new tab)</span></a>, not checked. Run <code>tsc</code> in your own project for type errors. The first run downloads it (47 KB gzipped).</li>
+        <li>Every BetterJS package can be imported, at the versions on npm: async 0.2.0, collections 0.1.1, core 0.1.1, datetime 0.1.1, immutable 0.1.1, result 0.1.1, types 0.1.1, utils 0.1.1, validation 0.2.0. Other packages are not available here.</li>
+        <li><b>share</b> puts your code in the link after <code>#</code>, which browsers never send to the server.</li>
+      </ul>
+      <noscript><p class="play-notes">The playground needs JavaScript.</p></noscript>
+      <script type="application/json" id="play-starters">[{"slug":"results","title":"Results instead of exceptions","code":"import { err, map, match, ok, type Result } from \"@betterjs-dev/result\";\n\nfunction parsePort(text: string): Result\u003cnumber, string> {\n  const n = Number(text);\n  return Number.isInteger(n) && n >= 1 && n \u003c= 65535 ? ok(n) : err(`not a port: ${text}`);\n}\n\nfor (const input of [\"8080\", \"http\"]) {\n  const next = map(parsePort(input), (port) => port + 1);\n  console.log(match(next, { ok: (n) => `next port is ${n}`, err: (message) => message }));\n}\n\n// A Result is a plain object: easy to log, store or send.\nconsole.log(parsePort(\"http\"));\n"},{"slug":"validation","title":"Validate unknown data","code":"import { number, object, string } from \"@betterjs-dev/validation\";\n\nconst User = object({\n  name: string(),\n  age: number().refine((n) => n >= 0, \"must be 0 or more\"),\n});\n\nconsole.log(User.safeParse({ name: \"Ada\", age: 36 }));\n\n// Every problem is reported, not only the first.\nconst bad = User.safeParse({ name: 1, age: -1 });\nif (!bad.ok) console.log(bad.error.issues.map((i) => `${i.path.join(\".\")}: ${i.message}`));\n"},{"slug":"retry","title":"Retry something flaky","code":"import { safeRetry } from \"@betterjs-dev/async\";\n\nlet attempt = 0;\n\nconst result = await safeRetry(\n  async () => {\n    attempt++;\n    console.log(`attempt ${attempt}`);\n    if (attempt \u003c 3) throw new Error(\"not yet\");\n    return `it worked on attempt ${attempt}`;\n  },\n  { attempts: 5, delay: 50 }, // waits 50 ms, then 100 ms\n);\n\nconsole.log(result);\n"},{"slug":"collections","title":"Count, chunk and split arrays","code":"import { chunk, countBy, partition } from \"@betterjs-dev/collections\";\n\nconst orders = [{ customer: \"ada\" }, { customer: \"bo\" }, { customer: \"ada\" }];\n\nconsole.log(countBy(orders, (o) => o.customer));\nconsole.log(chunk([1, 2, 3, 4, 5], 2));\nconsole.log(partition([1, 2, 3, 4, 5], (n) => n % 2 === 0));\n"},{"slug":"dates","title":"Dates without surprises","code":"import { addMonths, formatDate, formatDuration, parseIso } from \"@betterjs-dev/datetime\";\n\n// Jan 31 + 1 month clamps to the end of February instead of spilling into March.\nconsole.log(formatDate(addMonths(new Date(2026, 0, 31), 1), \"YYYY-MM-DD\"));\nconsole.log(formatDuration(3_723_000));\n\n// A string it can't read is an err, not an Invalid Date.\nconsole.log(parseIso(\"next tuesday\").ok);\n"},{"slug":"immutable","title":"Update nested state immutably","code":"import { freezeDeep, setIn } from \"@betterjs-dev/immutable\";\n\nconst state = freezeDeep({ user: { settings: { theme: \"dark\" } }, cart: { items: [\"tee\"] } });\nconst next = setIn(state, [\"user\", \"settings\", \"theme\"], \"light\");\n\nconsole.log(next.user.settings.theme, state.user.settings.theme);\n// The branch it didn't touch is the same object, not a copy.\nconsole.log(next.cart === state.cart);\n"}]</script>
+    </main>
+
+    <section class="cc-contact-band" aria-label="Contact Cybercore Tech">
+      <cybercore-contact repo="BetterJS"><a href="mailto:dev@cybercoretech.net">dev@cybercoretech.net</a></cybercore-contact>
+    </section>
+    <footer class="footer">
+      <span>Copyright (c) 2026 Cybercore Tech · MIT licence</span>
+      <a href="https://github.com/cybercoretech/BetterJS" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a>
+      <a href="https://www.npmjs.com/org/betterjs-dev" target="_blank" rel="noopener">npm ↗<span class="sr"> (opens in a new tab)</span></a>
+    </footer>
+
+    <script type="module" src="https://cybercoretech.github.io/kit/chooser.js"></script>
+    <script type="module" src="https://cybercoretech.github.io/kit/contact.js"></script>
+    <script type="module" src="/js/docs.js"></script>
+    <script type="module" src="/js/play.js"></script>
+  </body>
+</html>

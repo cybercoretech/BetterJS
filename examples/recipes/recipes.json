@@ -1,5 +1,5 @@
 {
-  "$comment": "Order of the recipes on betterjs.pages.dev/docs/recipes/. Every src/<slug>.ts must be listed and have src/<slug>.test.ts.",
+  "$comment": "Order of the recipes on betterjs.pages.dev/docs/recipes/ (every src/<slug>.ts must be listed and have src/<slug>.test.ts) and of the playground starters in src/play/.",
   "order": [
     "config-file",
     "api-payload",
@@ -11,5 +11,6 @@
     "dates",
     "exhaustive-switch",
     "typed-events"
-  ]
+  ],
+  "play": ["results", "validation", "retry", "collections", "dates", "immutable"]
 }

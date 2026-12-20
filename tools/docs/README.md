@@ -10,22 +10,29 @@ Private tooling (not published). Generates the docs on the website:
   `examples/recipes/src/compare/`; the other libraries' code and every claim
   about them live in `src/compare.js`, each claim with a link to its source.
   Re-check those claims against their docs before changing `CHECKED_ON`.
+- `site/play/`: the playground. The page, `sucrase.js` (sucrase's TypeScript
+  transform built for the browser with esbuild) and `packages.js` (every
+  package's `dist/` as one module source each). The starters are the tested
+  files in `examples/recipes/src/play/`. The page script is
+  `site/js/play.js`; the parts without DOM (share links, import rewriting,
+  output formatting, the worker) are `site/js/play-core.js`, tested here.
 
 ```sh
 pnpm build            # packages resolve each other through dist/
-pnpm docs:build       # write site/docs/ (`pnpm docs:api` is the same command)
+pnpm docs:build       # write site/docs/ and site/play/ (`pnpm docs:api` is the same command)
 pnpm --filter @betterjs-dev/docs-tools api:check   # CI: fail if the pages are stale
 ```
 
 Both commands also fail when:
 
 - an internal link points at an anchor that does not exist,
-- a recipe has no test, or is missing from `examples/recipes/recipes.json`, or
+- a recipe has no test, or is missing from `examples/recipes/recipes.json`,
+- a playground starter is missing from `"play"` in that file, or the reverse, or
 - `site/js/packages.js` disagrees with the code about a package's export
   count or version (the landing page shows those numbers).
 
 So after changing a doc comment, an export, a version or a recipe: run
-`pnpm docs:build` and commit `site/docs/` (and `site/js/packages.js` if it
+`pnpm docs:build` and commit `site/docs/` and `site/play/` (and `site/js/packages.js` if it
 complains).
 
 ## Adding a recipe
@@ -47,6 +54,7 @@ name it imports from `@betterjs-dev/*` to its API entry, and shows the test.
 | `src/pages.js`   | Page templates (index + one per package), link checker   |
 | `src/recipes.js` | Recipe parsing and pages (index + one per recipe)        |
 | `src/compare.js` | Comparison content (claims + sources) and page           |
+| `src/play.js`    | Playground page, browser builds of sucrase + packages    |
 | `src/cli.js`     | Runs TypeDoc, checks, writes or compares the pages       |
 
 Code examples are highlighted at build time with `site/js/highlight.js`, the
