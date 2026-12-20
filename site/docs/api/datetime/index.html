@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@betterjs-dev/datetime API · BetterJS</title>
+    <meta name="description" content="API reference for @betterjs-dev/datetime 0.1.1: Parsing, date math, formatting and durations on plain Date values. Parsing returns a Result." />
+    <meta name="theme-color" content="#0a0c10" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href="https://betterjs.pages.dev/docs/api/datetime/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BetterJS" />
+    <meta property="og:title" content="@betterjs-dev/datetime API · BetterJS" />
+    <meta property="og:description" content="API reference for @betterjs-dev/datetime 0.1.1: Parsing, date math, formatting and durations on plain Date values. Parsing returns a Result." />
+    <meta property="og:url" content="https://betterjs.pages.dev/docs/api/datetime/" />
+    <meta property="og:image" content="https://betterjs.pages.dev/assets/cards/datetime.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="@betterjs-dev/datetime: local-time date math" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="https://cybercoretech.github.io/kit/chooser.css" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <script>
+      window.SITE = { siteLabel: "BETTERJS · SIGNAL YARD" };
+    </script>
+    <style id="cc-mobile-first">
+      @media (max-width: 1024px) {
+        .nav { display: none; }
+        .burger { display: inline-flex; }
+        .bar { gap: 14px; }
+        .api { grid-template-columns: minmax(0, 1fr); }
+        .api-side { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); padding: 18px var(--pad); }
+        .api-pkgs ul { display: flex; flex-wrap: wrap; gap: 6px; }
+        .api-pkgs a { border: 1px solid var(--line); padding: 6px 10px; min-height: 32px; }
+      }
+      @media (max-width: 760px) {
+        .plate { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .plate > div:nth-child(3) { border-left: 0; }
+        .plate > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+        .api-entry-h { flex-wrap: wrap; }
+        .api-src { margin-left: 0; width: 100%; }
+        .api-index { grid-template-columns: minmax(0, 1fr); }
+      }
+      @media (max-width: 420px) {
+        .mark span { font-size: 17px; }
+        .md { font-size: 11px; }
+        .bar { gap: 10px; padding-left: 12px; padding-right: 12px; }
+      }
+      @media (pointer: coarse) {
+        .footer a, .api-src, .api-links a, .api-chips a, .api-onpage a { min-height: 24px; display: inline-flex; align-items: center; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="bar">
+      <a class="mark" href="/" aria-label="BetterJS home">
+        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path class="m-in" d="M2 16H11" />
+          <path class="m-ok" d="M11 16L17 8H30" />
+          <path class="m-err" d="M11 16L17 24H30" />
+          <circle cx="3.5" cy="16" r="3.5" />
+        </svg>
+        <span>BetterJS</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/#map">Line map</a>
+        <a href="/#start">Quick start</a>
+        <a href="/docs/api/" aria-current="page">API</a>
+        <a href="https://github.com/cybercoretech/BetterJS" target="_blank" rel="noopener">GitHub ↗<span class="sr"> (opens in a new tab)</span></a>
+        <a href="https://www.npmjs.com/org/betterjs-dev" target="_blank" rel="noopener">npm ↗<span class="sr"> (opens in a new tab)</span></a>
+      </nav>
+      <span class="spacer"></span>
+      <a data-cybercore-master-docs class="md" href="https://cybercoretech.github.io/cybercore/docs.html" target="_blank" rel="noopener">MASTER DOCS ↗<span class="sr"> (opens in a new tab)</span></a>
+      <cybercore-theme-chooser compact match=".nav a"></cybercore-theme-chooser>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <nav class="drawer" id="drawer" aria-label="Site" hidden>
+      <a href="/#map">Line map</a>
+        <a href="/#start">Quick start</a>
+        <a href="/docs/api/" aria-current="page">API</a>
+        <a href="https://github.com/cybercoretech/BetterJS" target="_blank" rel="noopener">GitHub ↗<span class="sr"> (opens in a new tab)</span></a>
+        <a href="https://www.npmjs.com/org/betterjs-dev" target="_blank" rel="noopener">npm ↗<span class="sr"> (opens in a new tab)</span></a>
+    </nav>
+
+    <main id="main" class="api">
+      <aside class="api-side" aria-label="API navigation">
+        <nav class="api-pkgs" aria-label="Packages"><p class="kick">// packages</p><ul><li style="--c: var(--acid)"><a href="/docs/api/async/"><i aria-hidden="true"></i>async</a></li><li style="--c: var(--orange)"><a href="/docs/api/collections/"><i aria-hidden="true"></i>collections</a></li><li style="--c: var(--orange)"><a href="/docs/api/core/"><i aria-hidden="true"></i>core</a></li><li style="--c: var(--acid)"><a href="/docs/api/datetime/" aria-current="page"><i aria-hidden="true"></i>datetime</a></li><li style="--c: var(--cyan)"><a href="/docs/api/immutable/"><i aria-hidden="true"></i>immutable</a></li><li style="--c: var(--acid)"><a href="/docs/api/result/"><i aria-hidden="true"></i>result</a></li><li style="--c: var(--cyan)"><a href="/docs/api/types/"><i aria-hidden="true"></i>types</a></li><li style="--c: var(--orange)"><a href="/docs/api/utils/"><i aria-hidden="true"></i>utils</a></li><li style="--c: var(--acid)"><a href="/docs/api/validation/"><i aria-hidden="true"></i>validation</a></li></ul></nav>
+        <details class="api-onpage" open><summary>On this page <span>13</span></summary><ul><li><p class="api-label">functions</p><ul><li><a href="#addDays">addDays</a></li><li><a href="#addMonths">addMonths</a></li><li><a href="#daysBetween">daysBetween</a></li><li><a href="#formatDate">formatDate</a></li><li><a href="#formatDuration">formatDuration</a></li><li><a href="#fromUnixSeconds">fromUnixSeconds</a></li><li><a href="#isSameDay">isSameDay</a></li><li><a href="#isValid">isValid</a></li><li><a href="#isWeekend">isWeekend</a></li><li><a href="#parseIso">parseIso</a></li><li><a href="#startOfDay">startOfDay</a></li><li><a href="#startOfMonth">startOfMonth</a></li><li><a href="#toUnixSeconds">toUnixSeconds</a></li></ul></li></ul></details>
+      </aside>
+      <article class="api-main" style="--c: var(--acid)">
+        <header class="api-head">
+          <p class="kick">// api · result line</p>
+          <div class="api-title">
+            <span class="ring"><svg class="glyph" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5"/><path d="M3.5 9.5h17M8 2.8v4.4M16 2.8v4.4"/><rect x="13" y="13" width="3.5" height="3.5" fill="currentColor"/></svg></span>
+            <div><h1 class="api-h">datetime</h1><p class="api-pkg">@betterjs-dev/datetime · 0.1.1</p></div>
+          </div>
+          <p class="sub">Parsing, date math, formatting and durations on plain Date values. Parsing returns a Result.</p>
+          <dl class="plate">
+          <div><dt>exports</dt><dd>13</dd></div>
+          <div><dt>tests</dt><dd>18</dd></div>
+          <div><dt>gzip</dt><dd>1.6<small>KB</small></dd></div>
+          <div><dt>depends on</dt><dd>result</dd></div>
+        </dl>
+          <figure class="code-card"><figcaption><span>terminal</span><button class="copy" type="button" data-copy="pnpm add @betterjs-dev/datetime">copy<span class="sr"> install command</span></button></figcaption><pre><code><span class="tk-f">pnpm</span> <span class="tk-f">add</span> @betterjs-dev/datetime</code></pre></figure>
+          <p class="api-links"><a href="https://github.com/cybercoretech/BetterJS/tree/main/packages/datetime#readme" target="_blank" rel="noopener">README ↗<span class="sr"> (opens in a new tab)</span></a> <a href="https://www.npmjs.com/package/@betterjs-dev/datetime" target="_blank" rel="noopener">npm ↗<span class="sr"> (opens in a new tab)</span></a> <a href="https://github.com/cybercoretech/BetterJS/tree/main/packages/datetime/src" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></p>
+        </header>
+        <section class="api-group" aria-labelledby="g-functions">
+          <h2 class="api-gh" id="g-functions">Functions <span>13</span></h2>
+          <article class="api-entry" id="addDays"><header class="api-entry-h"><h3><a href="#addDays">addDays</a></h3><span class="api-kind">function</span><a class="api-src" href="https://github.com/cybercoretech/BetterJS/blob/main/packages/datetime/src/date.ts#L56" target="_blank" rel="noopener">date.ts:56 ↗<span class="sr"> (opens in a new tab)</span></a></header><div class="api-doc"><pre class="api-sig"><code><span class="tk-f">addDays</span>(date: <span class="tk-t">Date</span>, days: <span class="tk-k">number</span>): <span class="tk-t">Date</span></code></pre><p>A copy of <code>date</code> shifted by <code>days</code> days.</p></div></article>
+          <article class="api-entry" id="addMonths"><header class="api-entry-h"><h3><a href="#addMonths">addMonths</a></h3><span class="api-kind">function</span><a class="api-src" href="https://github.com/cybercoretech/BetterJS/blob/main/packages/datetime/src/date.ts#L66" target="_blank" rel="noopener">date.ts:66 ↗<span class="sr"> (opens in a new tab)</span></a></header><div class="api-doc"><pre class="api-sig"><code><span class="tk-f">addMonths</span>(date: <span class="tk-t">Date</span>, months: <span class="tk-k">number</span>): <span class="tk-t">Date</span></code></pre><p>A copy of <code>date</code> shifted by <code>months</code> months, clamped to the last day of the
+target month (Jan 31 + 1 month is Feb 28 or 29).</p></div></article>
+          <article class="api-entry" id="daysBetween"><header class="api-entry-h"><h3><a href="#daysBetween">daysBetween</a></h3><span class="api-kind">function</span><a class="api-src" href="https://github.com/cybercoretech/BetterJS/blob/main/packages/datetime/src/date.ts#L107" target="_blank" rel="noopener">date.ts:107 ↗<span class="sr"> (opens in a new tab)</span></a></header><div class="api-doc"><pre class="api-sig"><code><span class="tk-f">daysBetween</span>(a: <span class="tk-t">Date</span>, b: <span class="tk-t">Date</span>): <span class="tk-k">number</span></code></pre><p>Whole calendar days from <code>a</code> to <code>b</code> (negative if <code>b</code> is earlier).</p><figure class="code-card"><figcaption><span>example.ts</span></figcaption><pre><code><span class="tk-f">daysBetween</span>(<span class="tk-k">new</span> <span class="tk-t">Date</span>(<span class="tk-n">2026</span>, <span class="tk-n">0</span>, <span class="tk-n">1</span>), <span class="tk-k">new</span> <span class="tk-t">Date</span>(<span class="tk-n">2026</span>, <span class="tk-n">0</span>, <span class="tk-n">3</span>)); <span class="tk-c">// 2</span></code></pre></figure></div></article>
+          <article class="api-entry" id="formatDate"><header class="api-entry-h"><h3><a href="#formatDate">formatDate</a></h3><span class="api-kind">function</span><a class="api-src" href="https://github.com/cybercoretech/BetterJS/blob/main/packages/datetime/src/date.ts#L43" target="_blank" rel="noopener">date.ts:43 ↗<span class="sr"> (opens in a new tab)</span></a></header><div class="api-doc"><pre class="api-sig"><code><span class="tk-f">formatDate</span>(date: <span class="tk-t">Date</span>, pattern: <span class="tk-k">string</span>): <span class="tk-k">string</span></code></pre><p>Formats a date with a token pattern, in local time.</p>
+<p>Tokens: <code>YYYY</code> year, <code>MM</code> month, <code>DD</code> day, <code>HH</code> hours, <code>mm</code> minutes,
+<code>ss</code> seconds. Defaults to <code>"YYYY-MM-DD HH:mm:ss"</code>.</p><figure class="code-card"><figcaption><span>example.ts</span></figcaption><pre><code><span class="tk-f">formatDate</span>(<span class="tk-k">new</span> <span class="tk-t">Date</span>(<span class="tk-n">2026</span>, <span class="tk-n">11</span>, <span class="tk-n">11</span>, <span class="tk-n">9</span>, <span class="tk-n">5</span>, <span class="tk-n">7</span>)); <span class="tk-c">// &quot;2026-12-11 09:05:07&quot;</span>
+<span class="tk-f">formatDate</span>(date, <span class="tk-s">&quot;DD/MM/YYYY&quot;</span>); <span class="tk-c">// &quot;11/12/2026&quot;</span></code></pre></figure></div></article>
+          <article class="api-entry" id="formatDuration"><header class="api-entry-h"><h3><a href="#formatDuration">formatDuration</a></h3><span class="api-kind">function</span><a class="api-src" href="https://github.com/cybercoretech/BetterJS/blob/main/packages/datetime/src/duration.ts#L11" target="_blank" rel="noopener">duration.ts:11 ↗<span class="sr"> (opens in a new tab)</span></a></header><div class="api-doc"><pre class="api-sig"><code><span class="tk-f">formatDuration</span>(ms: <span class="tk-k">number</span>): <span class="tk-k">string</span></code></pre><p>Formats a span of milliseconds as a short human duration.</p>
+<p>Largest units first, zero units skipped: <code>"1d 2h 3m 4s"</code>.</p><figure class="code-card"><figcaption><span>example.ts</span></figcaption><pre><code><span class="tk-f">formatDuration</span>(<span class="tk-n">0</span>);          <span class="tk-c">// &quot;0s&quot;</span>
+<span class="tk-f">formatDuration</span>(90_000);     <span class="tk-c">// &quot;1m 30s&quot;</span>
+<span class="tk-f">formatDuration</span>(3_723_000);  <span class="tk-c">// &quot;1h 2m 3s&quot;</span></code></pre></figure></div></article>
+          <article class="api-entry" id="fromUnixSeconds"><header class="api-entry-h"><h3><a href="#fromUnixSeconds">fromUnixSeconds</a></h3><span class="api-kind">function</span><a class="api-src" href="https://github.com/cybercoretech/BetterJS/blob/main/packages/datetime/src/date.ts#L130" target="_blank" rel="noopener">date.ts:130 ↗<span class="sr"> (opens in a new tab)</span></a></header><div class="api-doc"><pre class="api-sig"><code><span class="tk-f">fromUnixSeconds</span>(seconds: <span class="tk-k">number</span>): <span class="tk-t">Date</span></code></pre><p>A date from seconds since the Unix epoch.</p></div></article>
+          <article class="api-entry" id="isSameDay"><header class="api-entry-h"><h3><a href="#isSameDay">isSameDay</a></h3><span class="api-kind">function</span><a class="api-src" href="https://github.com/cybercoretech/BetterJS/blob/main/packages/datetime/src/date.ts#L93" target="_blank" rel="noopener">date.ts:93 ↗<span class="sr"> (opens in a new tab)</span></a></header><div class="api-doc"><pre class="api-sig"><code><span class="tk-f">isSameDay</span>(a: <span class="tk-t">Date</span>, b: <span class="tk-t">Date</span>): <span class="tk-k">boolean</span></code></pre><p>Whether two dates fall on the same local calendar day.</p></div></article>
+          <article class="api-entry" id="isValid"><header class="api-entry-h"><h3><a href="#isValid">isValid</a></h3><span class="api-kind">function</span><a class="api-src" href="https://github.com/cybercoretech/BetterJS/blob/main/packages/datetime/src/date.ts#L6" target="_blank" rel="noopener">date.ts:6 ↗<span class="sr"> (opens in a new tab)</span></a></header><div class="api-doc"><pre class="api-sig"><code><span class="tk-f">isValid</span>(date: <span class="tk-t">Date</span>): <span class="tk-k">boolean</span></code></pre><p>Whether <code>date</code> holds a real moment (not <code>Invalid Date</code>).</p></div></article>
+          <article class="api-entry" id="isWeekend"><header class="api-entry-h"><h3><a href="#isWeekend">isWeekend</a></h3><span class="api-kind">function</span><a class="api-src" href="https://github.com/cybercoretech/BetterJS/blob/main/packages/datetime/src/date.ts#L115" target="_blank" rel="noopener">date.ts:115 ↗<span class="sr"> (opens in a new tab)</span></a></header><div class="api-doc"><pre class="api-sig"><code><span class="tk-f">isWeekend</span>(date: <span class="tk-t">Date</span>): <span class="tk-k">boolean</span></code></pre><p>Whether <code>date</code> is a Saturday or Sunday, in local time.</p></div></article>
+          <article class="api-entry" id="parseIso"><header class="api-entry-h"><h3><a href="#parseIso">parseIso</a></h3><span class="api-kind">function</span><a class="api-src" href="https://github.com/cybercoretech/BetterJS/blob/main/packages/datetime/src/date.ts#L21" target="_blank" rel="noopener">date.ts:21 ↗<span class="sr"> (opens in a new tab)</span></a></header><div class="api-doc"><pre class="api-sig"><code><span class="tk-f">parseIso</span>(input: <span class="tk-k">string</span>): <a class="tk-t" href="/docs/api/result/#Result">Result</a>&lt;<span class="tk-t">Date</span>, <span class="tk-t">Error</span>&gt;</code></pre><p>Parses an ISO 8601 string such as <code>"2026-12-11"</code> or
+<code>"2026-12-11T09:05:07Z"</code>.</p>
+<p>Returns a <code>Result</code> instead of throwing, so callers can decide what an
+invalid date means.</p><figure class="code-card"><figcaption><span>example.ts</span></figcaption><pre><code><span class="tk-k">const</span> result = <span class="tk-f">parseIso</span>(<span class="tk-s">&quot;2026-12-11&quot;</span>);
+<span class="tk-k">if</span> (result.ok) <span class="tk-f">use</span>(result.value);</code></pre></figure></div></article>
+          <article class="api-entry" id="startOfDay"><header class="api-entry-h"><h3><a href="#startOfDay">startOfDay</a></h3><span class="api-kind">function</span><a class="api-src" href="https://github.com/cybercoretech/BetterJS/blob/main/packages/datetime/src/date.ts#L79" target="_blank" rel="noopener">date.ts:79 ↗<span class="sr"> (opens in a new tab)</span></a></header><div class="api-doc"><pre class="api-sig"><code><span class="tk-f">startOfDay</span>(date: <span class="tk-t">Date</span>): <span class="tk-t">Date</span></code></pre><p>Midnight at the start of <code>date</code>'s day, in local time.</p></div></article>
+          <article class="api-entry" id="startOfMonth"><header class="api-entry-h"><h3><a href="#startOfMonth">startOfMonth</a></h3><span class="api-kind">function</span><a class="api-src" href="https://github.com/cybercoretech/BetterJS/blob/main/packages/datetime/src/date.ts#L86" target="_blank" rel="noopener">date.ts:86 ↗<span class="sr"> (opens in a new tab)</span></a></header><div class="api-doc"><pre class="api-sig"><code><span class="tk-f">startOfMonth</span>(date: <span class="tk-t">Date</span>): <span class="tk-t">Date</span></code></pre><p>The first moment of <code>date</code>'s month, in local time.</p></div></article>
+          <article class="api-entry" id="toUnixSeconds"><header class="api-entry-h"><h3><a href="#toUnixSeconds">toUnixSeconds</a></h3><span class="api-kind">function</span><a class="api-src" href="https://github.com/cybercoretech/BetterJS/blob/main/packages/datetime/src/date.ts#L123" target="_blank" rel="noopener">date.ts:123 ↗<span class="sr"> (opens in a new tab)</span></a></header><div class="api-doc"><pre class="api-sig"><code><span class="tk-f">toUnixSeconds</span>(date: <span class="tk-t">Date</span>): <span class="tk-k">number</span></code></pre><p>Seconds since the Unix epoch.</p></div></article>
+        </section>
+      </article>
+    </main>
+
+    <section class="cc-contact-band" aria-label="Contact Cybercore Tech">
+      <cybercore-contact repo="BetterJS"><a href="mailto:dev@cybercoretech.net">dev@cybercoretech.net</a></cybercore-contact>
+    </section>
+    <footer class="footer">
+      <span>Copyright (c) 2026 Cybercore Tech · MIT licence</span>
+      <a href="https://github.com/cybercoretech/BetterJS" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a>
+      <a href="https://www.npmjs.com/org/betterjs-dev" target="_blank" rel="noopener">npm ↗<span class="sr"> (opens in a new tab)</span></a>
+    </footer>
+
+    <script type="module" src="https://cybercoretech.github.io/kit/chooser.js"></script>
+    <script type="module" src="https://cybercoretech.github.io/kit/contact.js"></script>
+    <script type="module" src="/js/docs.js"></script>
+  </body>
+</html>

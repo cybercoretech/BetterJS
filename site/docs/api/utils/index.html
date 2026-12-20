@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@betterjs-dev/utils API · BetterJS</title>
+    <meta name="description" content="API reference for @betterjs-dev/utils 0.1.1: General helpers: invariant, clamp, once, typed entries and deep equality." />
+    <meta name="theme-color" content="#0a0c10" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href="https://betterjs.pages.dev/docs/api/utils/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BetterJS" />
+    <meta property="og:title" content="@betterjs-dev/utils API · BetterJS" />
+    <meta property="og:description" content="API reference for @betterjs-dev/utils 0.1.1: General helpers: invariant, clamp, once, typed entries and deep equality." />
+    <meta property="og:url" content="https://betterjs.pages.dev/docs/api/utils/" />
+    <meta property="og:image" content="https://betterjs.pages.dev/assets/cards/utils.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="@betterjs-dev/utils: asserts · guards · equality" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="https://cybercoretech.github.io/kit/chooser.css" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <script>
+      window.SITE = { siteLabel: "BETTERJS · SIGNAL YARD" };
+    </script>
+    <style id="cc-mobile-first">
+      @media (max-width: 1024px) {
+        .nav { display: none; }
+        .burger { display: inline-flex; }
+        .bar { gap: 14px; }
+        .api { grid-template-columns: minmax(0, 1fr); }
+        .api-side { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); padding: 18px var(--pad); }
+        .api-pkgs ul { display: flex; flex-wrap: wrap; gap: 6px; }
+        .api-pkgs a { border: 1px solid var(--line); padding: 6px 10px; min-height: 32px; }
+      }
+      @media (max-width: 760px) {
+        .plate { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .plate > div:nth-child(3) { border-left: 0; }
+        .plate > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+        .api-entry-h { flex-wrap: wrap; }
+        .api-src { margin-left: 0; width: 100%; }
+        .api-index { grid-template-columns: minmax(0, 1fr); }
+      }
+      @media (max-width: 420px) {
+        .mark span { font-size: 17px; }
+        .md { font-size: 11px; }
+        .bar { gap: 10px; padding-left: 12px; padding-right: 12px; }
+      }
+      @media (pointer: coarse) {
+        .footer a, .api-src, .api-links a, .api-chips a, .api-onpage a { min-height: 24px; display: inline-flex; align-items: center; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="bar">
+      <a class="mark" href="/" aria-label="BetterJS home">
+        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path class="m-in" d="M2 16H11" />
+          <path class="m-ok" d="M11 16L17 8H30" />
+          <path class="m-err" d="M11 16L17 24H30" />
+          <circle cx="3.5" cy="16" r="3.5" />
+        </svg>
+        <span>BetterJS</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/#map">Line map</a>
+        <a href="/#start">Quick start</a>
+        <a href="/docs/api/" aria-current="page">API</a>
+        <a href="https://github.com/cybercoretech/BetterJS" target="_blank" rel="noopener">GitHub ↗<span class="sr"> (opens in a new tab)</span></a>
+        <a href="https://www.npmjs.com/org/betterjs-dev" target="_blank" rel="noopener">npm ↗<span class="sr"> (opens in a new tab)</span></a>
+      </nav>
+      <span class="spacer"></span>
+      <a data-cybercore-master-docs class="md" href="https://cybercoretech.github.io/cybercore/docs.html" target="_blank" rel="noopener">MASTER DOCS ↗<span class="sr"> (opens in a new tab)</span></a>
+      <cybercore-theme-chooser compact match=".nav a"></cybercore-theme-chooser>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <nav class="drawer" id="drawer" aria-label="Site" hidden>
+      <a href="/#map">Line map</a>
+        <a href="/#start">Quick start</a>
+        <a href="/docs/api/" aria-current="page">API</a>
+        <a href="https://github.com/cybercoretech/BetterJS" target="_blank" rel="noopener">GitHub ↗<span class="sr"> (opens in a new tab)</span></a>
+        <a href="https://www.npmjs.com/org/betterjs-dev" target="_blank" rel="noopener">npm ↗<span class="sr"> (opens in a new tab)</span></a>
+    </nav>
+
+    <main id="main" class="api">
+      <aside class="api-side" aria-label="API navigation">
+        <nav class="api-pkgs" aria-label="Packages"><p class="kick">// packages</p><ul><li style="--c: var(--acid)"><a href="/docs/api/async/"><i aria-hidden="true"></i>async</a></li><li style="--c: var(--orange)"><a href="/docs/api/collections/"><i aria-hidden="true"></i>collections</a></li><li style="--c: var(--orange)"><a href="/docs/api/core/"><i aria-hidden="true"></i>core</a></li><li style="--c: var(--acid)"><a href="/docs/api/datetime/"><i aria-hidden="true"></i>datetime</a></li><li style="--c: var(--cyan)"><a href="/docs/api/immutable/"><i aria-hidden="true"></i>immutable</a></li><li style="--c: var(--acid)"><a href="/docs/api/result/"><i aria-hidden="true"></i>result</a></li><li style="--c: var(--cyan)"><a href="/docs/api/types/"><i aria-hidden="true"></i>types</a></li><li style="--c: var(--orange)"><a href="/docs/api/utils/" aria-current="page"><i aria-hidden="true"></i>utils</a></li><li style="--c: var(--acid)"><a href="/docs/api/validation/"><i aria-hidden="true"></i>validation</a></li></ul></nav>
+        <details class="api-onpage" open><summary>On this page <span>11</span></summary><ul><li><p class="api-label">functions</p><ul><li><a href="#assertNever">assertNever</a></li><li><a href="#clamp">clamp</a></li><li><a href="#deepEqual">deepEqual</a></li><li><a href="#hasOwn">hasOwn</a></li><li><a href="#identity">identity</a></li><li><a href="#invariant">invariant</a></li><li><a href="#isDefined">isDefined</a></li><li><a href="#noop">noop</a></li><li><a href="#once">once</a></li><li><a href="#tap">tap</a></li><li><a href="#typedEntries">typedEntries</a></li></ul></li></ul></details>
+      </aside>
+      <article class="api-main" style="--c: var(--orange)">
+        <header class="api-head">
+          <p class="kick">// api · standalone</p>
+          <div class="api-title">
+            <span class="ring"><svg class="glyph" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.8"/><path d="M7.8 10h8.4M7.8 14h8.4"/></svg></span>
+            <div><h1 class="api-h">utils</h1><p class="api-pkg">@betterjs-dev/utils · 0.1.1</p></div>
+          </div>
+          <p class="sub">General helpers: invariant, clamp, once, typed entries and deep equality.</p>
+          <dl class="plate">
+          <div><dt>exports</dt><dd>11</dd></div>
+          <div><dt>tests</dt><dd>24</dd></div>
+          <div><dt>gzip</dt><dd>1.7<small>KB</small></dd></div>
+          <div><dt>depends on</dt><dd>nothing</dd></div>
+        </dl>
+          <figure class="code-card"><figcaption><span>terminal</span><button class="copy" type="button" data-copy="pnpm add @betterjs-dev/utils">copy<span class="sr"> install command</span></button></figcaption><pre><code><span class="tk-f">pnpm</span> <span class="tk-f">add</span> @betterjs-dev/utils</code></pre></figure>
+          <p class="api-links"><a href="https://github.com/cybercoretech/BetterJS/tree/main/packages/utils#readme" target="_blank" rel="noopener">README ↗<span class="sr"> (opens in a new tab)</span></a> <a href="https://www.npmjs.com/package/@betterjs-dev/utils" target="_blank" rel="noopener">npm ↗<span class="sr"> (opens in a new tab)</span></a> <a href="https://github.com/cybercoretech/BetterJS/tree/main/packages/utils/src" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></p>
+        </header>
+        <section class="api-group" aria-labelledby="g-functions">
+          <h2 class="api-gh" id="g-functions">Functions <span>11</span></h2>
+          <article class="api-entry" id="assertNever"><header class="api-entry-h"><h3><a href="#assertNever">assertNever</a></h3><span class="api-kind">function</span><a class="api-src" href="https://github.com/cybercoretech/BetterJS/blob/main/packages/utils/src/assert.ts#L22" target="_blank" rel="noopener">assert.ts:22 ↗<span class="sr"> (opens in a new tab)</span></a></header><div class="api-doc"><pre class="api-sig"><code><span class="tk-f">assertNever</span>(value: <span class="tk-k">never</span>, message: <span class="tk-k">string</span>): <span class="tk-k">never</span></code></pre><p>Marks an unreachable branch in an exhaustive switch.</p><figure class="code-card"><figcaption><span>example.ts</span></figcaption><pre><code>switch (shape.kind) {
+  case <span class="tk-s">&quot;circle&quot;</span>: <span class="tk-k">return</span> <span class="tk-f">area</span>(shape);
+  case <span class="tk-s">&quot;square&quot;</span>: <span class="tk-k">return</span> <span class="tk-f">side</span>(shape);
+  default: <span class="tk-k">return</span> <span class="tk-f">assertNever</span>(shape);
+}</code></pre></figure></div></article>
+          <article class="api-entry" id="clamp"><header class="api-entry-h"><h3><a href="#clamp">clamp</a></h3><span class="api-kind">function</span><a class="api-src" href="https://github.com/cybercoretech/BetterJS/blob/main/packages/utils/src/number.ts#L8" target="_blank" rel="noopener">number.ts:8 ↗<span class="sr"> (opens in a new tab)</span></a></header><div class="api-doc"><pre class="api-sig"><code><span class="tk-f">clamp</span>(value: <span class="tk-k">number</span>, min: <span class="tk-k">number</span>, max: <span class="tk-k">number</span>): <span class="tk-k">number</span></code></pre><p>Keeps <code>value</code> within <code>[min, max]</code>.</p><figure class="code-card"><figcaption><span>example.ts</span></figcaption><pre><code><span class="tk-f">clamp</span>(<span class="tk-n">12</span>, <span class="tk-n">0</span>, <span class="tk-n">10</span>); <span class="tk-c">// 10</span>
+<span class="tk-f">clamp</span>(-<span class="tk-n">3</span>, <span class="tk-n">0</span>, <span class="tk-n">10</span>); <span class="tk-c">// 0</span></code></pre></figure></div></article>
+          <article class="api-entry" id="deepEqual"><header class="api-entry-h"><h3><a href="#deepEqual">deepEqual</a></h3><span class="api-kind">function</span><a class="api-src" href="https://github.com/cybercoretech/BetterJS/blob/main/packages/utils/src/equal.ts#L10" target="_blank" rel="noopener">equal.ts:10 ↗<span class="sr"> (opens in a new tab)</span></a></header><div class="api-doc"><pre class="api-sig"><code><span class="tk-f">deepEqual</span>(a: <span class="tk-k">unknown</span>, b: <span class="tk-k">unknown</span>): <span class="tk-k">boolean</span></code></pre><p>Structural equality for plain data: primitives, arrays, plain objects and
+<code>Date</code> instances. Class instances, <code>Map</code>, <code>Set</code> and cycles are compared by
+reference only.</p><figure class="code-card"><figcaption><span>example.ts</span></figcaption><pre><code><span class="tk-f">deepEqual</span>({ a: [<span class="tk-n">1</span>, { b: <span class="tk-n">2</span> }] }, { a: [<span class="tk-n">1</span>, { b: <span class="tk-n">2</span> }] }); <span class="tk-c">// true</span>
+<span class="tk-f">deepEqual</span>(<span class="tk-k">new</span> <span class="tk-t">Date</span>(<span class="tk-n">0</span>), <span class="tk-k">new</span> <span class="tk-t">Date</span>(<span class="tk-n">0</span>)); <span class="tk-c">// true</span></code></pre></figure></div></article>
+          <article class="api-entry" id="hasOwn"><header class="api-entry-h"><h3><a href="#hasOwn">hasOwn</a></h3><span class="api-kind">function</span><a class="api-src" href="https://github.com/cybercoretech/BetterJS/blob/main/packages/utils/src/guard.ts#L15" target="_blank" rel="noopener">guard.ts:15 ↗<span class="sr"> (opens in a new tab)</span></a></header><div class="api-doc"><pre class="api-sig"><code><span class="tk-f">hasOwn</span>&lt;<span class="tk-t">T</span> <span class="tk-k">extends</span> <span class="tk-k">object</span>&gt;(
+  value: <span class="tk-t">T</span>,
+  key: <span class="tk-t">PropertyKey</span>,
+): key <span class="tk-k">is</span> <span class="tk-k">keyof</span> <span class="tk-t">T</span></code></pre><p>Whether <code>key</code> is an own property of <code>value</code> (not inherited), narrowing to
+<code>keyof T</code>.</p></div></article>
+          <article class="api-entry" id="identity"><header class="api-entry-h"><h3><a href="#identity">identity</a></h3><span class="api-kind">function</span><a class="api-src" href="https://github.com/cybercoretech/BetterJS/blob/main/packages/utils/src/fn.ts#L4" target="_blank" rel="noopener">fn.ts:4 ↗<span class="sr"> (opens in a new tab)</span></a></header><div class="api-doc"><pre class="api-sig"><code><span class="tk-f">identity</span>&lt;<span class="tk-t">T</span>&gt;(value: <span class="tk-t">T</span>): <span class="tk-t">T</span></code></pre><p>Returns its argument unchanged. Useful as a default callback.</p></div></article>
+          <article class="api-entry" id="invariant"><header class="api-entry-h"><h3><a href="#invariant">invariant</a></h3><span class="api-kind">function</span><a class="api-src" href="https://github.com/cybercoretech/BetterJS/blob/main/packages/utils/src/assert.ts#L8" target="_blank" rel="noopener">assert.ts:8 ↗<span class="sr"> (opens in a new tab)</span></a></header><div class="api-doc"><pre class="api-sig"><code><span class="tk-f">invariant</span>(
+  condition: <span class="tk-k">unknown</span>,
+  message: <span class="tk-k">string</span>,
+): <span class="tk-k">asserts</span> condition</code></pre><p>Throws unless <code>condition</code> is truthy, narrowing it for the rest of the scope.</p><figure class="code-card"><figcaption><span>example.ts</span></figcaption><pre><code><span class="tk-f">invariant</span>(user, <span class="tk-s">&quot;user is required&quot;</span>);
+user.name; <span class="tk-c">// user is no longer nullable here</span></code></pre></figure></div></article>
+          <article class="api-entry" id="isDefined"><header class="api-entry-h"><h3><a href="#isDefined">isDefined</a></h3><span class="api-kind">function</span><a class="api-src" href="https://github.com/cybercoretech/BetterJS/blob/main/packages/utils/src/guard.ts#L7" target="_blank" rel="noopener">guard.ts:7 ↗<span class="sr"> (opens in a new tab)</span></a></header><div class="api-doc"><pre class="api-sig"><code><span class="tk-f">isDefined</span>&lt;<span class="tk-t">T</span>&gt;(value: <span class="tk-t">T</span> | <span class="tk-k">null</span> | <span class="tk-k">undefined</span>): value <span class="tk-k">is</span> <span class="tk-t">T</span></code></pre><p>Whether <code>value</code> is neither <code>null</code> nor <code>undefined</code>, narrowing the type.</p><figure class="code-card"><figcaption><span>example.ts</span></figcaption><pre><code>[<span class="tk-n">1</span>, null, <span class="tk-n">2</span>].<span class="tk-f">filter</span>(isDefined); <span class="tk-c">// number[]</span></code></pre></figure></div></article>
+          <article class="api-entry" id="noop"><header class="api-entry-h"><h3><a href="#noop">noop</a></h3><span class="api-kind">function</span><a class="api-src" href="https://github.com/cybercoretech/BetterJS/blob/main/packages/utils/src/fn.ts#L11" target="_blank" rel="noopener">fn.ts:11 ↗<span class="sr"> (opens in a new tab)</span></a></header><div class="api-doc"><pre class="api-sig"><code><span class="tk-f">noop</span>(): <span class="tk-k">void</span></code></pre><p>Does nothing. Useful as a default callback.</p></div></article>
+          <article class="api-entry" id="once"><header class="api-entry-h"><h3><a href="#once">once</a></h3><span class="api-kind">function</span><a class="api-src" href="https://github.com/cybercoretech/BetterJS/blob/main/packages/utils/src/fn.ts#L23" target="_blank" rel="noopener">fn.ts:23 ↗<span class="sr"> (opens in a new tab)</span></a></header><div class="api-doc"><pre class="api-sig"><code><span class="tk-f">once</span>&lt;<span class="tk-t">T</span>&gt;(fn: () =&gt; <span class="tk-t">T</span>): () =&gt; <span class="tk-t">T</span></code></pre><p>Wraps <code>fn</code> so it runs at most once; later calls return the first result.</p><figure class="code-card"><figcaption><span>example.ts</span></figcaption><pre><code><span class="tk-k">const</span> connect = <span class="tk-f">once</span>(() =&gt; <span class="tk-f">openConnection</span>());
+<span class="tk-f">connect</span>(); <span class="tk-c">// opens</span>
+<span class="tk-f">connect</span>(); <span class="tk-c">// same connection, no second open</span></code></pre></figure></div></article>
+          <article class="api-entry" id="tap"><header class="api-entry-h"><h3><a href="#tap">tap</a></h3><span class="api-kind">function</span><a class="api-src" href="https://github.com/cybercoretech/BetterJS/blob/main/packages/utils/src/fn.ts#L38" target="_blank" rel="noopener">fn.ts:38 ↗<span class="sr"> (opens in a new tab)</span></a></header><div class="api-doc"><pre class="api-sig"><code><span class="tk-f">tap</span>&lt;<span class="tk-t">T</span>&gt;(value: <span class="tk-t">T</span>, fn: (value: <span class="tk-t">T</span>) =&gt; <span class="tk-k">void</span>): <span class="tk-t">T</span></code></pre><p>Runs <code>fn</code> for its side effect and returns <code>value</code> unchanged. Useful in the
+middle of a chain.</p><figure class="code-card"><figcaption><span>example.ts</span></figcaption><pre><code><span class="tk-k">const</span> user = <span class="tk-f">tap</span>(<span class="tk-f">fetchUser</span>(), (u) =&gt; <span class="tk-f">log</span>(u));</code></pre></figure></div></article>
+          <article class="api-entry" id="typedEntries"><header class="api-entry-h"><h3><a href="#typedEntries">typedEntries</a></h3><span class="api-kind">function</span><a class="api-src" href="https://github.com/cybercoretech/BetterJS/blob/main/packages/utils/src/object.ts#L9" target="_blank" rel="noopener">object.ts:9 ↗<span class="sr"> (opens in a new tab)</span></a></header><div class="api-doc"><pre class="api-sig"><code><span class="tk-f">typedEntries</span>&lt;<span class="tk-t">T</span> <span class="tk-k">extends</span> <span class="tk-k">object</span>&gt;(
+  value: <span class="tk-t">T</span>,
+): [<span class="tk-k">keyof</span> <span class="tk-t">T</span>, <span class="tk-t">T</span>[<span class="tk-k">keyof</span> <span class="tk-t">T</span>]][]</code></pre><p><code>Object.entries</code> with <code>keyof T</code> keys instead of plain <code>string</code>.</p><figure class="code-card"><figcaption><span>example.ts</span></figcaption><pre><code><span class="tk-k">for</span> (<span class="tk-k">const</span> [key, value] <span class="tk-k">of</span> <span class="tk-f">typedEntries</span>({ a: <span class="tk-n">1</span>, b: <span class="tk-s">&quot;x&quot;</span> })) {
+  <span class="tk-c">// key: &quot;a&quot; | &quot;b&quot;, value: number | string</span>
+}</code></pre></figure></div></article>
+        </section>
+      </article>
+    </main>
+
+    <section class="cc-contact-band" aria-label="Contact Cybercore Tech">
+      <cybercore-contact repo="BetterJS"><a href="mailto:dev@cybercoretech.net">dev@cybercoretech.net</a></cybercore-contact>
+    </section>
+    <footer class="footer">
+      <span>Copyright (c) 2026 Cybercore Tech · MIT licence</span>
+      <a href="https://github.com/cybercoretech/BetterJS" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a>
+      <a href="https://www.npmjs.com/org/betterjs-dev" target="_blank" rel="noopener">npm ↗<span class="sr"> (opens in a new tab)</span></a>
+    </footer>
+
+    <script type="module" src="https://cybercoretech.github.io/kit/chooser.js"></script>
+    <script type="module" src="https://cybercoretech.github.io/kit/contact.js"></script>
+    <script type="module" src="/js/docs.js"></script>
+  </body>
+</html>

@@ -41,6 +41,9 @@ jobs:
       - name: Format check
         run: pnpm format:check
 
+      - name: API reference up to date
+        run: pnpm --filter @betterjs-dev/docs-tools api:check
+
       - name: Verify package artifacts
         if: matrix.node-version == 22
         run: pnpm verify:artifacts
