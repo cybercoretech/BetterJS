@@ -1,9 +1,11 @@
-// API reference pages: shared chrome, a collapsed "on this page" list on small
+// API reference pages: shared chrome, the "on this page" list opened on wide
 // screens, and the export filter on the index. Code is highlighted at build time.
 import "./chrome.js";
 
+// "On this page" ships closed so phones never shift when the script runs; on
+// wide screens it sits in its own sidebar column, so opening it moves nothing.
 const onPage = document.querySelector(".api-onpage");
-if (onPage && matchMedia("(max-width: 1024px)").matches) onPage.open = false;
+if (onPage && matchMedia("(min-width: 1025px)").matches) onPage.open = true;
 
 const input = document.querySelector("#api-q");
 if (input) {
