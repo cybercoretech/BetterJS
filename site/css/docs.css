@@ -968,3 +968,112 @@
     font-size: 13px;
   }
 }
+
+/* ── migration guides ── */
+.rcp-migrate {
+  margin-top: 14px;
+  max-width: 76ch;
+  font: 400 15px/1.55 var(--sans);
+  color: var(--soft);
+}
+.rcp-migrate a,
+.mig-next a,
+.mig-end a {
+  color: var(--acid);
+}
+.mig-text {
+  margin-top: 12px;
+  max-width: 72ch;
+  font: 400 16px/1.6 var(--sans);
+  color: var(--soft);
+}
+.mig-text code,
+.mig-map code,
+.mig-end li code,
+.mig-cards code {
+  padding: 1px 5px;
+  font: 400 0.9em/1 var(--mono);
+  color: var(--white);
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.mig-page .cmp-pair {
+  margin-top: 20px;
+}
+.mig-toc ol {
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  counter-reset: step;
+}
+.mig-toc li {
+  counter-increment: step;
+}
+.mig-toc a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  color: var(--white);
+  text-decoration: none;
+  font: 400 14px/1.2 var(--mono);
+}
+.mig-toc a::before {
+  content: counter(step, decimal-leading-zero);
+  color: var(--muted);
+}
+.mig-toc a:hover {
+  border-color: var(--acid);
+}
+.mig-map td {
+  font-size: 13px;
+}
+.mig-map td:last-child {
+  font-family: var(--sans);
+  color: var(--muted);
+}
+.mig-end ul {
+  margin: 14px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  max-width: 78ch;
+  font: 400 15px/1.55 var(--sans);
+  color: var(--soft);
+}
+.mig-next {
+  margin-top: 48px;
+  font: 400 15px/1.55 var(--sans);
+  color: var(--soft);
+}
+.mig-cards {
+  margin: 30px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: 16px;
+}
+.mig-cards a {
+  display: grid;
+  gap: 10px;
+  height: 100%;
+  padding: 22px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--soft);
+  text-decoration: none;
+  font: 400 15px/1.55 var(--sans);
+}
+.mig-cards a:hover {
+  border-color: var(--acid);
+}
+.mig-cards b {
+  font: 700 20px/1.25 var(--sans);
+  color: var(--white);
+}

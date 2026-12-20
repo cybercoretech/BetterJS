@@ -348,9 +348,9 @@ export const setTheme = (state: State, theme: "dark" | "light") =>
 const PKG = Object.fromEntries(PACKAGES.map((p) => [p.id, p]));
 
 /** Escapes text and turns `backticks` into <code>. */
-const inline = (s) => escText(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+export const inline = (s) => escText(s).replace(/`([^`]+)`/g, "<code>$1</code>");
 
-function codeCard(file, code, note) {
+export function codeCard(file, code, note) {
   return `<figure class="code-card cmp-code"><figcaption><span>${escText(file)}</span><span class="cmp-note">${note}</span></figcaption><pre><code>${highlight(code.trimEnd(), "ts")}</code></pre></figure>`;
 }
 
@@ -407,6 +407,7 @@ export function renderComparePage(ours) {
       <h1 class="api-h">When to use BetterJS. And when not to.</h1>
       <p class="sub">BetterJS is small packages that share one <code>Result</code> type. The libraries below go deeper in their own area, and often that's what you need. Each section does the same task both ways and says plainly when to pick the other one.</p>
       <p class="cmp-honest">The BetterJS code is tested in CI. The other code follows each library's own docs and is not run by our CI. Sizes are each project's own figures, measured in different ways, so compare them loosely. Checked against their docs on ${CHECKED_ON}; if something has changed, ${external(ISSUES, "open an issue")}.</p>
+      <p class="rcp-migrate">Switching? Step-by-step guides: <a href="/docs/migrate/try-catch/">from try/catch</a> and <a href="/docs/migrate/zod/">from zod</a>.</p>
       <div class="cmp-table-wrap">
         <table class="cmp-table">
           <thead><tr><th scope="col">You need</th><th scope="col">BetterJS</th><th scope="col">Often picked instead</th></tr></thead>

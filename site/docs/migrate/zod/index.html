@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>From zod to BetterJS validation · BetterJS</title>
+    <meta name="description" content="Most zod schemas translate line by line, and the inferred types match. BetterJS is smaller and has fewer built-in checks, so this guide also says plainly when to stay with zod, or keep your zod schemas and switch the code around them first." />
+    <meta name="theme-color" content="#0a0c10" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href="https://betterjs.pages.dev/docs/migrate/zod/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BetterJS" />
+    <meta property="og:title" content="From zod to BetterJS validation · BetterJS" />
+    <meta property="og:description" content="Most zod schemas translate line by line, and the inferred types match. BetterJS is smaller and has fewer built-in checks, so this guide also says plainly when to stay with zod, or keep your zod schemas and switch the code around them first." />
+    <meta property="og:url" content="https://betterjs.pages.dev/docs/migrate/zod/" />
+    <meta property="og:image" content="https://betterjs.pages.dev/assets/cards/social.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="BetterJS: a rail switch splits one track into an ok track and an err track" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="https://cybercoretech.github.io/kit/chooser.css" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <script>
+      window.SITE = { siteLabel: "BETTERJS · SIGNAL YARD" };
+    </script>
+    <style id="cc-mobile-first">
+      @media (max-width: 1279px) {
+        .nav { display: none; }
+        .burger { display: inline-flex; }
+        .bar { gap: 14px; }
+      }
+      @media (max-width: 1024px) {
+        .api { grid-template-columns: minmax(0, 1fr); }
+        .api-side { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); padding: 18px var(--pad); }
+        .api-pkgs ul { display: flex; flex-wrap: wrap; gap: 6px; }
+        .api-pkgs a { border: 1px solid var(--line); padding: 6px 10px; min-height: 32px; }
+      }
+      @media (max-width: 760px) {
+        .plate { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .plate > div:nth-child(3) { border-left: 0; }
+        .plate > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+        .api-entry-h { flex-wrap: wrap; }
+        .api-src { margin-left: 0; width: 100%; }
+        .api-index { grid-template-columns: minmax(0, 1fr); }
+      }
+      @media (max-width: 420px) {
+        .mark span { font-size: 17px; }
+        .md { font-size: 11px; }
+        .bar { gap: 10px; padding-left: 12px; padding-right: 12px; }
+      }
+      @media (pointer: coarse) {
+        .footer a, .api-src, .api-links a, .api-chips a, .api-onpage a { min-height: 24px; display: inline-flex; align-items: center; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="bar">
+      <a class="mark" href="/" aria-label="BetterJS home">
+        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path class="m-in" d="M2 16H11" />
+          <path class="m-ok" d="M11 16L17 8H30" />
+          <path class="m-err" d="M11 16L17 24H30" />
+          <circle cx="3.5" cy="16" r="3.5" />
+        </svg>
+        <span>BetterJS</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/#map">Line map</a>
+        <a href="/#start">Quick start</a>
+        <a href="/docs/api/">API</a>
+        <a href="/docs/recipes/">Recipes</a>
+        <a href="/docs/compare/">Compare</a>
+        <a href="/play/">Playground</a>
+        <a href="https://github.com/cybercoretech/BetterJS" target="_blank" rel="noopener">GitHub ↗<span class="sr"> (opens in a new tab)</span></a>
+        <a href="https://www.npmjs.com/org/betterjs-dev" target="_blank" rel="noopener">npm ↗<span class="sr"> (opens in a new tab)</span></a>
+      </nav>
+      <span class="spacer"></span>
+      <a data-cybercore-master-docs class="md" href="https://cybercoretech.github.io/cybercore/docs.html" target="_blank" rel="noopener">MASTER DOCS ↗<span class="sr"> (opens in a new tab)</span></a>
+      <cybercore-theme-chooser compact match=".nav a"></cybercore-theme-chooser>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <nav class="drawer" id="drawer" aria-label="Site" hidden>
+      <a href="/#map">Line map</a>
+        <a href="/#start">Quick start</a>
+        <a href="/docs/api/">API</a>
+        <a href="/docs/recipes/">Recipes</a>
+        <a href="/docs/compare/">Compare</a>
+        <a href="/play/">Playground</a>
+        <a href="https://github.com/cybercoretech/BetterJS" target="_blank" rel="noopener">GitHub ↗<span class="sr"> (opens in a new tab)</span></a>
+        <a href="https://www.npmjs.com/org/betterjs-dev" target="_blank" rel="noopener">npm ↗<span class="sr"> (opens in a new tab)</span></a>
+    </nav>
+
+    <main id="main" class="section cmp-page mig-page">
+      <p class="kick">// <a href="/docs/migrate/">migrate</a> · zod</p>
+      <h1 class="api-h">From zod to BetterJS validation</h1>
+      <p class="sub">Most zod schemas translate line by line, and the inferred types match. BetterJS is smaller and has fewer built-in checks, so this guide also says plainly when to stay with zod, or keep your zod schemas and switch the code around them first.</p>
+      <nav class="mig-toc" aria-label="Steps"><ol><li><a href="#schema">Schemas</a></li><li><a href="#parse">parse and safeParse</a></li><li><a href="#errors">Errors</a></li><li><a href="#missing">Pieces zod has built in</a></li><li><a href="#gradual">Keep your zod schemas while you switch</a></li></ol></nav>
+      <div class="cmp-table-wrap">
+        <table class="cmp-table mig-map">
+          <thead><tr><th scope="col">zod</th><th scope="col">BetterJS</th><th scope="col">Note</th></tr></thead>
+          <tbody>
+            <tr><td><code>z.string()</code>, <code>z.number()</code>, <code>z.boolean()</code></td><td><code>string()</code>, <code>number()</code>, <code>boolean()</code></td><td></td></tr>
+            <tr><td><code>z.literal("a")</code>, <code>z.array(s)</code></td><td><code>literal("a")</code>, <code>array(s)</code></td><td></td></tr>
+            <tr><td><code>z.object({ … })</code>, <code>z.union([a, b])</code></td><td><code>object({ … })</code>, <code>union([a, b])</code></td><td></td></tr>
+            <tr><td><code>.optional()</code>, <code>.nullable()</code></td><td><code>.optional()</code>, <code>.nullable()</code></td><td></td></tr>
+            <tr><td><code>.refine(fn, …)</code>, <code>.transform(fn)</code></td><td><code>.refine(fn, message)</code>, <code>.transform(fn)</code></td><td>refine takes a message string</td></tr>
+            <tr><td><code>z.infer&lt;typeof S&gt;</code></td><td><code>Infer&lt;typeof S&gt;</code></td><td></td></tr>
+            <tr><td><code>S.parse(x)</code> throws <code>ZodError</code></td><td><code>S.parse(x)</code> throws <code>ValidationError</code></td><td></td></tr>
+            <tr><td><code>S.safeParse(x)</code>: <code>success</code>, <code>data</code>, <code>error</code></td><td><code>S.safeParse(x)</code>: <code>ok</code>, <code>value</code>, <code>error</code></td><td>a BetterJS <code>Result</code></td></tr>
+            <tr><td><code>error.issues</code>: <code>code</code>, <code>path</code>, <code>message</code></td><td><code>error.issues</code>: <code>path</code>, <code>message</code></td><td>no issue codes</td></tr>
+            <tr><td><code>z.enum(["a", "b"])</code></td><td><code>union([literal("a"), literal("b")])</code></td><td></td></tr>
+            <tr><td><code>z.email()</code>, <code>.min(n)</code>, <code>.max(n)</code></td><td><code>.refine(…)</code></td><td>no built-in formats</td></tr>
+            <tr><td><code>z.coerce.number()</code></td><td><code>unknown().transform(Number)</code></td><td></td></tr>
+            <tr><td><code>z.record</code>, <code>z.tuple</code>, <code>z.date</code>, …</td><td>not built in</td><td>use <code>unknown().refine(…)</code>, or stay with zod</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <section class="cmp" id="schema" aria-labelledby="h-schema">
+        <p class="kick">// 01 · step</p>
+        <h2 class="cmp-h" id="h-schema">Schemas</h2>
+        <p class="mig-text">Swap <code>z.</code> for plain imports. The object, optional and nullable fields infer the same type.</p>
+        <div class="cmp-pair">
+          <figure class="code-card cmp-code"><figcaption><span>with-zod.ts</span><span class="cmp-note">from zod's docs · not run by our CI</span></figcaption><pre><code><span class="tk-k">import</span> * <span class="tk-k">as</span> z <span class="tk-k">from</span> <span class="tk-s">&quot;zod&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">const</span> <span class="tk-t">User</span> = z.<span class="tk-f">object</span>({
+  name: z.<span class="tk-f">string</span>(),
+  age: z.<span class="tk-f">number</span>().<span class="tk-f">optional</span>(),
+  tags: z.<span class="tk-f">array</span>(z.<span class="tk-f">string</span>()),
+  nickname: z.<span class="tk-f">string</span>().<span class="tk-f">nullable</span>(),
+});
+
+<span class="tk-k">export</span> <span class="tk-k">type</span> <span class="tk-t">UserT</span> = z.infer&lt;<span class="tk-k">typeof</span> <span class="tk-t">User</span>&gt;;</code></pre></figure>
+          <figure class="code-card cmp-code"><figcaption><span>1-schema.ts</span><span class="cmp-note">tested in CI · <a href="https://github.com/cybercoretech/BetterJS/blob/main/examples/recipes/src/migrate/zod/1-schema.ts" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></span></figcaption><pre><code><span class="tk-k">import</span> { array, number, object, string, <span class="tk-k">type</span> <span class="tk-t">Infer</span> } <span class="tk-k">from</span> <span class="tk-s">&quot;@betterjs-dev/validation&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">const</span> <span class="tk-t">User</span> = <span class="tk-f">object</span>({
+  name: <span class="tk-f">string</span>(),
+  age: <span class="tk-f">number</span>().<span class="tk-f">optional</span>(),
+  tags: <span class="tk-f">array</span>(<span class="tk-f">string</span>()),
+  nickname: <span class="tk-f">string</span>().<span class="tk-f">nullable</span>(),
+});
+
+<span class="tk-k">export</span> <span class="tk-k">type</span> <span class="tk-t">UserT</span> = <span class="tk-t">Infer</span>&lt;<span class="tk-k">typeof</span> <span class="tk-t">User</span>&gt;;</code></pre></figure>
+        </div>
+      </section>
+      <section class="cmp" id="parse" aria-labelledby="h-parse">
+        <p class="kick">// 02 · step</p>
+        <h2 class="cmp-h" id="h-parse">parse and safeParse</h2>
+        <p class="mig-text"><code>safeParse</code> returns a <code>Result</code>: check <code>ok</code> instead of <code>success</code>, read <code>value</code> instead of <code>data</code>. Because it's the same <code>Result</code> as every other BetterJS package, it chains with <code>map</code>, <code>andThen</code> and <code>match</code>.</p>
+        <div class="cmp-pair">
+          <figure class="code-card cmp-code"><figcaption><span>with-zod.ts</span><span class="cmp-note">from zod's docs · not run by our CI</span></figcaption><pre><code><span class="tk-k">import</span> { <span class="tk-t">User</span> } <span class="tk-k">from</span> <span class="tk-s">&quot;./schema&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">function</span> <span class="tk-f">signUp</span>(input: unknown): string {
+  <span class="tk-k">const</span> result = <span class="tk-t">User</span>.<span class="tk-f">safeParse</span>(input);
+  <span class="tk-k">if</span> (!result.success) <span class="tk-k">return</span> <span class="tk-s">`could not sign up: ${result.error.issues.length} problems`</span>;
+  <span class="tk-k">return</span> <span class="tk-s">`welcome, ${result.data.name}`</span>;
+}</code></pre></figure>
+          <figure class="code-card cmp-code"><figcaption><span>2-parse.ts</span><span class="cmp-note">tested in CI · <a href="https://github.com/cybercoretech/BetterJS/blob/main/examples/recipes/src/migrate/zod/2-parse.ts" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></span></figcaption><pre><code><span class="tk-k">import</span> { <span class="tk-t">User</span> } <span class="tk-k">from</span> <span class="tk-s">&quot;./1-schema.js&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">function</span> <span class="tk-f">signUp</span>(input: unknown): string {
+  <span class="tk-k">const</span> result = <span class="tk-t">User</span>.<span class="tk-f">safeParse</span>(input);
+  <span class="tk-k">if</span> (!result.ok) <span class="tk-k">return</span> <span class="tk-s">`could not sign up: ${result.error.issues.length} problems`</span>;
+  <span class="tk-k">return</span> <span class="tk-s">`welcome, ${result.value.name}`</span>;
+}</code></pre></figure>
+        </div>
+      </section>
+      <section class="cmp" id="errors" aria-labelledby="h-errors">
+        <p class="kick">// 03 · step</p>
+        <h2 class="cmp-h" id="h-errors">Errors</h2>
+        <p class="mig-text">Issues have the same <code>path</code> and <code>message</code>, and every problem is reported, not only the first. There are no issue codes, and messages are English only.</p>
+        <div class="cmp-pair">
+          <figure class="code-card cmp-code"><figcaption><span>with-zod.ts</span><span class="cmp-note">from zod's docs · not run by our CI</span></figcaption><pre><code><span class="tk-k">import</span> { <span class="tk-t">User</span> } <span class="tk-k">from</span> <span class="tk-s">&quot;./schema&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">function</span> <span class="tk-f">fieldErrors</span>(input: unknown): <span class="tk-t">Record</span>&lt;string, string&gt; {
+  <span class="tk-k">const</span> result = <span class="tk-t">User</span>.<span class="tk-f">safeParse</span>(input);
+  <span class="tk-k">if</span> (result.success) <span class="tk-k">return</span> {};
+  <span class="tk-k">return</span> <span class="tk-t">Object</span>.<span class="tk-f">fromEntries</span>(
+    result.error.issues.<span class="tk-f">map</span>((issue) =&gt; [issue.path.<span class="tk-f">join</span>(<span class="tk-s">&quot;.&quot;</span>), issue.message]),
+  );
+}</code></pre></figure>
+          <figure class="code-card cmp-code"><figcaption><span>3-errors.ts</span><span class="cmp-note">tested in CI · <a href="https://github.com/cybercoretech/BetterJS/blob/main/examples/recipes/src/migrate/zod/3-errors.ts" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></span></figcaption><pre><code><span class="tk-k">import</span> { <span class="tk-t">User</span> } <span class="tk-k">from</span> <span class="tk-s">&quot;./1-schema.js&quot;</span>;
+
+<span class="tk-c">/** One message per field, keyed by its path (&quot;tags.1&quot;), for a form. */</span>
+<span class="tk-k">export</span> <span class="tk-k">function</span> <span class="tk-f">fieldErrors</span>(input: unknown): <span class="tk-t">Record</span>&lt;string, string&gt; {
+  <span class="tk-k">const</span> result = <span class="tk-t">User</span>.<span class="tk-f">safeParse</span>(input);
+  <span class="tk-k">if</span> (result.ok) <span class="tk-k">return</span> {};
+  <span class="tk-k">return</span> <span class="tk-t">Object</span>.<span class="tk-f">fromEntries</span>(
+    result.error.issues.<span class="tk-f">map</span>((issue) =&gt; [issue.path.<span class="tk-f">join</span>(<span class="tk-s">&quot;.&quot;</span>), issue.message]),
+  );
+}</code></pre></figure>
+        </div>
+      </section>
+      <section class="cmp" id="missing" aria-labelledby="h-missing">
+        <p class="kick">// 04 · step</p>
+        <h2 class="cmp-h" id="h-missing">Pieces zod has built in</h2>
+        <p class="mig-text">zod ships string formats, length checks, enums and coercion. In BetterJS you write them with <code>refine</code>, <code>union</code> and <code>transform</code>. That's a few lines each, but they're yours to write and test.</p>
+        <div class="cmp-pair">
+          <figure class="code-card cmp-code"><figcaption><span>with-zod.ts</span><span class="cmp-note">from zod's docs · not run by our CI</span></figcaption><pre><code><span class="tk-k">import</span> * <span class="tk-k">as</span> z <span class="tk-k">from</span> <span class="tk-s">&quot;zod&quot;</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">const</span> <span class="tk-t">Email</span> = z.<span class="tk-f">email</span>();
+<span class="tk-k">export</span> <span class="tk-k">const</span> <span class="tk-t">Username</span> = z.<span class="tk-f">string</span>().<span class="tk-f">min</span>(<span class="tk-n">3</span>);
+<span class="tk-k">export</span> <span class="tk-k">const</span> <span class="tk-t">Plan</span> = z.<span class="tk-f">enum</span>([<span class="tk-s">&quot;free&quot;</span>, <span class="tk-s">&quot;pro&quot;</span>]);
+<span class="tk-k">export</span> <span class="tk-k">const</span> <span class="tk-t">Port</span> = z.coerce.<span class="tk-f">number</span>().<span class="tk-f">int</span>();</code></pre></figure>
+          <figure class="code-card cmp-code"><figcaption><span>4-missing-pieces.ts</span><span class="cmp-note">tested in CI · <a href="https://github.com/cybercoretech/BetterJS/blob/main/examples/recipes/src/migrate/zod/4-missing-pieces.ts" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></span></figcaption><pre><code><span class="tk-k">import</span> { literal, string, union, unknown } <span class="tk-k">from</span> <span class="tk-s">&quot;@betterjs-dev/validation&quot;</span>;
+
+<span class="tk-c">// z.email()</span>
+<span class="tk-k">export</span> <span class="tk-k">const</span> <span class="tk-t">Email</span> = <span class="tk-f">string</span>().<span class="tk-f">refine</span>(
+  (s) =&gt; /^[^\s@]+@[^\s@]+\.[^\s@]+$/.<span class="tk-f">test</span>(s),
+  <span class="tk-s">&quot;not an email address&quot;</span>,
+);
+
+<span class="tk-c">// z.string().min(3)</span>
+<span class="tk-k">export</span> <span class="tk-k">const</span> <span class="tk-t">Username</span> = <span class="tk-f">string</span>().<span class="tk-f">refine</span>((s) =&gt; s.length &gt;= <span class="tk-n">3</span>, <span class="tk-s">&quot;at least 3 characters&quot;</span>);
+
+<span class="tk-c">// z.enum([&quot;free&quot;, &quot;pro&quot;])</span>
+<span class="tk-k">export</span> <span class="tk-k">const</span> <span class="tk-t">Plan</span> = <span class="tk-f">union</span>([<span class="tk-f">literal</span>(<span class="tk-s">&quot;free&quot;</span>), <span class="tk-f">literal</span>(<span class="tk-s">&quot;pro&quot;</span>)]);
+
+<span class="tk-c">// z.coerce.number().int()</span>
+<span class="tk-k">export</span> <span class="tk-k">const</span> <span class="tk-t">Port</span> = <span class="tk-f">unknown</span>()
+  .<span class="tk-f">transform</span>((v) =&gt; <span class="tk-t">Number</span>(v))
+  .<span class="tk-f">refine</span>(<span class="tk-t">Number</span>.isInteger, <span class="tk-s">&quot;expected a whole number&quot;</span>);</code></pre></figure>
+        </div>
+      </section>
+      <section class="cmp" id="gradual" aria-labelledby="h-gradual">
+        <p class="kick">// 05 · step</p>
+        <h2 class="cmp-h" id="h-gradual">Keep your zod schemas while you switch</h2>
+        <p class="mig-text">You don't have to rewrite every schema first. zod 4 implements Standard Schema, and <code>fromStandard</code> turns any Standard Schema into a BetterJS validator that returns a <code>Result</code>. Switch the code around a schema now; rewrite the schema later, or never.</p>
+        <p class="mig-text">It works the other way too: BetterJS schemas are Standard Schemas, so libraries that accept Standard Schema (standardschema.dev lists them) take them as they are.</p>
+        <div class="cmp-pair">
+          <figure class="code-card cmp-code"><figcaption><span>with-zod.ts</span><span class="cmp-note">from zod's docs · not run by our CI</span></figcaption><pre><code><span class="tk-k">import</span> { <span class="tk-t">Order</span> } <span class="tk-k">from</span> <span class="tk-s">&quot;./schemas&quot;</span>; <span class="tk-c">// a zod schema</span>
+
+<span class="tk-k">export</span> <span class="tk-k">const</span> checkOrder = (input: unknown) =&gt; <span class="tk-t">Order</span>.<span class="tk-f">safeParse</span>(input);</code></pre></figure>
+          <figure class="code-card cmp-code"><figcaption><span>5-gradual.ts</span><span class="cmp-note">tested in CI · <a href="https://github.com/cybercoretech/BetterJS/blob/main/examples/recipes/src/migrate/zod/5-gradual.ts" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></span></figcaption><pre><code><span class="tk-k">import</span> { fromStandard, <span class="tk-k">type</span> StandardSchemaV1 } <span class="tk-k">from</span> <span class="tk-s">&quot;@betterjs-dev/validation&quot;</span>;
+
+<span class="tk-c">// Wrap a schema you already have (zod 4, valibot, arktype…) and get the</span>
+<span class="tk-c">// same Result as a BetterJS schema, so the rest of your code can switch first.</span>
+<span class="tk-k">export</span> <span class="tk-k">const</span> checkOrder = &lt;T&gt;(schema: StandardSchemaV1&lt;unknown, T&gt;, input: unknown) =&gt;
+  <span class="tk-f">fromStandard</span>(schema).<span class="tk-f">safeParse</span>(input);</code></pre></figure>
+        </div>
+      </section>
+      <section class="cmp mig-end" aria-labelledby="h-stay">
+        <h2 class="cmp-h" id="h-stay">Stay with zod if</h2>
+        <ul><li>Your schemas lean on many built-in formats and checks (emails, URLs, UUIDs, lengths, ranges): writing them all with <code>refine</code> is work zod has already done.</li><li>You validate with async checks, like a database lookup: zod supports async refinements through <code>parseAsync</code>.</li><li>You need custom or translated error messages: zod has an <code>error</code> option per schema and per parse, and built-in locales.</li><li>A library you use needs zod itself, not just a Standard Schema.</li><li>You have many large schemas and they work: wrap them with <code>fromStandard</code> (step 5) instead of rewriting.</li></ul>
+        <details class="cmp-facts">
+          <summary>What zod's docs say <span>8 sources</span></summary>
+          <ul><li><code>safeParse</code> returns an object with <code>success</code>, and either <code>data</code> or <code>error</code> (a <code>ZodError</code>). <a href="https://zod.dev/basics" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></li><li><code>parse</code> throws a <code>ZodError</code> whose <code>issues</code> each have <code>code</code>, <code>path</code> and <code>message</code>. <a href="https://zod.dev/basics" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></li><li>String formats such as <code>z.email()</code> are built in. <a href="https://zod.dev/api#emails" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></li><li><code>z.enum</code> takes a list of allowed strings. <a href="https://zod.dev/api#enums" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></li><li><code>z.coerce.number()</code> converts the input before checking it. <a href="https://zod.dev/api#coercion" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></li><li>Refinements can be async; then you must parse with <code>parseAsync</code>. <a href="https://zod.dev/api#refinements" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></li><li>Error messages can be customized per schema and per parse, and zod ships locales. <a href="https://zod.dev/error-customization" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></li><li>zod implements the Standard Schema interface. <a href="https://standardschema.dev" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></li></ul>
+        </details>
+        <p class="cmp-honest">Checked against zod's docs on 2026-12-19. See also the <a href="/docs/compare/#validation">comparison with zod and valibot</a>.</p>
+      </section>
+      <p class="mig-next">Next: the <a href="/docs/recipes/">recipes</a>, the <a href="/docs/api/">API reference</a>, or <a href="/play/">try it in the playground</a>.</p>
+    </main>
+
+    <section class="cc-contact-band" aria-label="Contact Cybercore Tech">
+      <cybercore-contact repo="BetterJS"><a href="mailto:dev@cybercoretech.net">dev@cybercoretech.net</a></cybercore-contact>
+    </section>
+    <footer class="footer">
+      <span>Copyright (c) 2026 Cybercore Tech · MIT licence</span>
+      <a href="https://github.com/cybercoretech/BetterJS" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a>
+      <a href="https://www.npmjs.com/org/betterjs-dev" target="_blank" rel="noopener">npm ↗<span class="sr"> (opens in a new tab)</span></a>
+    </footer>
+
+    <script type="module" src="https://cybercoretech.github.io/kit/chooser.js"></script>
+    <script type="module" src="https://cybercoretech.github.io/kit/contact.js"></script>
+    <script type="module" src="/js/docs.js"></script>
+  </body>
+</html>

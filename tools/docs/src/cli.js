@@ -15,12 +15,14 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Application, LogLevel } from "typedoc";
-import { PACKAGES } from "../../../site/js/packages.js";
+import { GZ_ALL, PACKAGES } from "../../../site/js/packages.js";
 import { API_BASE, buildModel } from "./model.js";
 import { checkLinks, renderIndexPage, renderPackagePage } from "./pages.js";
 import { RECIPES_BASE, parseRecipe, renderRecipePage, renderRecipesIndex } from "./recipes.js";
 import { COMPARE_PATH, COMPARISONS, renderComparePage } from "./compare.js";
 import { PLAY_PATH, buildPlayAssets, renderPlayPage } from "./play.js";
+import { GUIDES, MIGRATE_BASE, renderGuidePage, renderMigrateIndex } from "./migrate.js";
+import { measureSizes } from "./sizes.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const SITE = path.join(ROOT, "site");
@@ -55,8 +57,10 @@ function versions() {
 }
 
 /** Problems where the landing page data disagrees with the code. */
-function siteDataProblems(model) {
+function siteDataProblems(model, sizes) {
   const problems = [];
+  if (GZ_ALL !== sizes.all)
+    problems.push(`site/js/packages.js: GZ_ALL is ${GZ_ALL}, the build measures ${sizes.all}`);
   for (const pkg of model.packages) {
     const site = PACKAGES.find((p) => p.id === pkg.id);
     if (!site) {
@@ -66,6 +70,11 @@ function siteDataProblems(model) {
     if (site.exports !== pkg.exportCount) {
       problems.push(
         `site/js/packages.js: ${pkg.id} exports is ${site.exports}, the code has ${pkg.exportCount}`,
+      );
+    }
+    if (site.gz !== sizes[pkg.id]) {
+      problems.push(
+        `site/js/packages.js: ${pkg.id} gz is ${site.gz}, the build measures ${sizes[pkg.id]} (min + gzip)`,
       );
     }
     if (site.version !== pkg.version) {
@@ -103,6 +112,19 @@ function readRecipes() {
     tests: Object.fromEntries(order.map((s) => [s, read(`${s}.test.ts`)])),
     problems,
   };
+}
+
+/** The tested files of every migration guide step, by path under src/migrate/. */
+function migrateFiles() {
+  const dir = path.join(RECIPES, "src", "migrate");
+  const wanted = GUIDES.flatMap((g) => g.steps.flatMap((s) => [s.after, s.beforeFile])).filter(
+    Boolean,
+  );
+  return Object.fromEntries(
+    wanted
+      .filter((f) => fs.existsSync(path.join(dir, f)))
+      .map((f) => [f, fs.readFileSync(path.join(dir, f), "utf8")]),
+  );
 }
 
 /** The tested BetterJS side of each comparison, by id. */
@@ -152,6 +174,9 @@ function render(model, { recipes, tests }) {
   for (const r of recipes)
     pages.set(`${RECIPES_BASE}${r.slug}/`, renderRecipePage(r, { test: tests[r.slug], recipes }));
   pages.set(COMPARE_PATH, renderComparePage(compareFiles()));
+  pages.set(MIGRATE_BASE, renderMigrateIndex());
+  const migrate = migrateFiles();
+  for (const g of GUIDES) pages.set(`${MIGRATE_BASE}${g.slug}/`, renderGuidePage(g, migrate));
   return pages;
 }
 
@@ -191,7 +216,13 @@ const problems = [
   ...recipes.problems,
   ...starterProblems,
   ...checkLinks(htmlPages).map((b) => `broken link: ${b}`),
-  ...siteDataProblems(model),
+  ...siteDataProblems(
+    model,
+    await measureSizes(
+      ROOT,
+      model.packages.map((p) => p.id),
+    ),
+  ),
 ];
 
 if (problems.length) {
@@ -200,7 +231,7 @@ if (problems.length) {
 }
 
 const wanted = new Set([...files.keys()].map(fileFor));
-const summary = `${htmlPages.size} pages + ${files.size - htmlPages.size} playground files: ${model.packages.reduce((n, p) => n + p.exportCount, 0)} exports, ${recipes.recipes.length} recipes, ${starters.length} starters`;
+const summary = `${htmlPages.size} pages + ${files.size - htmlPages.size} playground files: ${model.packages.reduce((n, p) => n + p.exportCount, 0)} exports, ${recipes.recipes.length} recipes, ${GUIDES.length} guides, ${starters.length} starters`;
 if (check) {
   const stale = [...files]
     .filter(

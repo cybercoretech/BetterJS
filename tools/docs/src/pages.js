@@ -429,7 +429,7 @@ export function checkLinks(pages) {
   const broken = [];
   for (const [from, html] of pages) {
     for (const [, href] of html.matchAll(
-      /href="(\/(?:docs\/(?:api|recipes|compare)|play)\/[^"]*)"/g,
+      /href="(\/(?:docs\/(?:api|recipes|compare|migrate)|play)\/[^"]*)"/g,
     )) {
       const [path, anchor] = href.split("#");
       const target = path === "" ? from : path;

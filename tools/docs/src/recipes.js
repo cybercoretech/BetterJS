@@ -134,6 +134,7 @@ export function renderRecipesIndex(recipes) {
       <p class="kick">// recipes</p>
       <h1 class="api-h">Real tasks. Tested code.</h1>
       <p class="sub">${recipes.length} everyday jobs, start to finish. Each recipe is a real file in the repo with a test beside it that runs on every commit, so the code you copy works with the version you install.</p>
+      <p class="rcp-migrate">Moving existing code over? See the <a href="/docs/migrate/try-catch/">try/catch</a> and <a href="/docs/migrate/zod/">zod</a> migration guides.</p>
       <ol class="rcp-list">
         ${items}
       </ol>
