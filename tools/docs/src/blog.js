@@ -11,8 +11,29 @@ export const POST_PATH = "/blog/safe-path/";
 export const POST = {
   title: "The safe path is the default path",
   date: "2026-12-19",
-  lede: "BetterJS is nine small TypeScript packages built around one idea: a function that can fail should say so in its type. This is why, and what it looks like in real code.",
 };
+
+const WORDS = [
+  "zero",
+  "one",
+  "two",
+  "three",
+  "four",
+  "five",
+  "six",
+  "seven",
+  "eight",
+  "nine",
+  "ten",
+  "eleven",
+  "twelve",
+];
+const word = (n) => WORDS[n] ?? String(n);
+const capital = (text) => text[0].toUpperCase() + text.slice(1);
+
+/** The opening line, with the package count in words. */
+const lede = (packages) =>
+  `BetterJS is ${word(packages)} small TypeScript packages built around one idea: a function that can fail should say so in its type. This is why, and what it looks like in real code.`;
 
 const REPO = "https://github.com/cybercoretech/BetterJS";
 const SRC = `${REPO}/blob/main/examples/recipes/src`;
@@ -51,7 +72,8 @@ const TRACKS = `<figure class="post-tracks">
  * The post. `files` maps paths under examples/recipes/src/ to their code;
  * `facts` holds the numbers it quotes.
  */
-export function renderPost(files, { tests, gzAll, gzResult }) {
+export function renderPost(files, { packages, tests, gzAll, gzResult }) {
+  const n = word(packages);
   const kb = (gzAll / 1024).toFixed(1);
   const throwing = example(files, "blog/throwing.ts", "tested");
   const result = example(files, "compare/result.ts", "tested");
@@ -60,7 +82,7 @@ export function renderPost(files, { tests, gzAll, gzResult }) {
   return (
     head({
       title: `${POST.title} · BetterJS`,
-      description: POST.lede,
+      description: lede(packages),
       path: POST_PATH,
       image: "/assets/cards/social.png",
       imageAlt:
@@ -73,7 +95,7 @@ export function renderPost(files, { tests, gzAll, gzResult }) {
       <article aria-labelledby="post-h">
         <p class="kick">// blog · <time datetime="${POST.date}">${new Date(`${POST.date}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time></p>
         <h1 class="api-h" id="post-h">${escText(POST.title)}.</h1>
-        <p class="sub">${inline(POST.lede)}</p>
+        <p class="sub">${inline(lede(packages))}</p>
 
         <h2 id="problem">The problem: <code>throw</code> is invisible</h2>
         ${p("Here is a function that reads a port number:")}
@@ -87,7 +109,7 @@ export function renderPost(files, { tests, gzAll, gzResult }) {
         ${p("Now the failure is part of the signature, and the error has a type. `map` and `andThen` run the next step only on the ok track; an err passes through untouched. You decide what to do once, at the end, with `match` or `if (result.ok)`.")}
         ${TRACKS}
 
-        <h2 id="one-type">One type, nine packages</h2>
+        <h2 id="one-type">One type, ${n} packages</h2>
         ${p("The idea isn't new: Rust and Swift build it in, and libraries like neverthrow bring it to TypeScript. What BetterJS adds is consistency. Validation, retries, timeouts and date parsing all return the same `Result`, so a whole job can stay on one track.")}
         ${p("Here is a real one: fetch a user with retries and a deadline per attempt, validate the JSON, and shape it for the UI.")}
         ${loadUser}
@@ -96,15 +118,15 @@ export function renderPost(files, { tests, gzAll, gzResult }) {
 
         <h2 id="not">What it isn't</h2>
         <ul>
-          <li>${md(`Not a framework. Nine separate packages; install one. \`@betterjs-dev/result\` is ${gzResult} bytes minified and gzipped, all nine together are ${kb} KB, and none of them has a runtime dependency.`)}</li>
+          <li>${md(`Not a framework. ${capital(n)} separate packages; install one. \`@betterjs-dev/result\` is ${gzResult} bytes minified and gzipped, all ${n} together are ${kb} KB, and none of them has a runtime dependency.`)}</li>
           <li>${md("Not the deepest library in any one area. zod has more built-in checks, neverthrow more Result helpers, date-fns locales and time zones. The [comparison page](/docs/compare/) says when to pick them instead.")}</li>
           <li>${md("Not 1.0 yet. It's 0.x: the API can still change, and every change is in the changelogs.")}</li>
         </ul>
 
         <h2 id="numbers">The numbers</h2>
         <ul>
-          <li>9 packages, ${tests} tests, and type tests that fail CI when a type stops doing what it promises.</li>
-          <li>${kb} KB minified and gzipped for all nine; zero runtime dependencies.</li>
+          <li>${packages} packages, ${tests} tests, and type tests that fail CI when a type stops doing what it promises.</li>
+          <li>${kb} KB minified and gzipped for all ${n}; zero runtime dependencies.</li>
           <li>Published to npm with provenance; MIT licence.</li>
         </ul>
 

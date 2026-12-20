@@ -1,0 +1,47 @@
+{
+  "name": "@betterjs-dev/http",
+  "version": "0.2.0",
+  "description": "A small fetch-based HTTP client that returns a Result: timeouts that abort, safe retries and schema-checked responses.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cybercoretech/BetterJS.git",
+    "directory": "packages/http"
+  },
+  "homepage": "https://github.com/cybercoretech/BetterJS/tree/main/packages/http#readme",
+  "bugs": {
+    "url": "https://github.com/cybercoretech/BetterJS/issues"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "@betterjs-dev/result": "workspace:*"
+  },
+  "devDependencies": {
+    "@betterjs-dev/validation": "workspace:*",
+    "@types/node": "^26.6.12",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  }
+}

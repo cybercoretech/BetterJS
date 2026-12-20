@@ -188,6 +188,30 @@ const response = await retry(() => fetch(url), { attempts: 5, delay: 200 });
 const page = await safeWithTimeout(fetch(url), 5000);
 if (!page.ok && page.error instanceof TimeoutError) console.log("too slow");`,
   },
+  {
+    id: "http",
+    version: "0.2.0",
+    part: "BJS-HTP-010",
+    line: "result",
+    exports: 17,
+    tests: 68,
+    gz: 2865,
+    deps: ["result"],
+    what: "fetch · retry · schema",
+    blurb:
+      "Call an API without try/catch: timeouts that abort, retries only where they are safe, and a schema-checked body. Every failure is a typed error you can switch on.",
+    example: `import { createClient, formatError } from "@betterjs-dev/http";
+
+const api = createClient({ baseUrl: "https://example.com/api/", timeout: 5000 });
+
+// Result<{ id: number; name: string }, HttpError>
+const user = await api.get(\`users/\${id}\`, { schema: User });
+
+if (!user.ok) {
+  if (user.error.kind === "status" && user.error.status === 404) show("No such user");
+  else console.error(formatError(user.error));
+}`,
+  },
 ];
 
 // Lines of the map. Interchanges are real workspace dependencies.
@@ -196,7 +220,7 @@ export const LINES = [
     id: "result",
     name: "Result line",
     color: "acid",
-    stops: ["result", "validation", "datetime", "async"],
+    stops: ["result", "validation", "datetime", "async", "http"],
   },
   { id: "types", name: "Types line", color: "cyan", stops: ["types", "immutable"] },
   {
@@ -208,7 +232,7 @@ export const LINES = [
 ];
 
 // Every package in one minified + gzipped bundle (shared deps counted once).
-export const GZ_ALL = 4752;
+export const GZ_ALL = 7286;
 
 export const STATS = {
   packages: PACKAGES.length,
@@ -228,6 +252,7 @@ export const GLYPH = {
   datetime: `<rect x="3.5" y="5" width="17" height="15.5"/><path d="M3.5 9.5h17M8 2.8v4.4M16 2.8v4.4"/><rect x="13" y="13" width="3.5" height="3.5" class="f"/>`,
   immutable: `<path d="M12 2.8l8 4.6v9.2L12 21.2l-8-4.6V7.4z"/><path d="M12 2.8V12m0 0 8-4.6M12 12l-8-4.6M12 12v9.2"/>`,
   utils: `<circle cx="12" cy="12" r="8.8"/><path d="M7.8 10h8.4M7.8 14h8.4"/>`,
+  http: `<path d="M2.5 12h19M12 2.5c3 3 4 6 4 9.5s-1 6.5-4 9.5c-3-3-4-6-4-9.5s1-6.5 4-9.5z"/><circle cx="12" cy="12" r="9.5"/>`,
   core: `<circle cx="12" cy="12" r="2.4" class="f"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-30 12 12)"/>`,
 };
 
