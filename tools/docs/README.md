@@ -5,7 +5,11 @@ Private tooling (not published). Generates the docs on the website:
 - `site/docs/api/`: the API reference, from the package sources with
   [TypeDoc](https://typedoc.org);
 - `site/docs/recipes/`: the recipes, from the tested files in
-  [`examples/recipes`](../../examples/recipes).
+  [`examples/recipes`](../../examples/recipes);
+- `site/docs/compare/`: the comparison page. Its BetterJS code is tested in
+  `examples/recipes/src/compare/`; the other libraries' code and every claim
+  about them live in `src/compare.js`, each claim with a link to its source.
+  Re-check those claims against their docs before changing `CHECKED_ON`.
 
 ```sh
 pnpm build            # packages resolve each other through dist/
@@ -42,6 +46,7 @@ name it imports from `@betterjs-dev/*` to its API entry, and shows the test.
 | `src/model.js`   | Groups exports per package, resolves link targets        |
 | `src/pages.js`   | Page templates (index + one per package), link checker   |
 | `src/recipes.js` | Recipe parsing and pages (index + one per recipe)        |
+| `src/compare.js` | Comparison content (claims + sources) and page           |
 | `src/cli.js`     | Runs TypeDoc, checks, writes or compares the pages       |
 
 Code examples are highlighted at build time with `site/js/highlight.js`, the

@@ -112,6 +112,7 @@ const NAV_LINKS = [
   ["/#start", "Quick start"],
   [API_BASE, "API"],
   ["/docs/recipes/", "Recipes"],
+  ["/docs/compare/", "Compare"],
 ];
 
 function navLinks(current) {
@@ -424,7 +425,7 @@ export function checkLinks(pages) {
   );
   const broken = [];
   for (const [from, html] of pages) {
-    for (const [, href] of html.matchAll(/href="(\/docs\/(?:api|recipes)\/[^"]*)"/g)) {
+    for (const [, href] of html.matchAll(/href="(\/docs\/(?:api|recipes|compare)\/[^"]*)"/g)) {
       const [path, anchor] = href.split("#");
       const target = path === "" ? from : path;
       if (!ids.has(target) || (anchor && !ids.get(target).has(anchor)))
