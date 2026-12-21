@@ -41,7 +41,7 @@ const message = match(parsed, {
     line: "result",
     exports: 15,
     tests: 34,
-    gz: 1215,
+    gz: 1211,
     deps: ["result"],
     what: "runtime shape checks",
     blurb:
@@ -260,7 +260,7 @@ export const LINES = [
 ];
 
 // Every package in one minified + gzipped bundle (shared deps counted once).
-export const GZ_ALL = 8280;
+export const GZ_ALL = 8272;
 
 export const STATS = {
   packages: PACKAGES.length,
