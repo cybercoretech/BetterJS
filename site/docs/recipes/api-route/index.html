@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Write an API route without try/catch · BetterJS recipes</title>
+    <meta name="description" content="@betterjs-dev/handler is the server side of the previous recipe." />
+    <meta name="theme-color" content="#0a0c10" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href="https://betterjs.pages.dev/docs/recipes/api-route/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BetterJS" />
+    <meta property="og:title" content="Write an API route without try/catch · BetterJS recipes" />
+    <meta property="og:description" content="@betterjs-dev/handler is the server side of the previous recipe." />
+    <meta property="og:url" content="https://betterjs.pages.dev/docs/recipes/api-route/" />
+    <meta property="og:image" content="https://betterjs.pages.dev/assets/cards/social.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="BetterJS: a rail switch splits one track into an ok track and an err track" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="https://cybercoretech.github.io/kit/chooser.css" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <script>
+      window.SITE = { siteLabel: "BETTERJS · SIGNAL YARD" };
+    </script>
+    <style id="cc-mobile-first">
+      @media (max-width: 1279px) {
+        .nav { display: none; }
+        .burger { display: inline-flex; }
+        .bar { gap: 14px; }
+      }
+      @media (max-width: 1024px) {
+        .api { grid-template-columns: minmax(0, 1fr); }
+        .api-side { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); padding: 18px var(--pad); }
+        .api-pkgs ul { display: flex; flex-wrap: wrap; gap: 6px; }
+        .api-pkgs a { border: 1px solid var(--line); padding: 6px 10px; min-height: 32px; }
+      }
+      @media (max-width: 760px) {
+        .plate { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .plate > div:nth-child(3) { border-left: 0; }
+        .plate > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+        .api-entry-h { flex-wrap: wrap; }
+        .api-src { margin-left: 0; width: 100%; }
+        .api-index { grid-template-columns: minmax(0, 1fr); }
+      }
+      @media (max-width: 420px) {
+        .mark span { font-size: 17px; }
+        .md { font-size: 11px; }
+        .bar { gap: 10px; padding-left: 12px; padding-right: 12px; }
+      }
+      @media (pointer: coarse) {
+        .footer a, .api-src, .api-links a, .api-chips a, .api-onpage a { min-height: 24px; display: inline-flex; align-items: center; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="bar">
+      <a class="mark" href="/" aria-label="BetterJS home">
+        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path class="m-in" d="M2 16H11" />
+          <path class="m-ok" d="M11 16L17 8H30" />
+          <path class="m-err" d="M11 16L17 24H30" />
+          <circle cx="3.5" cy="16" r="3.5" />
+        </svg>
+        <span>BetterJS</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/#map">Line map</a>
+        <a href="/#start">Quick start</a>
+        <a href="/docs/api/">API</a>
+        <a href="/docs/recipes/" aria-current="page">Recipes</a>
+        <a href="/docs/compare/">Compare</a>
+        <a href="/play/">Playground</a>
+        <a href="https://github.com/cybercoretech/BetterJS" target="_blank" rel="noopener">GitHub ↗<span class="sr"> (opens in a new tab)</span></a>
+        <a href="https://www.npmjs.com/org/betterjs-dev" target="_blank" rel="noopener">npm ↗<span class="sr"> (opens in a new tab)</span></a>
+      </nav>
+      <span class="spacer"></span>
+      <a data-cybercore-master-docs class="md" href="https://cybercoretech.github.io/cybercore/docs.html" target="_blank" rel="noopener">MASTER DOCS ↗<span class="sr"> (opens in a new tab)</span></a>
+      <cybercore-theme-chooser compact match=".nav a"></cybercore-theme-chooser>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <nav class="drawer" id="drawer" aria-label="Site" hidden>
+      <a href="/#map">Line map</a>
+        <a href="/#start">Quick start</a>
+        <a href="/docs/api/">API</a>
+        <a href="/docs/recipes/" aria-current="page">Recipes</a>
+        <a href="/docs/compare/">Compare</a>
+        <a href="/play/">Playground</a>
+        <a href="https://github.com/cybercoretech/BetterJS" target="_blank" rel="noopener">GitHub ↗<span class="sr"> (opens in a new tab)</span></a>
+        <a href="https://www.npmjs.com/org/betterjs-dev" target="_blank" rel="noopener">npm ↗<span class="sr"> (opens in a new tab)</span></a>
+    </nav>
+
+    <main id="main" class="section rcp">
+      <p class="kick"><a href="/docs/recipes/">// recipes</a> · 04</p>
+      <h1 class="api-h rcp-h">Write an API route without try/catch</h1>
+      <div class="rcp-intro"><p><code>@betterjs-dev/handler</code> is the server side of the previous recipe. You say what the route accepts with schemas and what each of your errors means as HTTP; your code only handles the happy path and returns a <code>Result</code>.</p><p>A body that fails the schema never reaches your code: it gets a 400 that lists every issue. An <code>err</code> you return gets the status from <code>errors</code>, and TypeScript checks that mapping covers every error the route returns. If something throws, the client gets a plain 500 and the details go only to your log. Each handler is a web-standard <code>(request) =&gt; Response</code>, so it plugs into Hono, Next.js, Bun, Deno or Workers.</p></div>
+      <div class="rcp-uses"><p class="api-label">uses</p><ul class="api-chips"><li style="--c: var(--acid)"><a href="/docs/api/handler/#handle">handle</a></li><li style="--c: var(--acid)"><a href="/docs/api/handler/#reply">reply</a></li><li style="--c: var(--acid)"><a href="/docs/api/result/#err">err</a></li><li style="--c: var(--acid)"><a href="/docs/api/result/#ok">ok</a></li><li style="--c: var(--acid)"><a href="/docs/api/validation/#boolean">boolean</a></li><li style="--c: var(--acid)"><a href="/docs/api/validation/#object">object</a></li><li style="--c: var(--acid)"><a href="/docs/api/validation/#string">string</a></li></ul></div>
+      <figure class="code-card"><figcaption><span>api-route.ts</span><button class="copy" type="button" data-copy="import { handle, reply } from &quot;@betterjs-dev/handler&quot;;
+import { err, ok } from &quot;@betterjs-dev/result&quot;;
+import { boolean, object, string } from &quot;@betterjs-dev/validation&quot;;
+
+const NewTodo = object({ title: string(), done: boolean().optional() });
+
+export interface Todo {
+  id: string;
+  title: string;
+  done: boolean;
+}
+
+export interface TodoRoutesOptions {
+  /** Where todos live; a database in a real app. */
+  store?: Map&lt;string, Todo&gt;;
+  /** How many todos the list holds. */
+  limit?: number;
+  /** Your logger: gets anything that crashed. */
+  log?: (error: unknown) =&gt; void;
+}
+
+export function todoRoutes({ store = new Map(), limit = 100, log }: TodoRoutesOptions = {}) {
+  const onError = (error: unknown) =&gt; log?.(error);
+
+  // POST /todos
+  const create = handle(
+    {
+      body: NewTodo,
+      errors: (_error: &quot;list-full&quot;) =&gt; ({
+        status: 409,
+        title: &quot;The list is full&quot;,
+        detail: `A list holds ${limit} todos.`,
+      }),
+      onError,
+    },
+    ({ body }) =&gt; {
+      if (store.size &gt;= limit) return err(&quot;list-full&quot;);
+      const todo: Todo = {
+        id: String(store.size + 1),
+        title: body.title,
+        done: body.done ?? false,
+      };
+      store.set(todo.id, todo);
+      return ok(reply(201, todo, { location: `/todos/${todo.id}` }));
+    },
+  );
+
+  // GET /todos/:id
+  const read = handle(
+    {
+      params: object({ id: string() }),
+      errors: (_error: &quot;not-found&quot;) =&gt; ({ status: 404, title: &quot;No such todo&quot; }),
+      onError,
+    },
+    ({ params }) =&gt; {
+      const todo = store.get(params.id);
+      return todo ? ok(todo) : err(&quot;not-found&quot;);
+    },
+  );
+
+  return { create, read };
+}
+
+// In Hono, for example:
+//   const { create, read } = todoRoutes();
+//   app.post(&quot;/todos&quot;, (c) =&gt; create(c.req.raw));
+//   app.get(&quot;/todos/:id&quot;, (c) =&gt; read(c.req.raw, { params: c.req.param() }));
+">copy<span class="sr"> recipe</span></button></figcaption><pre><code><span class="tk-k">import</span> { handle, reply } <span class="tk-k">from</span> <span class="tk-s">&quot;@betterjs-dev/handler&quot;</span>;
+<span class="tk-k">import</span> { err, ok } <span class="tk-k">from</span> <span class="tk-s">&quot;@betterjs-dev/result&quot;</span>;
+<span class="tk-k">import</span> { boolean, object, string } <span class="tk-k">from</span> <span class="tk-s">&quot;@betterjs-dev/validation&quot;</span>;
+
+<span class="tk-k">const</span> <span class="tk-t">NewTodo</span> = <span class="tk-f">object</span>({ title: <span class="tk-f">string</span>(), done: <span class="tk-f">boolean</span>().<span class="tk-f">optional</span>() });
+
+<span class="tk-k">export</span> <span class="tk-k">interface</span> <span class="tk-t">Todo</span> {
+  id: string;
+  title: string;
+  done: boolean;
+}
+
+<span class="tk-k">export</span> <span class="tk-k">interface</span> <span class="tk-t">TodoRoutesOptions</span> {
+  <span class="tk-c">/** Where todos live; a database in a real app. */</span>
+  store?: <span class="tk-t">Map</span>&lt;string, <span class="tk-t">Todo</span>&gt;;
+  <span class="tk-c">/** How many todos the list holds. */</span>
+  limit?: number;
+  <span class="tk-c">/** Your logger: gets anything that crashed. */</span>
+  log?: (error: unknown) =&gt; <span class="tk-k">void</span>;
+}
+
+<span class="tk-k">export</span> <span class="tk-k">function</span> <span class="tk-f">todoRoutes</span>({ store = <span class="tk-k">new</span> <span class="tk-t">Map</span>(), limit = <span class="tk-n">100</span>, log }: <span class="tk-t">TodoRoutesOptions</span> = {}) {
+  <span class="tk-k">const</span> onError = (error: unknown) =&gt; log?.(error);
+
+  <span class="tk-c">// POST /todos</span>
+  <span class="tk-k">const</span> create = <span class="tk-f">handle</span>(
+    {
+      body: <span class="tk-t">NewTodo</span>,
+      errors: (_error: <span class="tk-s">&quot;list-full&quot;</span>) =&gt; ({
+        status: <span class="tk-n">409</span>,
+        title: <span class="tk-s">&quot;The list is full&quot;</span>,
+        detail: <span class="tk-s">`A list holds ${limit} todos.`</span>,
+      }),
+      onError,
+    },
+    ({ body }) =&gt; {
+      <span class="tk-k">if</span> (store.size &gt;= limit) <span class="tk-k">return</span> <span class="tk-f">err</span>(<span class="tk-s">&quot;list-full&quot;</span>);
+      <span class="tk-k">const</span> todo: <span class="tk-t">Todo</span> = {
+        id: <span class="tk-t">String</span>(store.size + <span class="tk-n">1</span>),
+        title: body.title,
+        done: body.done ?? <span class="tk-k">false</span>,
+      };
+      store.<span class="tk-f">set</span>(todo.id, todo);
+      <span class="tk-k">return</span> <span class="tk-f">ok</span>(<span class="tk-f">reply</span>(<span class="tk-n">201</span>, todo, { location: <span class="tk-s">`/todos/${todo.id}`</span> }));
+    },
+  );
+
+  <span class="tk-c">// GET /todos/:id</span>
+  <span class="tk-k">const</span> read = <span class="tk-f">handle</span>(
+    {
+      params: <span class="tk-f">object</span>({ id: <span class="tk-f">string</span>() }),
+      errors: (_error: <span class="tk-s">&quot;not-found&quot;</span>) =&gt; ({ status: <span class="tk-n">404</span>, title: <span class="tk-s">&quot;No such todo&quot;</span> }),
+      onError,
+    },
+    ({ params }) =&gt; {
+      <span class="tk-k">const</span> todo = store.<span class="tk-f">get</span>(params.id);
+      <span class="tk-k">return</span> todo ? <span class="tk-f">ok</span>(todo) : <span class="tk-f">err</span>(<span class="tk-s">&quot;not-found&quot;</span>);
+    },
+  );
+
+  <span class="tk-k">return</span> { create, read };
+}
+
+<span class="tk-c">// In Hono, for example:</span>
+<span class="tk-c">//   const { create, read } = todoRoutes();</span>
+<span class="tk-c">//   app.post(&quot;/todos&quot;, (c) =&gt; create(c.req.raw));</span>
+<span class="tk-c">//   app.get(&quot;/todos/:id&quot;, (c) =&gt; read(c.req.raw, { params: c.req.param() }));</span></code></pre></figure>
+      <details class="rcp-test">
+        <summary>The test that checks it <span>api-route.test.ts</span></summary>
+        <figure class="code-card"><figcaption><span>api-route.test.ts</span><button class="copy" type="button" data-copy="import { describe, expect, it } from &quot;vitest&quot;;
+import { todoRoutes, type Todo } from &quot;./api-route.js&quot;;
+
+const URL_ = &quot;https://example.com/todos&quot;;
+
+function post(body: unknown) {
+  return new Request(URL_, {
+    method: &quot;POST&quot;,
+    body: JSON.stringify(body),
+    headers: { &quot;content-type&quot;: &quot;application/json&quot; },
+  });
+}
+
+describe(&quot;write an API route&quot;, () =&gt; {
+  it(&quot;creates a todo: 201, the todo, and where to find it&quot;, async () =&gt; {
+    const { create } = todoRoutes();
+    const res = await create(post({ title: &quot;Write the recipe&quot; }));
+    expect(res.status).toBe(201);
+    expect(res.headers.get(&quot;location&quot;)).toBe(&quot;/todos/1&quot;);
+    expect(await res.json()).toEqual({ id: &quot;1&quot;, title: &quot;Write the recipe&quot;, done: false });
+  });
+
+  it(&quot;answers a body that fails the schema with 400 and every issue&quot;, async () =&gt; {
+    const res = await todoRoutes().create(post({ done: &quot;yes&quot; }));
+    expect(res.status).toBe(400);
+    expect(await res.json()).toMatchObject({
+      title: &quot;The request is not valid&quot;,
+      issues: [
+        { in: &quot;body&quot;, path: &quot;title&quot;, message: &quot;expected string, got undefined&quot; },
+        { in: &quot;body&quot;, path: &quot;done&quot;, message: &quot;expected boolean, got string&quot; },
+      ],
+    });
+  });
+
+  it(&quot;answers a full list with 409, from the errors mapping&quot;, async () =&gt; {
+    const { create } = todoRoutes({ limit: 1 });
+    await create(post({ title: &quot;one&quot; }));
+    const res = await create(post({ title: &quot;two&quot; }));
+    expect(res.status).toBe(409);
+    expect(res.headers.get(&quot;content-type&quot;)).toBe(&quot;application/problem+json&quot;);
+    expect(await res.json()).toEqual({
+      type: &quot;about:blank&quot;,
+      status: 409,
+      title: &quot;The list is full&quot;,
+      detail: &quot;A list holds 1 todos.&quot;,
+    });
+  });
+
+  it(&quot;reads a todo by the id in the route, or answers 404&quot;, async () =&gt; {
+    const { create, read } = todoRoutes();
+    await create(post({ title: &quot;milk&quot; }));
+    const found = await read(new Request(`${URL_}/1`), { params: { id: &quot;1&quot; } });
+    expect(await found.json()).toEqual({ id: &quot;1&quot;, title: &quot;milk&quot;, done: false });
+    const missing = await read(new Request(`${URL_}/9`), { params: { id: &quot;9&quot; } });
+    expect(missing.status).toBe(404);
+  });
+
+  it(&quot;turns a crash into a 500 that keeps the details for the log only&quot;, async () =&gt; {
+    class BrokenStore extends Map&lt;string, Todo&gt; {
+      override set(): this {
+        throw new Error(&quot;disk full at /var/lib/todos&quot;);
+      }
+    }
+    const logged: unknown[] = [];
+    const { create } = todoRoutes({ store: new BrokenStore(), log: (error) =&gt; logged.push(error) });
+    const res = await create(post({ title: &quot;milk&quot; }));
+    expect(res.status).toBe(500);
+    expect(await res.text()).not.toContain(&quot;disk full&quot;);
+    expect(logged).toEqual([new Error(&quot;disk full at /var/lib/todos&quot;)]);
+  });
+});
+">copy<span class="sr"> test</span></button></figcaption><pre><code><span class="tk-k">import</span> { describe, expect, it } <span class="tk-k">from</span> <span class="tk-s">&quot;vitest&quot;</span>;
+<span class="tk-k">import</span> { todoRoutes, <span class="tk-k">type</span> <span class="tk-t">Todo</span> } <span class="tk-k">from</span> <span class="tk-s">&quot;./api-route.js&quot;</span>;
+
+<span class="tk-k">const</span> URL_ = <span class="tk-s">&quot;https://example.com/todos&quot;</span>;
+
+<span class="tk-k">function</span> <span class="tk-f">post</span>(body: unknown) {
+  <span class="tk-k">return</span> <span class="tk-k">new</span> <span class="tk-t">Request</span>(URL_, {
+    method: <span class="tk-s">&quot;POST&quot;</span>,
+    body: <span class="tk-t">JSON</span>.<span class="tk-f">stringify</span>(body),
+    headers: { <span class="tk-s">&quot;content-type&quot;</span>: <span class="tk-s">&quot;application/json&quot;</span> },
+  });
+}
+
+<span class="tk-f">describe</span>(<span class="tk-s">&quot;write an API route&quot;</span>, () =&gt; {
+  <span class="tk-f">it</span>(<span class="tk-s">&quot;creates a todo: 201, the todo, and where to find it&quot;</span>, <span class="tk-k">async</span> () =&gt; {
+    <span class="tk-k">const</span> { create } = <span class="tk-f">todoRoutes</span>();
+    <span class="tk-k">const</span> res = <span class="tk-k">await</span> <span class="tk-f">create</span>(<span class="tk-f">post</span>({ title: <span class="tk-s">&quot;Write the recipe&quot;</span> }));
+    <span class="tk-f">expect</span>(res.status).<span class="tk-f">toBe</span>(<span class="tk-n">201</span>);
+    <span class="tk-f">expect</span>(res.headers.<span class="tk-f">get</span>(<span class="tk-s">&quot;location&quot;</span>)).<span class="tk-f">toBe</span>(<span class="tk-s">&quot;/todos/1&quot;</span>);
+    <span class="tk-f">expect</span>(<span class="tk-k">await</span> res.<span class="tk-f">json</span>()).<span class="tk-f">toEqual</span>({ id: <span class="tk-s">&quot;1&quot;</span>, title: <span class="tk-s">&quot;Write the recipe&quot;</span>, done: <span class="tk-k">false</span> });
+  });
+
+  <span class="tk-f">it</span>(<span class="tk-s">&quot;answers a body that fails the schema with 400 and every issue&quot;</span>, <span class="tk-k">async</span> () =&gt; {
+    <span class="tk-k">const</span> res = <span class="tk-k">await</span> <span class="tk-f">todoRoutes</span>().<span class="tk-f">create</span>(<span class="tk-f">post</span>({ done: <span class="tk-s">&quot;yes&quot;</span> }));
+    <span class="tk-f">expect</span>(res.status).<span class="tk-f">toBe</span>(<span class="tk-n">400</span>);
+    <span class="tk-f">expect</span>(<span class="tk-k">await</span> res.<span class="tk-f">json</span>()).<span class="tk-f">toMatchObject</span>({
+      title: <span class="tk-s">&quot;The request is not valid&quot;</span>,
+      issues: [
+        { in: <span class="tk-s">&quot;body&quot;</span>, path: <span class="tk-s">&quot;title&quot;</span>, message: <span class="tk-s">&quot;expected string, got undefined&quot;</span> },
+        { in: <span class="tk-s">&quot;body&quot;</span>, path: <span class="tk-s">&quot;done&quot;</span>, message: <span class="tk-s">&quot;expected boolean, got string&quot;</span> },
+      ],
+    });
+  });
+
+  <span class="tk-f">it</span>(<span class="tk-s">&quot;answers a full list with 409, from the errors mapping&quot;</span>, <span class="tk-k">async</span> () =&gt; {
+    <span class="tk-k">const</span> { create } = <span class="tk-f">todoRoutes</span>({ limit: <span class="tk-n">1</span> });
+    <span class="tk-k">await</span> <span class="tk-f">create</span>(<span class="tk-f">post</span>({ title: <span class="tk-s">&quot;one&quot;</span> }));
+    <span class="tk-k">const</span> res = <span class="tk-k">await</span> <span class="tk-f">create</span>(<span class="tk-f">post</span>({ title: <span class="tk-s">&quot;two&quot;</span> }));
+    <span class="tk-f">expect</span>(res.status).<span class="tk-f">toBe</span>(<span class="tk-n">409</span>);
+    <span class="tk-f">expect</span>(res.headers.<span class="tk-f">get</span>(<span class="tk-s">&quot;content-type&quot;</span>)).<span class="tk-f">toBe</span>(<span class="tk-s">&quot;application/problem+json&quot;</span>);
+    <span class="tk-f">expect</span>(<span class="tk-k">await</span> res.<span class="tk-f">json</span>()).<span class="tk-f">toEqual</span>({
+      <span class="tk-k">type</span>: <span class="tk-s">&quot;about:blank&quot;</span>,
+      status: <span class="tk-n">409</span>,
+      title: <span class="tk-s">&quot;The list is full&quot;</span>,
+      detail: <span class="tk-s">&quot;A list holds 1 todos.&quot;</span>,
+    });
+  });
+
+  <span class="tk-f">it</span>(<span class="tk-s">&quot;reads a todo by the id in the route, or answers 404&quot;</span>, <span class="tk-k">async</span> () =&gt; {
+    <span class="tk-k">const</span> { create, read } = <span class="tk-f">todoRoutes</span>();
+    <span class="tk-k">await</span> <span class="tk-f">create</span>(<span class="tk-f">post</span>({ title: <span class="tk-s">&quot;milk&quot;</span> }));
+    <span class="tk-k">const</span> found = <span class="tk-k">await</span> <span class="tk-f">read</span>(<span class="tk-k">new</span> <span class="tk-t">Request</span>(<span class="tk-s">`${URL_}/1`</span>), { params: { id: <span class="tk-s">&quot;1&quot;</span> } });
+    <span class="tk-f">expect</span>(<span class="tk-k">await</span> found.<span class="tk-f">json</span>()).<span class="tk-f">toEqual</span>({ id: <span class="tk-s">&quot;1&quot;</span>, title: <span class="tk-s">&quot;milk&quot;</span>, done: <span class="tk-k">false</span> });
+    <span class="tk-k">const</span> missing = <span class="tk-k">await</span> <span class="tk-f">read</span>(<span class="tk-k">new</span> <span class="tk-t">Request</span>(<span class="tk-s">`${URL_}/9`</span>), { params: { id: <span class="tk-s">&quot;9&quot;</span> } });
+    <span class="tk-f">expect</span>(missing.status).<span class="tk-f">toBe</span>(<span class="tk-n">404</span>);
+  });
+
+  <span class="tk-f">it</span>(<span class="tk-s">&quot;turns a crash into a 500 that keeps the details for the log only&quot;</span>, <span class="tk-k">async</span> () =&gt; {
+    <span class="tk-k">class</span> <span class="tk-t">BrokenStore</span> <span class="tk-k">extends</span> <span class="tk-t">Map</span>&lt;string, <span class="tk-t">Todo</span>&gt; {
+      override <span class="tk-f">set</span>(): <span class="tk-k">this</span> {
+        <span class="tk-k">throw</span> <span class="tk-k">new</span> <span class="tk-t">Error</span>(<span class="tk-s">&quot;disk full at /var/lib/todos&quot;</span>);
+      }
+    }
+    <span class="tk-k">const</span> logged: unknown[] = [];
+    <span class="tk-k">const</span> { create } = <span class="tk-f">todoRoutes</span>({ store: <span class="tk-k">new</span> <span class="tk-t">BrokenStore</span>(), log: (error) =&gt; logged.<span class="tk-f">push</span>(error) });
+    <span class="tk-k">const</span> res = <span class="tk-k">await</span> <span class="tk-f">create</span>(<span class="tk-f">post</span>({ title: <span class="tk-s">&quot;milk&quot;</span> }));
+    <span class="tk-f">expect</span>(res.status).<span class="tk-f">toBe</span>(<span class="tk-n">500</span>);
+    <span class="tk-f">expect</span>(<span class="tk-k">await</span> res.<span class="tk-f">text</span>()).not.<span class="tk-f">toContain</span>(<span class="tk-s">&quot;disk full&quot;</span>);
+    <span class="tk-f">expect</span>(logged).<span class="tk-f">toEqual</span>([<span class="tk-k">new</span> <span class="tk-t">Error</span>(<span class="tk-s">&quot;disk full at /var/lib/todos&quot;</span>)]);
+  });
+});</code></pre></figure>
+      </details>
+      <p class="api-links"><a href="https://github.com/cybercoretech/BetterJS/blob/main/examples/recipes/src/api-route.ts" target="_blank" rel="noopener">recipe source ↗<span class="sr"> (opens in a new tab)</span></a> <a href="https://github.com/cybercoretech/BetterJS/blob/main/examples/recipes/src/api-route.test.ts" target="_blank" rel="noopener">test source ↗<span class="sr"> (opens in a new tab)</span></a></p>
+      <nav class="rcp-pager" aria-label="Recipes"><a class="rcp-prev" href="/docs/recipes/call-api/"><small>← previous</small>Call an API without try/catch</a><a class="rcp-next" href="/docs/recipes/fetch-retry/"><small>next →</small>Fetch with retries and a timeout</a></nav>
+    </main>
+
+    <section class="cc-contact-band" aria-label="Contact Cybercore Tech">
+      <cybercore-contact repo="BetterJS"><a href="mailto:dev@cybercoretech.net">dev@cybercoretech.net</a></cybercore-contact>
+    </section>
+    <footer class="footer">
+      <span>Copyright (c) 2026 Cybercore Tech · MIT licence</span>
+      <a href="https://github.com/cybercoretech/BetterJS" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a>
+      <a href="https://www.npmjs.com/org/betterjs-dev" target="_blank" rel="noopener">npm ↗<span class="sr"> (opens in a new tab)</span></a>
+    </footer>
+
+    <script type="module" src="https://cybercoretech.github.io/kit/chooser.js"></script>
+    <script type="module" src="https://cybercoretech.github.io/kit/contact.js"></script>
+    <script type="module" src="/js/docs.js"></script>
+  </body>
+</html>

@@ -8,8 +8,8 @@
  *
  * The schema checks the answer and gives the data its type. When something
  * goes wrong, the error says which kind of failure it was, so one `switch`
- * can turn each kind into a message for the user. The next recipe builds the
- * same retries and timeouts by hand.
+ * can turn each kind into a message for the user. "Fetch with retries and a
+ * timeout" builds the same retries and timeouts by hand.
  */
 import { createClient, type Fetch, type HttpError } from "@betterjs-dev/http";
 import { array, boolean, number, object, string, type Infer } from "@betterjs-dev/validation";

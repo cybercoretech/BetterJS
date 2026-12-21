@@ -4,6 +4,7 @@
     "config-file",
     "api-payload",
     "call-api",
+    "api-route",
     "fetch-retry",
     "batch-limit",
     "standard-schema",

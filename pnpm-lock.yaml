@@ -221,6 +221,9 @@ importers:
       '@betterjs-dev/datetime':
         specifier: workspace:*
         version: link:../../packages/datetime
+      '@betterjs-dev/handler':
+        specifier: workspace:*
+        version: link:../../packages/handler
       '@betterjs-dev/http':
         specifier: workspace:*
         version: link:../../packages/http

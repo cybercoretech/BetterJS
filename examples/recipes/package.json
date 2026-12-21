@@ -15,6 +15,7 @@
     "@betterjs-dev/collections": "workspace:*",
     "@betterjs-dev/core": "workspace:*",
     "@betterjs-dev/datetime": "workspace:*",
+    "@betterjs-dev/handler": "workspace:*",
     "@betterjs-dev/http": "workspace:*",
     "@betterjs-dev/immutable": "workspace:*",
     "@betterjs-dev/result": "workspace:*",

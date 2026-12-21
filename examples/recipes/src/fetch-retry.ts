@@ -9,7 +9,7 @@
  * might forget.
  *
  * This is how it works underneath, built from `@betterjs-dev/async`. For real
- * code, the previous recipe's `@betterjs-dev/http` does all of it in one call.
+ * code, `@betterjs-dev/http` ("Call an API" above) does all of it in one call.
  */
 import { safeRetry, withTimeout } from "@betterjs-dev/async";
 import type { Result } from "@betterjs-dev/result";

@@ -103,7 +103,7 @@
     </nav>
 
     <main id="main" class="section rcp">
-      <p class="kick"><a href="/docs/recipes/">// recipes</a> · 05</p>
+      <p class="kick"><a href="/docs/recipes/">// recipes</a> · 06</p>
       <h1 class="api-h rcp-h">Process many items, a few at a time, and keep every failure</h1>
       <div class="rcp-intro"><p><code>Promise.all</code> starts everything at once and rejects on the first failure. For 1,000 uploads you usually want neither: <code>mapLimit</code> keeps at most <code>limit</code> running, and wrapping each job in <code>fromPromise</code> turns its failure into a value, so one bad item can't stop the batch. Results come back in input order. (<code>safeMapLimit</code> is the other choice when the first failure should stop everything.)</p></div>
       <div class="rcp-uses"><p class="api-label">uses</p><ul class="api-chips"><li style="--c: var(--acid)"><a href="/docs/api/async/#mapLimit">mapLimit</a></li><li style="--c: var(--acid)"><a href="/docs/api/result/#fromPromise">fromPromise</a></li></ul></div>
