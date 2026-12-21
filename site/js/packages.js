@@ -1,17 +1,20 @@
 // BetterJS package data for the site and the asset build.
-// Numbers are from each package's latest release (version): exports = public
-// names in index.ts, tests = test cases, gz = minified + gzipped bytes (dist
-// bundled with its @betterjs-dev deps, as bundlejs measures), deps = workspace
-// deps. `pnpm docs:build` fails when exports, version or gz drift from the code.
+// Versions come from site/js/versions.js, which `pnpm docs:build` generates
+// from each package.json. exports = public names in index.ts, tests = test
+// cases, gz = minified + gzipped bytes (dist bundled with its @betterjs-dev
+// deps, as bundlejs measures), deps = workspace deps. `pnpm docs:build` fails
+// when exports or gz drift from the code.
 // Examples are copied from each package README.
 
+import { VERSIONS } from "./versions.js";
+
 // Newest release across the packages, for the social card.
-export const VERSION = "0.2.0";
+export { VERSION } from "./versions.js";
 
 export const PACKAGES = [
   {
     id: "result",
-    version: "0.1.1",
+    version: VERSIONS.result,
     part: "BJS-RES-001",
     line: "result",
     exports: 17,
@@ -33,7 +36,7 @@ const message = match(parsed, {
   },
   {
     id: "validation",
-    version: "0.2.0",
+    version: VERSIONS.validation,
     part: "BJS-VAL-002",
     line: "result",
     exports: 15,
@@ -60,7 +63,7 @@ const checked = await fromZod.safeParse(input); // Result<{ name: string }, Vali
   },
   {
     id: "datetime",
-    version: "0.1.1",
+    version: VERSIONS.datetime,
     part: "BJS-DTM-003",
     line: "result",
     exports: 13,
@@ -80,7 +83,7 @@ if (parsed.ok) {
   },
   {
     id: "types",
-    version: "0.1.1",
+    version: VERSIONS.types,
     part: "BJS-TYP-004",
     line: "types",
     exports: 17,
@@ -98,7 +101,7 @@ type Items = NonEmptyArray<string>;`,
   },
   {
     id: "immutable",
-    version: "0.1.1",
+    version: VERSIONS.immutable,
     part: "BJS-IMM-005",
     line: "types",
     exports: 10,
@@ -114,7 +117,7 @@ const merged = mergeDeep(config, { server: { port: 8080 } });`,
   },
   {
     id: "core",
-    version: "0.1.1",
+    version: VERSIONS.core,
     part: "BJS-COR-006",
     line: "solo",
     exports: 5,
@@ -133,7 +136,7 @@ off();`,
   },
   {
     id: "utils",
-    version: "0.1.1",
+    version: VERSIONS.utils,
     part: "BJS-UTL-007",
     line: "solo",
     exports: 11,
@@ -150,7 +153,7 @@ deepEqual({ a: [1, 2] }, { a: [1, 2] }); // true`,
   },
   {
     id: "collections",
-    version: "0.1.1",
+    version: VERSIONS.collections,
     part: "BJS-COL-008",
     line: "solo",
     exports: 14,
@@ -168,7 +171,7 @@ const ordered = sortBy(people, (p) => p.name);`,
   },
   {
     id: "async",
-    version: "0.2.0",
+    version: VERSIONS.async,
     part: "BJS-ASY-009",
     line: "result",
     exports: 16,
@@ -190,7 +193,7 @@ if (!page.ok && page.error instanceof TimeoutError) console.log("too slow");`,
   },
   {
     id: "http",
-    version: "0.3.0",
+    version: VERSIONS.http,
     part: "BJS-HTP-010",
     line: "result",
     exports: 17,

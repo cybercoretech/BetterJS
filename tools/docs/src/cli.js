@@ -10,7 +10,9 @@
 // Both modes also fail when an internal link points at a missing anchor, when
 // a recipe has no test or is missing from examples/recipes/recipes.json, or
 // when site/js/packages.js disagrees with the code about export counts or
-// versions. Run `pnpm build` first: packages resolve each other through dist.
+// sizes. It also writes site/js/versions.js from each package.json, so the site
+// never keeps its own copy of the versions. Run `pnpm build` first: packages
+// resolve each other through dist.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -24,6 +26,7 @@ import { PLAY_PATH, buildPlayAssets, renderPlayPage } from "./play.js";
 import { GUIDES, MIGRATE_BASE, renderGuidePage, renderMigrateIndex } from "./migrate.js";
 import { measureSizes } from "./sizes.js";
 import { POST_PATH, renderPost } from "./blog.js";
+import { renderVersions } from "./versions.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const SITE = path.join(ROOT, "site");
@@ -76,11 +79,6 @@ function siteDataProblems(model, sizes) {
     if (site.gz !== sizes[pkg.id]) {
       problems.push(
         `site/js/packages.js: ${pkg.id} gz is ${site.gz}, the build measures ${sizes[pkg.id]} (min + gzip)`,
-      );
-    }
-    if (site.version !== pkg.version) {
-      problems.push(
-        `site/js/packages.js: ${pkg.id} version is ${site.version}, package.json has ${pkg.version}`,
       );
     }
   }
@@ -205,6 +203,7 @@ async function outputs(model, recipes, starters) {
   const versions = Object.fromEntries(model.packages.map((p) => [p.id, p.version]));
   files.set(`${PLAY_PATH.slice(1)}index.html`, renderPlayPage(starters, versions));
   for (const [file, text] of await buildPlayAssets(ROOT, ids, versions)) files.set(file, text);
+  files.set("js/versions.js", renderVersions(versions));
   return files;
 }
 
@@ -247,7 +246,7 @@ if (problems.length) {
 }
 
 const wanted = new Set([...files.keys()].map(fileFor));
-const summary = `${htmlPages.size} pages + ${files.size - htmlPages.size} playground files: ${model.packages.reduce((n, p) => n + p.exportCount, 0)} exports, ${recipes.recipes.length} recipes, ${GUIDES.length} guides, ${starters.length} starters`;
+const summary = `${htmlPages.size} pages + ${[...files.keys()].filter((f) => f.startsWith(PLAY_PATH.slice(1)) && !f.endsWith(".html")).length} playground files + versions.js: ${model.packages.reduce((n, p) => n + p.exportCount, 0)} exports, ${recipes.recipes.length} recipes, ${GUIDES.length} guides, ${starters.length} starters`;
 if (check) {
   const stale = [...files]
     .filter(
@@ -260,7 +259,8 @@ if (check) {
       [
         ...stale.map((f) => `✗ out of date: site/${f}`),
         ...extra.map((f) => `✗ not generated: ${path.relative(ROOT, f)}`),
-      ].join("\n") + "\nRun `pnpm build && pnpm docs:build` and commit site/docs and site/play.",
+      ].join("\n") +
+        "\nRun `pnpm build && pnpm docs:build` and commit site/docs, site/play and site/js/versions.js.",
     );
     process.exit(1);
   }
