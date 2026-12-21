@@ -1,6 +1,6 @@
 {
   "name": "@betterjs-dev/handler",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Turn a web-standard Request into checked, typed input and a Result into a Response, with RFC 9457 problem details for every error.",
   "type": "module",
   "license": "MIT",
