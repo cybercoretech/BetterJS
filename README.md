@@ -148,7 +148,10 @@ See [BetterJS-Project-Plan.md](./BetterJS-Project-Plan.md) for the full plan.
 
 ## 🤝 Contributing
 
-Contributions are welcome once the foundation is published. The short version:
+Contributions are welcome. Start with [CONTRIBUTING.md](./CONTRIBUTING.md);
+questions and ideas go to [Discussions](https://github.com/cybercoretech/BetterJS/discussions),
+and [good first issues](https://github.com/cybercoretech/BetterJS/labels/good%20first%20issue)
+are a gentle way in. What a version number promises is in [STABILITY.md](./STABILITY.md).
 
 - 📖 Read the project plan and standards before changing architecture.
 - 🧪 Add tests for new behavior and regression tests for fixes.

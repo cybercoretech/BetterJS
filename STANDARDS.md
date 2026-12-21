@@ -23,7 +23,7 @@ every BetterJS package. These are enforceable expectations, not suggestions.
   can reasonably handle them; exceptions are reserved for genuinely exceptional
   cases.
 - Opt-outs from safe defaults are visible and intentional.
-- Breaking changes follow the unified release policy and are documented.
+- Breaking changes follow [STABILITY.md](STABILITY.md) and are documented in the changeset.
 
 ## Naming
 

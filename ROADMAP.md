@@ -22,8 +22,10 @@ Staged on purpose: each phase depends on the quality of the one before.
 - Next: ecosystem expansion (Phase 3) and real-world feedback.
 - A coherent first release rather than a large set of empty packages.
 
-## Phase 3 — Ecosystem expansion
+## Phase 3 — Ecosystem expansion 🚧
 
+- ✅ `@betterjs-dev/http` — a fetch client that returns a `Result`.
+- ✅ `@betterjs-dev/handler` — route handlers that return a `Result`.
 - Expand coverage based on real developer needs.
 - Improve interoperability and refine package boundaries from usage.
 - Strengthen examples, guides and API documentation.
