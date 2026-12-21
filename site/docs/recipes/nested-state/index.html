@@ -103,7 +103,7 @@
     </nav>
 
     <main id="main" class="section rcp">
-      <p class="kick"><a href="/docs/recipes/">// recipes</a> · 08</p>
+      <p class="kick"><a href="/docs/recipes/">// recipes</a> · 09</p>
       <h1 class="api-h rcp-h">Update nested state without changing the original</h1>
       <div class="rcp-intro"><p>UI state (React, Redux, signals) must be replaced, not edited, so the framework can see what changed. <code>setIn</code> and <code>updateIn</code> copy only the path they change and reuse every other branch, so unchanged parts keep their identity and skip re-rendering. <code>freezeDeep</code> makes the starting state throw on any accidental edit, and <code>DeepReadonly</code> makes such an edit a compile error before that.</p></div>
       <div class="rcp-uses"><p class="api-label">uses</p><ul class="api-chips"><li style="--c: var(--cyan)"><a href="/docs/api/immutable/#freezeDeep">freezeDeep</a></li><li style="--c: var(--cyan)"><a href="/docs/api/immutable/#push">push</a></li><li style="--c: var(--cyan)"><a href="/docs/api/immutable/#setIn">setIn</a></li><li style="--c: var(--cyan)"><a href="/docs/api/immutable/#updateIn">updateIn</a></li><li style="--c: var(--cyan)"><a href="/docs/api/types/#DeepReadonly">DeepReadonly</a></li></ul></div>

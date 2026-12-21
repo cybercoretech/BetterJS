@@ -103,9 +103,9 @@
     </nav>
 
     <main id="main" class="section rcp">
-      <p class="kick"><a href="/docs/recipes/">// recipes</a> · 04</p>
+      <p class="kick"><a href="/docs/recipes/">// recipes</a> · 05</p>
       <h1 class="api-h rcp-h">Fetch with retries and a timeout</h1>
-      <div class="rcp-intro"><p>Network calls fail in ways that fix themselves (a 503, a dropped connection, a request that hangs) and ways that don't (a 404). This retries only the first kind, waits longer after each failure, and gives each attempt its own deadline, aborting a request that hangs. The caller gets a <code>Result</code>, so a failure is a value it has to handle, not an exception it might forget.</p><p>This is how it works underneath, built from <code>@betterjs-dev/async</code>. For real code, the previous recipe's <code>@betterjs-dev/http</code> does all of it in one call.</p></div>
+      <div class="rcp-intro"><p>Network calls fail in ways that fix themselves (a 503, a dropped connection, a request that hangs) and ways that don't (a 404). This retries only the first kind, waits longer after each failure, and gives each attempt its own deadline, aborting a request that hangs. The caller gets a <code>Result</code>, so a failure is a value it has to handle, not an exception it might forget.</p><p>This is how it works underneath, built from <code>@betterjs-dev/async</code>. For real code, <code>@betterjs-dev/http</code> ("Call an API" above) does all of it in one call.</p></div>
       <div class="rcp-uses"><p class="api-label">uses</p><ul class="api-chips"><li style="--c: var(--acid)"><a href="/docs/api/async/#safeRetry">safeRetry</a></li><li style="--c: var(--acid)"><a href="/docs/api/async/#withTimeout">withTimeout</a></li><li style="--c: var(--acid)"><a href="/docs/api/result/#Result">Result</a></li></ul></div>
       <figure class="code-card"><figcaption><span>fetch-retry.ts</span><button class="copy" type="button" data-copy="import { safeRetry, withTimeout } from &quot;@betterjs-dev/async&quot;;
 import type { Result } from &quot;@betterjs-dev/result&quot;;
@@ -305,7 +305,7 @@ describe(&quot;getJson&quot;, () =&gt; {
 });</code></pre></figure>
       </details>
       <p class="api-links"><a href="https://github.com/cybercoretech/BetterJS/blob/main/examples/recipes/src/fetch-retry.ts" target="_blank" rel="noopener">recipe source ↗<span class="sr"> (opens in a new tab)</span></a> <a href="https://github.com/cybercoretech/BetterJS/blob/main/examples/recipes/src/fetch-retry.test.ts" target="_blank" rel="noopener">test source ↗<span class="sr"> (opens in a new tab)</span></a></p>
-      <nav class="rcp-pager" aria-label="Recipes"><a class="rcp-prev" href="/docs/recipes/call-api/"><small>← previous</small>Call an API without try/catch</a><a class="rcp-next" href="/docs/recipes/batch-limit/"><small>next →</small>Process many items, a few at a time, and keep every failure</a></nav>
+      <nav class="rcp-pager" aria-label="Recipes"><a class="rcp-prev" href="/docs/recipes/api-route/"><small>← previous</small>Write an API route without try/catch</a><a class="rcp-next" href="/docs/recipes/batch-limit/"><small>next →</small>Process many items, a few at a time, and keep every failure</a></nav>
     </main>
 
     <section class="cc-contact-band" aria-label="Contact Cybercore Tech">
