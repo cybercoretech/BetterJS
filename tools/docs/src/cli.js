@@ -17,7 +17,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Application, LogLevel } from "typedoc";
-import { GZ_ALL, PACKAGES, STATS } from "../../../site/js/packages.js";
+import { GLYPH, GZ_ALL, LINES, PACKAGES, STATS } from "../../../site/js/packages.js";
+import { cardInputs, cardProblems } from "./cards.js";
 import { API_BASE, buildModel } from "./model.js";
 import { checkLinks, renderIndexPage, renderPackagePage } from "./pages.js";
 import { RECIPES_BASE, parseRecipe, renderRecipePage, renderRecipesIndex } from "./recipes.js";
@@ -74,6 +75,13 @@ const freshStats = (versions) => ({ ...STATS, version: newest(Object.values(vers
 function siteDataProblems(model, sizes, landing) {
   const versions = Object.fromEntries(model.packages.map((p) => [p.id, p.version]));
   const problems = landingProblems(landing, freshStats(versions));
+  const drawn = path.join(SITE, "assets", "cards", "inputs.json");
+  problems.push(
+    ...cardProblems(
+      fs.existsSync(drawn) ? JSON.parse(fs.readFileSync(drawn, "utf8")) : undefined,
+      cardInputs(PACKAGES, LINES, STATS, GLYPH),
+    ),
+  );
   if (GZ_ALL !== sizes.all)
     problems.push(`site/js/packages.js: GZ_ALL is ${GZ_ALL}, the build measures ${sizes.all}`);
   for (const pkg of model.packages) {

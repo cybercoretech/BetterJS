@@ -12,7 +12,8 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { PACKAGES, LINES, GLYPH } from "../js/packages.js";
+import { PACKAGES, LINES, GLYPH, STATS } from "../js/packages.js";
+import { cardInputs } from "../../tools/docs/src/cards.js";
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(
@@ -77,6 +78,11 @@ async function render(query, file, { w, h, scale = 1, transparent = false }) {
 }
 
 await render("kind=social", "assets/cards/social.png", { w: 1200, h: 630 });
+// What the cards show, so `pnpm docs:build --check` can tell when one is stale.
+fs.writeFileSync(
+  out("assets/cards/inputs.json"),
+  `${JSON.stringify(cardInputs(PACKAGES, LINES, STATS, GLYPH), null, 2)}\n`,
+);
 for (const { id } of PACKAGES) {
   await render(`kind=pkg&id=${id}`, `assets/cards/${id}.png`, { w: 1200, h: 630 });
   for (const s of [64, 128, 256])

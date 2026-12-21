@@ -1,0 +1,128 @@
+{
+  "social": {
+    "packages": 11,
+    "tests": 324,
+    "gzipKB": "8.1"
+  },
+  "result": {
+    "part": "BJS-RES-001",
+    "line": "Result line",
+    "color": "acid",
+    "what": "ok / err instead of throw",
+    "exports": 17,
+    "tests": 23,
+    "gzip": "0.4 KB",
+    "deps": [],
+    "glyph": "<path d=\"M2.5 12h6l4-5h9M8.5 12l4 5h9\"/><circle cx=\"2.5\" cy=\"12\" r=\"1.6\" class=\"f\"/>"
+  },
+  "validation": {
+    "part": "BJS-VAL-002",
+    "line": "Result line",
+    "color": "acid",
+    "what": "runtime shape checks",
+    "exports": 15,
+    "tests": 34,
+    "gzip": "1.2 KB",
+    "deps": ["result"],
+    "glyph": "<path d=\"M3.5 4.5h17l-6.5 7.5v6l-4 2.2V12z\"/>"
+  },
+  "datetime": {
+    "part": "BJS-DTM-003",
+    "line": "Result line",
+    "color": "acid",
+    "what": "local-time date math",
+    "exports": 13,
+    "tests": 18,
+    "gzip": "0.8 KB",
+    "deps": ["result"],
+    "glyph": "<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\"/><path d=\"M3.5 9.5h17M8 2.8v4.4M16 2.8v4.4\"/><rect x=\"13\" y=\"13\" width=\"3.5\" height=\"3.5\" class=\"f\"/>"
+  },
+  "types": {
+    "part": "BJS-TYP-004",
+    "line": "Types line",
+    "color": "cyan",
+    "what": "type-level utilities",
+    "exports": 17,
+    "tests": 16,
+    "gzip": "0 bytes",
+    "deps": [],
+    "glyph": "<path d=\"M7.5 6.5 2.5 12l5 5.5M16.5 6.5l5 5.5-5 5.5M9.5 8.5h5M12 8.5v8\"/>"
+  },
+  "immutable": {
+    "part": "BJS-IMM-005",
+    "line": "Types line",
+    "color": "cyan",
+    "what": "structural-sharing updates",
+    "exports": 10,
+    "tests": 23,
+    "gzip": "0.6 KB",
+    "deps": ["types"],
+    "glyph": "<path d=\"M12 2.8l8 4.6v9.2L12 21.2l-8-4.6V7.4z\"/><path d=\"M12 2.8V12m0 0 8-4.6M12 12l-8-4.6M12 12v9.2\"/>"
+  },
+  "core": {
+    "part": "BJS-COR-006",
+    "line": "Standalone",
+    "color": "orange",
+    "what": "error base · typed emitter",
+    "exports": 5,
+    "tests": 11,
+    "gzip": "0.3 KB",
+    "deps": [],
+    "glyph": "<circle cx=\"12\" cy=\"12\" r=\"2.4\" class=\"f\"/><ellipse cx=\"12\" cy=\"12\" rx=\"9.5\" ry=\"4\" transform=\"rotate(30 12 12)\"/><ellipse cx=\"12\" cy=\"12\" rx=\"9.5\" ry=\"4\" transform=\"rotate(-30 12 12)\"/>"
+  },
+  "utils": {
+    "part": "BJS-UTL-007",
+    "line": "Standalone",
+    "color": "orange",
+    "what": "asserts · guards · equality",
+    "exports": 11,
+    "tests": 24,
+    "gzip": "0.6 KB",
+    "deps": [],
+    "glyph": "<circle cx=\"12\" cy=\"12\" r=\"8.8\"/><path d=\"M7.8 10h8.4M7.8 14h8.4\"/>"
+  },
+  "collections": {
+    "part": "BJS-COL-008",
+    "line": "Standalone",
+    "color": "orange",
+    "what": "group · partition · sort",
+    "exports": 14,
+    "tests": 27,
+    "gzip": "0.7 KB",
+    "deps": [],
+    "glyph": "<rect x=\"3.5\" y=\"3.5\" width=\"7\" height=\"7\"/><rect x=\"13.5\" y=\"3.5\" width=\"7\" height=\"7\"/><rect x=\"3.5\" y=\"13.5\" width=\"7\" height=\"7\"/><rect x=\"13.5\" y=\"13.5\" width=\"7\" height=\"7\" class=\"f\"/>"
+  },
+  "async": {
+    "part": "BJS-ASY-009",
+    "line": "Result line",
+    "color": "acid",
+    "what": "retry · timeout · limits",
+    "exports": 16,
+    "tests": 43,
+    "gzip": "1.1 KB",
+    "deps": ["result"],
+    "glyph": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 6.5V12l3.5 2.2\"/><path d=\"M20.5 4v4.2h-4.2\"/>"
+  },
+  "http": {
+    "part": "BJS-HTP-010",
+    "line": "Result line",
+    "color": "acid",
+    "what": "fetch · retry · schema",
+    "exports": 17,
+    "tests": 68,
+    "gzip": "2.8 KB",
+    "deps": ["result"],
+    "glyph": "<path d=\"M2.5 12h19M12 2.5c3 3 4 6 4 9.5s-1 6.5-4 9.5c-3-3-4-6-4-9.5s1-6.5 4-9.5z\"/><circle cx=\"12\" cy=\"12\" r=\"9.5\"/>"
+  },
+  "handler": {
+    "part": "BJS-HDL-011",
+    "line": "Result line",
+    "color": "acid",
+    "what": "request · schema · response",
+    "exports": 11,
+    "tests": 37,
+    "gzip": "1.3 KB",
+    "deps": ["result"],
+    "glyph": "<rect x=\"7.5\" y=\"5.5\" width=\"9\" height=\"13\"/><path d=\"M1.5 12h6M16.5 12h6M19.5 9l3 3-3 3\"/>"
+  }
+}

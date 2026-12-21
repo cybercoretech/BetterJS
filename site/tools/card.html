@@ -219,7 +219,7 @@
   <body>
     <div id="root"></div>
     <script type="module">
-      import { PACKAGES, LINES, STATS, VERSION, glyph } from "../js/packages.js";
+      import { PACKAGES, LINES, STATS, glyph } from "../js/packages.js";
       const q = new URLSearchParams(location.search);
       const kind = q.get("kind"),
         id = q.get("id"),
@@ -246,13 +246,13 @@
       <text x="440" y="54" font-family="JetBrains Mono" font-weight="700" font-size="18" fill="var(--acid)">ok</text>
       <text x="440" y="92" font-family="JetBrains Mono" font-weight="700" font-size="18" fill="var(--pink)">err</text>
     </svg>
-    <div class="facts"><span><b>${STATS.packages}</b> packages</span><span><b>${STATS.tests}</b> tests</span><span><b>${STATS.gzipKB} KB</b> min + gzip</span><span><b>0</b> runtime deps</span><span>@betterjs-dev · ${VERSION}</span></div></div>`;
+    <div class="facts"><span><b>${STATS.packages}</b> packages</span><span><b>${STATS.tests}</b> tests</span><span><b>${STATS.gzipKB} KB</b> min + gzip</span><span><b>0</b> runtime deps</span><span>@betterjs-dev</span></div></div>`;
       } else if (kind === "pkg") {
         const p = P[id],
           l = lineOf(id);
         root.innerHTML = `<div class="card pkg" style="--c:var(--${l.color})">${lock}<div class="part">${p.part} · ${l.name.toUpperCase()}</div>
     <div class="ring">${glyph(id, { size: 92, stroke: 1.6 })}</div>
-    <div class="name">${id}</div><div class="scope">@betterjs-dev/${id}@${p.version}</div><div class="what">${p.what}</div>
+    <div class="name">${id}</div><div class="scope">@betterjs-dev/${id}</div><div class="what">${p.what}</div>
     <dl class="plate">
       <div><dt>exports</dt><dd>${p.exports}</dd></div>
       <div><dt>tests</dt><dd>${p.tests}</dd></div>

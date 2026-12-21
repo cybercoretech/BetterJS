@@ -52,6 +52,20 @@ Follow `ARCHITECTURE.md` ("Adding a package"):
 - `src/index.ts` re-exports from focused modules; tests beside sources.
 - Confirm the root scripts pass with the new package included.
 
+## Site cards
+
+The social and package cards in `site/assets/cards/` are drawn by a browser,
+which CI doesn't run. When a change alters what a card shows (a package's test
+or export count, its size, or a new package), `pnpm docs:build` names the stale
+cards. Redraw them with:
+
+```sh
+node site/tools/build-assets.mjs   # needs Playwright and ImageMagick
+```
+
+It also rewrites `site/assets/cards/inputs.json`, the record the check reads.
+Cards show no versions, so releases never make them stale.
+
 ## What we look for
 
 - Correct, documented behavior with tests on happy and failure paths.
