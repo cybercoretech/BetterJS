@@ -8,7 +8,7 @@ Staged on purpose: each phase depends on the quality of the one before.
 - Documentation source of truth.
 - Build, lint, test, typecheck and CI workflows.
 
-## Phase 2 — Core ecosystem 🚧
+## Phase 2 — Core ecosystem ✅
 
 - ✅ `@betterjs-dev/result` — explicit success/failure handling.
 - ✅ `@betterjs-dev/async` — bounded async utilities.
