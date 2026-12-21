@@ -272,7 +272,7 @@ describe(&quot;write an API route&quot;, () =&gt; {
       title: &quot;The request is not valid&quot;,
       issues: [
         { in: &quot;body&quot;, path: &quot;title&quot;, message: &quot;expected string, got undefined&quot; },
-        { in: &quot;body&quot;, path: &quot;done&quot;, message: &quot;expected boolean, got string&quot; },
+        { in: &quot;body&quot;, path: &quot;done&quot;, message: 'expected boolean, got &quot;yes&quot;' },
       ],
     });
   });
@@ -343,7 +343,7 @@ describe(&quot;write an API route&quot;, () =&gt; {
       title: <span class="tk-s">&quot;The request is not valid&quot;</span>,
       issues: [
         { in: <span class="tk-s">&quot;body&quot;</span>, path: <span class="tk-s">&quot;title&quot;</span>, message: <span class="tk-s">&quot;expected string, got undefined&quot;</span> },
-        { in: <span class="tk-s">&quot;body&quot;</span>, path: <span class="tk-s">&quot;done&quot;</span>, message: <span class="tk-s">&quot;expected boolean, got string&quot;</span> },
+        { in: <span class="tk-s">&quot;body&quot;</span>, path: <span class="tk-s">&quot;done&quot;</span>, message: <span class="tk-s">'expected boolean, got &quot;yes&quot;'</span> },
       ],
     });
   });
