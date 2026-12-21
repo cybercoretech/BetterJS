@@ -152,11 +152,11 @@
       </figure>
 
         <h2 id="one-type">One type, ten packages</h2>
-        <p>The idea isn't new: Rust and Swift build it in, and libraries like neverthrow bring it to TypeScript. What BetterJS adds is consistency. Validation, retries, timeouts and date parsing all return the same <code>Result</code>, so a whole job can stay on one track.</p>
+        <p>The idea isn't new: Rust and Swift build it in, and libraries like neverthrow bring it to TypeScript. What BetterJS adds is consistency. Validation, retries, timeouts, date parsing and HTTP calls all return the same <code>Result</code>, so a whole job can stay on one track.</p>
         <p>Here is a real one: fetch a user with retries and a deadline per attempt, validate the JSON, and shape it for the UI.</p>
-        <figure class="code-card cmp-code"><figcaption><span>safe-path.ts</span><span class="cmp-note">tested with a fake fetch · <a href="https://github.com/cybercoretech/BetterJS/blob/main/examples/recipes/src/blog/safe-path.ts" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></span></figcaption><pre><code><span class="tk-k">import</span> { safeRetry, withTimeout } <span class="tk-k">from</span> <span class="tk-s">&quot;@betterjs-dev/async&quot;</span>;
-<span class="tk-k">import</span> { andThen, map, mapErr, <span class="tk-k">type</span> <span class="tk-t">Result</span> } <span class="tk-k">from</span> <span class="tk-s">&quot;@betterjs-dev/result&quot;</span>;
-<span class="tk-k">import</span> { <span class="tk-t">ValidationError</span>, number, object, string } <span class="tk-k">from</span> <span class="tk-s">&quot;@betterjs-dev/validation&quot;</span>;
+        <figure class="code-card cmp-code"><figcaption><span>safe-path.ts</span><span class="cmp-note">tested with a fake fetch · <a href="https://github.com/cybercoretech/BetterJS/blob/main/examples/recipes/src/blog/safe-path.ts" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></span></figcaption><pre><code><span class="tk-k">import</span> { createClient, formatError, <span class="tk-k">type</span> <span class="tk-t">Fetch</span> } <span class="tk-k">from</span> <span class="tk-s">&quot;@betterjs-dev/http&quot;</span>;
+<span class="tk-k">import</span> { map, mapErr, <span class="tk-k">type</span> <span class="tk-t">Result</span> } <span class="tk-k">from</span> <span class="tk-s">&quot;@betterjs-dev/result&quot;</span>;
+<span class="tk-k">import</span> { number, object, string } <span class="tk-k">from</span> <span class="tk-s">&quot;@betterjs-dev/validation&quot;</span>;
 
 <span class="tk-k">const</span> <span class="tk-t">User</span> = <span class="tk-f">object</span>({
   id: <span class="tk-f">number</span>(),
@@ -164,49 +164,37 @@
   email: <span class="tk-f">string</span>(),
 });
 
-<span class="tk-k">class</span> <span class="tk-t">NotFound</span> <span class="tk-k">extends</span> <span class="tk-t">Error</span> {}
-
-<span class="tk-k">type</span> <span class="tk-t">Fetch</span> = (url: string) =&gt; <span class="tk-t">Promise</span>&lt;<span class="tk-t">Response</span>&gt;;
 <span class="tk-k">type</span> <span class="tk-t">Options</span> = { fetch?: <span class="tk-t">Fetch</span>; timeoutMs?: number; delay?: number };
 <span class="tk-k">type</span> <span class="tk-t">Profile</span> = { id: number; name: string; initials: string };
 
 <span class="tk-k">export</span> <span class="tk-k">async</span> <span class="tk-k">function</span> <span class="tk-f">loadUser</span>(
   id: number,
-  { fetch: get = fetch, timeoutMs = <span class="tk-n">5000</span>, delay = <span class="tk-n">200</span> }: <span class="tk-t">Options</span> = {},
+  { fetch, timeoutMs = <span class="tk-n">5000</span>, delay = <span class="tk-n">200</span> }: <span class="tk-t">Options</span> = {},
 ): <span class="tk-t">Promise</span>&lt;<span class="tk-t">Result</span>&lt;<span class="tk-t">Profile</span>, string&gt;&gt; {
-  <span class="tk-c">// 1. Fetch: up to three attempts, each with its own deadline. A 404 isn't retried.</span>
-  <span class="tk-k">const</span> body = <span class="tk-k">await</span> <span class="tk-f">safeRetry</span>(
-    <span class="tk-k">async</span> () =&gt; {
-      <span class="tk-k">const</span> res = <span class="tk-k">await</span> <span class="tk-f">withTimeout</span>(<span class="tk-f">get</span>(<span class="tk-s">`/api/users/${id}`</span>), timeoutMs);
-      <span class="tk-k">if</span> (res.status === <span class="tk-n">404</span>) <span class="tk-k">throw</span> <span class="tk-k">new</span> <span class="tk-t">NotFound</span>(<span class="tk-s">&quot;not found (404)&quot;</span>);
-      <span class="tk-k">return</span> (<span class="tk-k">await</span> res.<span class="tk-f">json</span>()) <span class="tk-k">as</span> unknown;
-    },
-    { attempts: <span class="tk-n">3</span>, delay, shouldRetry: (error) =&gt; !(error <span class="tk-k">instanceof</span> <span class="tk-t">NotFound</span>) },
-  );
+  <span class="tk-k">const</span> api = <span class="tk-f">createClient</span>({
+    baseUrl: <span class="tk-s">&quot;https://example.com/api/&quot;</span>,
+    timeout: timeoutMs, <span class="tk-c">// each attempt's deadline; a request that hangs is aborted</span>
+    retry: { attempts: <span class="tk-n">3</span>, delay }, <span class="tk-c">// network errors, timeouts and 5xx; never a 404</span>
+    ...(fetch ? { fetch } : {}),
+  });
 
-  <span class="tk-c">// 2. Validate, then 3. shape. Each step runs only on the ok track.</span>
-  <span class="tk-k">const</span> user = <span class="tk-f">andThen</span>(body, (json) =&gt; <span class="tk-t">User</span>.<span class="tk-f">safeParse</span>(json));
-  <span class="tk-k">const</span> profile = <span class="tk-f">map</span>(user, (u) =&gt; ({ ...<span class="tk-f">pick</span>(u), initials: <span class="tk-f">initials</span>(u.name) }));
+  <span class="tk-c">// 1. Fetch and validate: the schema checks the JSON and gives it its type.</span>
+  <span class="tk-k">const</span> user = <span class="tk-k">await</span> api.<span class="tk-f">get</span>(<span class="tk-s">`users/${id}`</span>, { schema: <span class="tk-t">User</span> });
+
+  <span class="tk-c">// 2. Shape. It runs only on the ok track.</span>
+  <span class="tk-k">const</span> profile = <span class="tk-f">map</span>(user, (u) =&gt; ({ id: u.id, name: u.name, initials: <span class="tk-f">initials</span>(u.name) }));
 
   <span class="tk-c">// One error type for the caller: a readable message.</span>
-  <span class="tk-k">return</span> <span class="tk-f">mapErr</span>(profile, (error) =&gt; <span class="tk-s">`user ${id}: ${explain(error)}`</span>);
+  <span class="tk-k">return</span> <span class="tk-f">mapErr</span>(profile, (error) =&gt; <span class="tk-s">`user ${id}: ${formatError(error)}`</span>);
 }
-
-<span class="tk-k">const</span> pick = ({ id, name }: { id: number; name: string }) =&gt; ({ id, name });
 
 <span class="tk-k">const</span> initials = (name: string) =&gt;
   name
     .<span class="tk-f">split</span>(<span class="tk-s">&quot; &quot;</span>)
     .<span class="tk-f">map</span>((part) =&gt; part[<span class="tk-n">0</span>])
-    .<span class="tk-f">join</span>(<span class="tk-s">&quot;&quot;</span>);
-
-<span class="tk-k">function</span> <span class="tk-f">explain</span>(error: unknown): string {
-  <span class="tk-k">if</span> (error <span class="tk-k">instanceof</span> <span class="tk-t">ValidationError</span>)
-    <span class="tk-k">return</span> error.issues.<span class="tk-f">map</span>((i) =&gt; <span class="tk-s">`${i.path.join(&quot;.&quot;)}: ${i.message}`</span>).<span class="tk-f">join</span>(<span class="tk-s">&quot;; &quot;</span>);
-  <span class="tk-k">return</span> error <span class="tk-k">instanceof</span> <span class="tk-t">Error</span> ? error.message : <span class="tk-t">String</span>(error);
-}</code></pre></figure>
-        <p>There is no try/catch. The <code>throw</code> inside the attempt is fine: <code>safeRetry</code> catches it, retries if it should, and after the last attempt hands back an err. Nothing escapes <code>loadUser</code>. The caller gets <code>Result&lt;Profile, string&gt;</code> and has to look at both cases before it can use the profile.</p>
-        <p>The full version of the fetch, which also aborts a request that hangs, is the <a href="/docs/recipes/fetch-retry/">fetch with retries recipe</a>.</p>
+    .<span class="tk-f">join</span>(<span class="tk-s">&quot;&quot;</span>);</code></pre></figure>
+        <p>There is no try/catch. <code>@betterjs-dev/http</code> aborts an attempt that runs past its deadline, retries what is safe to retry, and hands back an err with the kind of failure (<code>network</code>, <code>timeout</code>, <code>status</code>, <code>validation</code>…) instead of throwing. Nothing escapes <code>loadUser</code>. The caller gets <code>Result&lt;Profile, string&gt;</code> and has to look at both cases before it can use the profile.</p>
+        <p>The <a href="/docs/recipes/call-api/">call an API recipe</a> turns each kind of failure into a message for the user, and the <a href="/docs/recipes/fetch-retry/">fetch with retries recipe</a> shows how the same thing is built by hand.</p>
 
         <h2 id="not">What it isn't</h2>
         <ul>

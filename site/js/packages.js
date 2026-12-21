@@ -6,10 +6,10 @@
 // when exports or gz drift from the code.
 // Examples are copied from each package README.
 
-import { VERSIONS } from "./versions.js";
+import { VERSION, VERSIONS } from "./versions.js";
 
 // Newest release across the packages, for the social card.
-export { VERSION } from "./versions.js";
+export { VERSION };
 
 export const PACKAGES = [
   {
@@ -243,6 +243,7 @@ export const STATS = {
   tests: PACKAGES.reduce((n, p) => n + p.tests, 0),
   gzipKB: (GZ_ALL / 1024).toFixed(1),
   thirdPartyDeps: 0,
+  version: VERSION,
 };
 
 // One 24×24 stroke drawing per package. Elements with class "f" are filled.

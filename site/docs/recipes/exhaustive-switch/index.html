@@ -103,7 +103,7 @@
     </nav>
 
     <main id="main" class="section rcp">
-      <p class="kick"><a href="/docs/recipes/">// recipes</a> · 09</p>
+      <p class="kick"><a href="/docs/recipes/">// recipes</a> · 10</p>
       <h1 class="api-h rcp-h">Make a switch fail to compile when a case is missing</h1>
       <div class="rcp-intro"><p>Add a new kind to a union and every <code>switch</code> over it should have to handle it. Ending the switch with <code>assertNever</code> makes that a compile error: if a kind is left unhandled, <code>shape</code> is no longer <code>never</code> in the default branch and the call doesn't type-check. At runtime it throws, which catches bad data that slipped past the types (a newer API, a hand-edited file).</p></div>
       <div class="rcp-uses"><p class="api-label">uses</p><ul class="api-chips"><li style="--c: var(--orange)"><a href="/docs/api/utils/#assertNever">assertNever</a></li></ul></div>
