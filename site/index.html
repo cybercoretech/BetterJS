@@ -6,7 +6,7 @@
     <title>BetterJS — the safe path is the default path</title>
     <meta
       name="description"
-      content="BetterJS: nine small, strict TypeScript packages for everyday JavaScript. Results instead of throws, runtime validation, bounded async. Zero runtime dependencies."
+      content="BetterJS: small, strict TypeScript packages for everyday JavaScript. Results instead of throws, runtime validation, bounded async, a fetch client that never throws. Zero runtime dependencies."
     />
     <meta name="theme-color" content="#0a0c10" />
     <meta name="color-scheme" content="dark" />
@@ -16,7 +16,7 @@
     <meta property="og:title" content="BetterJS — the safe path is the default path" />
     <meta
       property="og:description"
-      content="Nine strict TypeScript packages: Results instead of throws, validation, bounded async. 219 tests, 4.6 KB min + gzip, zero runtime dependencies."
+      content="Small, strict TypeScript packages: Results instead of throws, validation, bounded async and HTTP. Tested, typed, zero runtime dependencies."
     />
     <meta property="og:url" content="https://betterjs.pages.dev/" />
     <meta property="og:image" content="https://betterjs.pages.dev/assets/cards/social.png" />
@@ -56,7 +56,8 @@
           gap: 14px;
         }
       }
-      @media (max-width: 760px) {
+      /* The line map goes vertical before its five-station rows run out of room. */
+      @media (max-width: 900px) {
         .line {
           grid-template-columns: minmax(0, 1fr);
           gap: 14px;
@@ -93,6 +94,8 @@
         .st small {
           white-space: normal;
         }
+      }
+      @media (max-width: 760px) {
         .stats {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
@@ -239,8 +242,9 @@
     <main id="main">
       <section class="hero" id="top" aria-labelledby="hero-h">
         <p class="eyebrow">
-          <span class="dot" aria-hidden="true"></span>cybercore / betterjs · <b>0.2.0 on npm</b> · 9
-          packages
+          <span class="dot" aria-hidden="true"></span>cybercore / betterjs ·
+          <b><span data-stat="version">0.3.0</span> on npm</b> ·
+          <span data-stat="packages">10</span> packages
         </p>
         <h1 id="hero-h">The safe path is the <em>default</em> path.</h1>
         <p class="lede">
@@ -382,28 +386,28 @@ const message = match(doubled, {
         </div>
       </section>
 
-      <section class="stats" aria-label="BetterJS 0.2.0 in numbers">
-        <div><b data-stat="packages">9</b><span>packages</span></div>
-        <div><b data-stat="exports">118</b><span>public exports</span></div>
-        <div><b data-stat="tests">219</b><span>tests</span></div>
+      <section class="stats" aria-label="BetterJS in numbers">
+        <div><b data-stat="packages">10</b><span>packages</span></div>
+        <div><b data-stat="exports">135</b><span>public exports</span></div>
+        <div><b data-stat="tests">287</b><span>tests</span></div>
         <div>
-          <b><span data-stat="gzipKB">4.6</span><small>KB</small></b
-          ><span>min + gzip, all nine</span>
+          <b><span data-stat="gzipKB">7.1</span><small>KB</small></b
+          ><span>min + gzip, all of them</span>
         </div>
         <div><b>0</b><span>runtime dependencies</span></div>
       </section>
 
       <section class="section" id="map" aria-labelledby="map-h">
         <p class="kick">// 01 · the line map</p>
-        <h2 id="map-h">9 packages. 3 lines.</h2>
+        <h2 id="map-h"><span data-stat="packages">10</span> packages. 3 lines.</h2>
         <p class="sub">
           Each station is a package you can install on its own. Pick one to read its spec plate.
         </p>
         <div class="lines" id="lines"></div>
         <p class="note">
-          <b aria-hidden="true">⇄</b> Interchanges are real dependencies: validation, datetime and
-          async ride the Result line, immutable rides the Types line. Everything else stands alone,
-          and nothing depends on third-party code at runtime.
+          <b aria-hidden="true">⇄</b> Interchanges are real dependencies: validation, datetime,
+          async and http ride the Result line, immutable rides the Types line. Everything else
+          stands alone, and nothing depends on third-party code at runtime.
         </p>
       </section>
 
@@ -481,8 +485,14 @@ if (!result.ok) {
             ><span role="cell" class="s-done">departed</span>
           </div>
           <div class="board-row" role="row">
-            <span role="cell">02</span><span role="cell">Core ecosystem: all 9 packages on npm</span
-            ><span role="cell" class="s-now">boarding · 9/9</span>
+            <span role="cell">02</span
+            ><span role="cell"
+              >Core ecosystem: all <span data-stat="packages">10</span> packages on npm</span
+            ><span role="cell" class="s-now"
+              >boarding · <span data-stat="packages">10</span>/<span data-stat="packages"
+                >10</span
+              ></span
+            >
           </div>
           <div class="board-row" role="row">
             <span role="cell">03</span><span role="cell">Ecosystem expansion, from real usage</span

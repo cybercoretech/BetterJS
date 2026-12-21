@@ -48,12 +48,17 @@ describe("launch post", () => {
     expect(page).toContain("BetterJS is nine small TypeScript packages");
   });
 
+  it("explains the example with the http client, not safeRetry", () => {
+    expect(page).toContain("@betterjs-dev/http");
+    expect(page).not.toContain("safeRetry");
+  });
+
   it("links to the playground, guides, comparison and recipes", () => {
     for (const href of [
       "/play/",
       "/docs/migrate/try-catch/",
       "/docs/compare/",
-      "/docs/recipes/fetch-retry/",
+      "/docs/recipes/call-api/",
     ])
       expect(page).toContain(`href="${href}"`);
   });

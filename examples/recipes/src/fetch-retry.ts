@@ -7,6 +7,9 @@
  * its own deadline, aborting a request that hangs. The caller gets a
  * `Result`, so a failure is a value it has to handle, not an exception it
  * might forget.
+ *
+ * This is how it works underneath, built from `@betterjs-dev/async`. For real
+ * code, the previous recipe's `@betterjs-dev/http` does all of it in one call.
  */
 import { safeRetry, withTimeout } from "@betterjs-dev/async";
 import type { Result } from "@betterjs-dev/result";

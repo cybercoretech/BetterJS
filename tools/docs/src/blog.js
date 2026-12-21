@@ -110,11 +110,11 @@ export function renderPost(files, { packages, tests, gzAll, gzResult }) {
         ${TRACKS}
 
         <h2 id="one-type">One type, ${n} packages</h2>
-        ${p("The idea isn't new: Rust and Swift build it in, and libraries like neverthrow bring it to TypeScript. What BetterJS adds is consistency. Validation, retries, timeouts and date parsing all return the same `Result`, so a whole job can stay on one track.")}
+        ${p("The idea isn't new: Rust and Swift build it in, and libraries like neverthrow bring it to TypeScript. What BetterJS adds is consistency. Validation, retries, timeouts, date parsing and HTTP calls all return the same `Result`, so a whole job can stay on one track.")}
         ${p("Here is a real one: fetch a user with retries and a deadline per attempt, validate the JSON, and shape it for the UI.")}
         ${loadUser}
-        ${p("There is no try/catch. The `throw` inside the attempt is fine: `safeRetry` catches it, retries if it should, and after the last attempt hands back an err. Nothing escapes `loadUser`. The caller gets `Result<Profile, string>` and has to look at both cases before it can use the profile.")}
-        ${p("The full version of the fetch, which also aborts a request that hangs, is the [fetch with retries recipe](/docs/recipes/fetch-retry/).")}
+        ${p("There is no try/catch. `@betterjs-dev/http` aborts an attempt that runs past its deadline, retries what is safe to retry, and hands back an err with the kind of failure (`network`, `timeout`, `status`, `validation`…) instead of throwing. Nothing escapes `loadUser`. The caller gets `Result<Profile, string>` and has to look at both cases before it can use the profile.")}
+        ${p("The [call an API recipe](/docs/recipes/call-api/) turns each kind of failure into a message for the user, and the [fetch with retries recipe](/docs/recipes/fetch-retry/) shows how the same thing is built by hand.")}
 
         <h2 id="not">What it isn't</h2>
         <ul>

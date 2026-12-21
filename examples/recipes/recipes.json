@@ -3,6 +3,7 @@
   "order": [
     "config-file",
     "api-payload",
+    "call-api",
     "fetch-retry",
     "batch-limit",
     "standard-schema",

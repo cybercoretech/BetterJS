@@ -17,7 +17,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Application, LogLevel } from "typedoc";
-import { GZ_ALL, PACKAGES } from "../../../site/js/packages.js";
+import { GZ_ALL, PACKAGES, STATS } from "../../../site/js/packages.js";
 import { API_BASE, buildModel } from "./model.js";
 import { checkLinks, renderIndexPage, renderPackagePage } from "./pages.js";
 import { RECIPES_BASE, parseRecipe, renderRecipePage, renderRecipesIndex } from "./recipes.js";
@@ -27,6 +27,7 @@ import { GUIDES, MIGRATE_BASE, renderGuidePage, renderMigrateIndex } from "./mig
 import { measureSizes } from "./sizes.js";
 import { POST_PATH, renderPost } from "./blog.js";
 import { renderVersions } from "./versions.js";
+import { landingProblems } from "./landing.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const SITE = path.join(ROOT, "site");
@@ -62,7 +63,7 @@ function versions() {
 
 /** Problems where the landing page data disagrees with the code. */
 function siteDataProblems(model, sizes) {
-  const problems = [];
+  const problems = landingProblems(fs.readFileSync(path.join(SITE, "index.html"), "utf8"), STATS);
   if (GZ_ALL !== sizes.all)
     problems.push(`site/js/packages.js: GZ_ALL is ${GZ_ALL}, the build measures ${sizes.all}`);
   for (const pkg of model.packages) {
