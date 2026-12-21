@@ -6,7 +6,7 @@ export const VERSIONS = {
   collections: "0.1.1",
   core: "0.1.1",
   datetime: "0.1.2",
-  handler: "0.3.0",
+  handler: "0.3.1",
   http: "0.3.1",
   immutable: "0.1.1",
   result: "0.2.0",
