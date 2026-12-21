@@ -190,7 +190,7 @@ if (!page.ok && page.error instanceof TimeoutError) console.log("too slow");`,
   },
   {
     id: "http",
-    version: "0.2.0",
+    version: "0.3.0",
     part: "BJS-HTP-010",
     line: "result",
     exports: 17,
