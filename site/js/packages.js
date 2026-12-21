@@ -215,6 +215,31 @@ if (!user.ok) {
   else console.error(formatError(user.error));
 }`,
   },
+  {
+    id: "handler",
+    version: VERSIONS.handler,
+    part: "BJS-HDL-011",
+    line: "result",
+    exports: 11,
+    tests: 31,
+    gz: 1308,
+    deps: ["result"],
+    what: "request · schema · response",
+    blurb:
+      "Write a route handler without try/catch: params, query and body checked by your schemas, a Result turned into a Response, and RFC 9457 problem details for every error.",
+    example: `import { handle, reply } from "@betterjs-dev/handler";
+
+export const POST = handle(
+  {
+    body: NewTodo,
+    errors: (error: "list-full") => ({ status: 409, title: "The list is full" }),
+  },
+  async ({ body }) => {
+    if (await isFull()) return err("list-full");
+    return ok(reply(201, await save(body)));
+  },
+);`,
+  },
 ];
 
 // Lines of the map. Interchanges are real workspace dependencies.
@@ -223,7 +248,7 @@ export const LINES = [
     id: "result",
     name: "Result line",
     color: "acid",
-    stops: ["result", "validation", "datetime", "async", "http"],
+    stops: ["result", "validation", "datetime", "async", "http", "handler"],
   },
   { id: "types", name: "Types line", color: "cyan", stops: ["types", "immutable"] },
   {
@@ -235,7 +260,7 @@ export const LINES = [
 ];
 
 // Every package in one minified + gzipped bundle (shared deps counted once).
-export const GZ_ALL = 7286;
+export const GZ_ALL = 8249;
 
 export const STATS = {
   packages: PACKAGES.length,
@@ -257,6 +282,7 @@ export const GLYPH = {
   immutable: `<path d="M12 2.8l8 4.6v9.2L12 21.2l-8-4.6V7.4z"/><path d="M12 2.8V12m0 0 8-4.6M12 12l-8-4.6M12 12v9.2"/>`,
   utils: `<circle cx="12" cy="12" r="8.8"/><path d="M7.8 10h8.4M7.8 14h8.4"/>`,
   http: `<path d="M2.5 12h19M12 2.5c3 3 4 6 4 9.5s-1 6.5-4 9.5c-3-3-4-6-4-9.5s1-6.5 4-9.5z"/><circle cx="12" cy="12" r="9.5"/>`,
+  handler: `<rect x="7.5" y="5.5" width="9" height="13"/><path d="M1.5 12h6M16.5 12h6M19.5 9l3 3-3 3"/>`,
   core: `<circle cx="12" cy="12" r="2.4" class="f"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-30 12 12)"/>`,
 };
 

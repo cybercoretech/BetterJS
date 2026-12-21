@@ -4,14 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>The safe path is the default path · BetterJS</title>
-    <meta name="description" content="BetterJS is ten small TypeScript packages built around one idea: a function that can fail should say so in its type. This is why, and what it looks like in real code." />
+    <meta name="description" content="BetterJS is eleven small TypeScript packages built around one idea: a function that can fail should say so in its type. This is why, and what it looks like in real code." />
     <meta name="theme-color" content="#0a0c10" />
     <meta name="color-scheme" content="dark" />
     <link rel="canonical" href="https://betterjs.pages.dev/blog/safe-path/" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="BetterJS" />
     <meta property="og:title" content="The safe path is the default path · BetterJS" />
-    <meta property="og:description" content="BetterJS is ten small TypeScript packages built around one idea: a function that can fail should say so in its type. This is why, and what it looks like in real code." />
+    <meta property="og:description" content="BetterJS is eleven small TypeScript packages built around one idea: a function that can fail should say so in its type. This is why, and what it looks like in real code." />
     <meta property="og:url" content="https://betterjs.pages.dev/blog/safe-path/" />
     <meta property="og:image" content="https://betterjs.pages.dev/assets/cards/social.png" />
     <meta property="og:image:width" content="1200" />
@@ -106,7 +106,7 @@
       <article aria-labelledby="post-h">
         <p class="kick">// blog · <time datetime="2026-12-19">19 December 2026</time></p>
         <h1 class="api-h" id="post-h">The safe path is the default path.</h1>
-        <p class="sub">BetterJS is ten small TypeScript packages built around one idea: a function that can fail should say so in its type. This is why, and what it looks like in real code.</p>
+        <p class="sub">BetterJS is eleven small TypeScript packages built around one idea: a function that can fail should say so in its type. This is why, and what it looks like in real code.</p>
 
         <h2 id="problem">The problem: <code>throw</code> is invisible</h2>
         <p>Here is a function that reads a port number:</p>
@@ -151,7 +151,7 @@
         <figcaption>Each step runs on the ok track. The first failure switches to the err track, and nothing after it runs until you handle it.</figcaption>
       </figure>
 
-        <h2 id="one-type">One type, ten packages</h2>
+        <h2 id="one-type">One type, eleven packages</h2>
         <p>The idea isn't new: Rust and Swift build it in, and libraries like neverthrow bring it to TypeScript. What BetterJS adds is consistency. Validation, retries, timeouts, date parsing and HTTP calls all return the same <code>Result</code>, so a whole job can stay on one track.</p>
         <p>Here is a real one: fetch a user with retries and a deadline per attempt, validate the JSON, and shape it for the UI.</p>
         <figure class="code-card cmp-code"><figcaption><span>safe-path.ts</span><span class="cmp-note">tested with a fake fetch · <a href="https://github.com/cybercoretech/BetterJS/blob/main/examples/recipes/src/blog/safe-path.ts" target="_blank" rel="noopener">source ↗<span class="sr"> (opens in a new tab)</span></a></span></figcaption><pre><code><span class="tk-k">import</span> { createClient, formatError, <span class="tk-k">type</span> <span class="tk-t">Fetch</span> } <span class="tk-k">from</span> <span class="tk-s">&quot;@betterjs-dev/http&quot;</span>;
@@ -198,15 +198,15 @@
 
         <h2 id="not">What it isn't</h2>
         <ul>
-          <li>Not a framework. Ten separate packages; install one. <code>@betterjs-dev/result</code> is 367 bytes minified and gzipped, all ten together are 7.1 KB, and none of them has a runtime dependency.</li>
+          <li>Not a framework. Eleven separate packages; install one. <code>@betterjs-dev/result</code> is 367 bytes minified and gzipped, all eleven together are 8.1 KB, and none of them has a runtime dependency.</li>
           <li>Not the deepest library in any one area. zod has more built-in checks, neverthrow more Result helpers, date-fns locales and time zones. The <a href="/docs/compare/">comparison page</a> says when to pick them instead.</li>
           <li>Not 1.0 yet. It's 0.x: the API can still change, and every change is in the changelogs.</li>
         </ul>
 
         <h2 id="numbers">The numbers</h2>
         <ul>
-          <li>10 packages, 287 tests, and type tests that fail CI when a type stops doing what it promises.</li>
-          <li>7.1 KB minified and gzipped for all ten; zero runtime dependencies.</li>
+          <li>11 packages, 318 tests, and type tests that fail CI when a type stops doing what it promises.</li>
+          <li>8.1 KB minified and gzipped for all eleven; zero runtime dependencies.</li>
           <li>Published to npm with provenance; MIT licence.</li>
         </ul>
 

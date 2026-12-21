@@ -1,0 +1,47 @@
+{
+  "name": "@betterjs-dev/handler",
+  "version": "0.2.0",
+  "description": "Turn a web-standard Request into checked, typed input and a Result into a Response, with RFC 9457 problem details for every error.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cybercoretech/BetterJS.git",
+    "directory": "packages/handler"
+  },
+  "homepage": "https://github.com/cybercoretech/BetterJS/tree/main/packages/handler#readme",
+  "bugs": {
+    "url": "https://github.com/cybercoretech/BetterJS/issues"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "@betterjs-dev/result": "workspace:*"
+  },
+  "devDependencies": {
+    "@betterjs-dev/validation": "workspace:*",
+    "@types/node": "^26.6.12",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  }
+}

@@ -56,8 +56,9 @@
           gap: 14px;
         }
       }
-      /* The line map goes vertical before its five-station rows run out of room. */
-      @media (max-width: 900px) {
+      /* The line map goes vertical before its six-station rows run out of room
+         (they need about 1030px). Re-measure when a line gains a station. */
+      @media (max-width: 1080px) {
         .line {
           grid-template-columns: minmax(0, 1fr);
           gap: 14px;
@@ -244,7 +245,7 @@
         <p class="eyebrow">
           <span class="dot" aria-hidden="true"></span>cybercore / betterjs ·
           <b><span data-stat="version">0.3.1</span> on npm</b> ·
-          <span data-stat="packages">10</span> packages
+          <span data-stat="packages">11</span> packages
         </p>
         <h1 id="hero-h">The safe path is the <em>default</em> path.</h1>
         <p class="lede">
@@ -387,11 +388,11 @@ const message = match(doubled, {
       </section>
 
       <section class="stats" aria-label="BetterJS in numbers">
-        <div><b data-stat="packages">10</b><span>packages</span></div>
-        <div><b data-stat="exports">135</b><span>public exports</span></div>
-        <div><b data-stat="tests">287</b><span>tests</span></div>
+        <div><b data-stat="packages">11</b><span>packages</span></div>
+        <div><b data-stat="exports">146</b><span>public exports</span></div>
+        <div><b data-stat="tests">318</b><span>tests</span></div>
         <div>
-          <b><span data-stat="gzipKB">7.1</span><small>KB</small></b
+          <b><span data-stat="gzipKB">8.1</span><small>KB</small></b
           ><span>min + gzip, all of them</span>
         </div>
         <div><b>0</b><span>runtime dependencies</span></div>
@@ -399,15 +400,15 @@ const message = match(doubled, {
 
       <section class="section" id="map" aria-labelledby="map-h">
         <p class="kick">// 01 · the line map</p>
-        <h2 id="map-h"><span data-stat="packages">10</span> packages. 3 lines.</h2>
+        <h2 id="map-h"><span data-stat="packages">11</span> packages. 3 lines.</h2>
         <p class="sub">
           Each station is a package you can install on its own. Pick one to read its spec plate.
         </p>
         <div class="lines" id="lines"></div>
         <p class="note">
           <b aria-hidden="true">⇄</b> Interchanges are real dependencies: validation, datetime,
-          async and http ride the Result line, immutable rides the Types line. Everything else
-          stands alone, and nothing depends on third-party code at runtime.
+          async, http and handler ride the Result line, immutable rides the Types line. Everything
+          else stands alone, and nothing depends on third-party code at runtime.
         </p>
       </section>
 
@@ -487,10 +488,10 @@ if (!result.ok) {
           <div class="board-row" role="row">
             <span role="cell">02</span
             ><span role="cell"
-              >Core ecosystem: all <span data-stat="packages">10</span> packages on npm</span
+              >Core ecosystem: all <span data-stat="packages">11</span> packages on npm</span
             ><span role="cell" class="s-now"
-              >boarding · <span data-stat="packages">10</span>/<span data-stat="packages"
-                >10</span
+              >boarding · <span data-stat="packages">11</span>/<span data-stat="packages"
+                >11</span
               ></span
             >
           </div>
