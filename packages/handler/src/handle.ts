@@ -45,7 +45,11 @@ export interface HandleSpec {
    * error. Unmapped errors are a 500.
    */
   errors?: (error: never) => ErrorInfo;
-  /** Largest body to read, in bytes. Default 1 MB (1,048,576). */
+  /**
+   * Largest body to read, in bytes. Default 1 MB (1,048,576). `Infinity`
+   * turns the limit off. Anything else that is not a number >= 0 (such as
+   * NaN) makes every request a 500, reported to `onError`.
+   */
   maxBytes?: number;
   /** Called with anything thrown and any error without a mapping, for your logger. */
   onError?: (error: unknown, request: Request) => void;
@@ -161,6 +165,13 @@ export function handle<const S extends HandleSpec, T>(
     const internal = () => problem(500, "Internal server error");
 
     try {
+      // NaN would turn the limit off without a word (Number(process.env.X)
+      // when X is unset), so a bad value is a setup error on every request.
+      if (!(maxBytes >= 0)) {
+        throw new RangeError(
+          `maxBytes must be a number >= 0 (Infinity for no limit), got ${maxBytes}`,
+        );
+      }
       const issues: Issue[] = [];
       const check = async (where: Issue["in"], schema: Schema, value: unknown) => {
         if (!schema) return undefined;
