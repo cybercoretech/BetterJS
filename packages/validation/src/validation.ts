@@ -183,7 +183,7 @@ function create<T>(check: Check<T>): Validator<T> {
 export function string(): Validator<string> {
   return create<string>((value, path, issues) => {
     if (typeof value === "string") return value;
-    issues.push({ path, message: `expected string, got ${typeName(value)}` });
+    issues.push({ path, message: `expected string, got ${describe(value)}` });
     return FAILED;
   });
 }
@@ -205,7 +205,7 @@ export function number(): Validator<number> {
 export function boolean(): Validator<boolean> {
   return create<boolean>((value, path, issues) => {
     if (typeof value === "boolean") return value;
-    issues.push({ path, message: `expected boolean, got ${typeName(value)}` });
+    issues.push({ path, message: `expected boolean, got ${describe(value)}` });
     return FAILED;
   });
 }
