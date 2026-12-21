@@ -23,7 +23,7 @@
     "docs:build": "pnpm --filter @betterjs-dev/docs-tools api",
     "docs:api": "pnpm --filter @betterjs-dev/docs-tools api",
     "changeset": "changeset",
-    "version-packages": "changeset version",
+    "version-packages": "changeset version && pnpm docs:build",
     "release": "turbo run build && changeset publish"
   },
   "devDependencies": {
