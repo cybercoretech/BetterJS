@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or idea
+    url: https://github.com/cybercoretech/BetterJS/discussions
+    about: Ask how to do something, or suggest a feature, in Discussions.
+  - name: Documentation
+    url: https://betterjs.pages.dev/docs/
+    about: API reference, recipes and guides.

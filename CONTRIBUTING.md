@@ -90,8 +90,10 @@ and the GitHub Actions workflows in `.github/workflows/`.
 
 Things to know:
 
-- **Unified releases.** Packages version together as one ecosystem. Treat a
-  breaking change as affecting the whole family.
+- **Each package has its own version.** A changeset names the packages it
+  bumps; packages that depend on them get a patch. Mark a breaking change as a
+  minor while the package is 0.x, and follow [STABILITY.md](STABILITY.md):
+  say in the changeset what stops working and what to change.
 - **One-time setup.** Publishing needs an `NPM_TOKEN` repository secret
   (Settings → Secrets and variables → Actions). Without it, the publish step
   fails and nothing reaches npm.
@@ -100,10 +102,16 @@ Things to know:
 - **Local preview.** `pnpm version-packages` and `pnpm release` also work
   locally, but treat them as read-only unless you intend to publish.
 
-## Reporting bugs
+## Questions, ideas and bugs
 
-Open an issue with a minimal reproduction, expected vs. actual behavior, and
-your environment (Node and pnpm versions).
+- **Questions and ideas** go to
+  [Discussions](https://github.com/cybercoretech/BetterJS/discussions).
+- **Bugs** go to [Issues](https://github.com/cybercoretech/BetterJS/issues/new/choose):
+  a minimal reproduction, what you expected and what happened, and your Node
+  version.
+- **Looking for a first change?** Issues labelled
+  [good first issue](https://github.com/cybercoretech/BetterJS/labels/good%20first%20issue)
+  are small, have a clear done state, and say which files to touch.
 
 ## Standards
 
