@@ -49,14 +49,16 @@ right to build bigger things later.
 | `@betterjs-dev/utils`       | [![npm](https://img.shields.io/npm/v/@betterjs-dev/utils?label=npm)](https://www.npmjs.com/package/@betterjs-dev/utils)             | [![size](https://img.shields.io/bundlejs/size/@betterjs-dev/utils?label=gzip)](https://bundlejs.com/?q=@betterjs-dev/utils)             | ✅ Available | General-purpose helpers: assertions, guards, equality                         |
 | `@betterjs-dev/core`        | [![npm](https://img.shields.io/npm/v/@betterjs-dev/core?label=npm)](https://www.npmjs.com/package/@betterjs-dev/core)               | [![size](https://img.shields.io/bundlejs/size/@betterjs-dev/core?label=gzip)](https://bundlejs.com/?q=@betterjs-dev/core)               | ✅ Available | Shared primitives: error base, typed emitter                                  |
 
-> 🧭 The package list is a direction, not a promise. Packages ship when they are
-> genuinely useful and meet the project's quality bar.
+> 🧭 Each package installs on its own and has its own version. What a version
+> number promises is in [STABILITY.md](./STABILITY.md).
 
 ---
 
 ## 🚀 Quick start
 
-Install a package with your favorite package manager:
+Every package is ESM-only and needs Node 20 or newer (or a browser, Deno, Bun
+or Workers for the web-standard ones). Install one with your favourite package
+manager:
 
 ```sh
 pnpm add @betterjs-dev/result
@@ -80,7 +82,8 @@ const message = match(parsed, {
 });
 ```
 
-See each package's README for the full API.
+The [docs site](https://betterjs.pages.dev) has the API reference, recipes,
+guides and a playground; each package's README has its full API too.
 
 ---
 
@@ -101,16 +104,36 @@ pnpm test
 # Type-check everything, type tests included
 pnpm typecheck
 
-# Lint
+# Lint, and check formatting
 pnpm lint
+pnpm format:check
+
+# Regenerate the docs site's generated pages (API reference, recipes,
+# playground, landing numbers); CI fails if they are out of date
+pnpm docs:build
+pnpm --filter @betterjs-dev/docs-tools api:check
+
+# Pack each built package and check a consumer can install, import and
+# type-check it
+pnpm verify:artifacts
 ```
+
+CI runs all seven checks (build, lint, typecheck, test, format, docs, artifacts)
+on Node 20, 22 and 24.
 
 ### 🗂️ Repository layout
 
 ```text
 BetterJS/
-├── packages/          # One directory per published package
-│   └── result/        # @betterjs-dev/result
+├── packages/          # One directory per published package (@betterjs-dev/<name>)
+├── examples/recipes/  # Tested recipes and playground starters shown on the site
+├── site/              # betterjs.pages.dev (static); site/docs, play, blog are generated
+├── tools/docs/        # Generates the site's pages and checks them against the code
+├── scripts/           # Repository checks (verify-artifacts)
+├── .changeset/        # Pending release notes (Changesets)
+├── .github/           # CI, release workflow, issue forms
+├── STABILITY.md       # What a version number promises
+├── CONTRIBUTING.md · STANDARDS.md · ARCHITECTURE.md · ROADMAP.md
 ├── BetterJS-Project-Plan.md
 ├── package.json       # Workspace root scripts
 ├── pnpm-workspace.yaml
@@ -135,14 +158,16 @@ tests. `pnpm typecheck` compiles all of them (through each package's
 
 ## 🗺️ Roadmap
 
-1. 🏗️ **Foundation** — monorepo, standards, CI, docs.
-2. 🌱 **Core ecosystem** — the highest-value packages, released together.
-3. 🌿 **Ecosystem expansion** — grow based on real developer needs.
+1. 🏗️ **Foundation** ✅ — monorepo, standards, CI, docs.
+2. 🌱 **Core ecosystem** ✅ — the nine core packages, from `result` to `core`.
+3. 🌿 **Ecosystem expansion** 🚧 — grow based on real developer needs (`http`
+   and `handler` so far).
 4. 🔧 **Developer toolchain** — tooling that understands the ecosystem.
 5. 🧪 **Compiler exploration** — isolated experiments informed by real usage.
 6. 🧠 **Language exploration** — only where there is a clear rationale.
 
-See [BetterJS-Project-Plan.md](./BetterJS-Project-Plan.md) for the full plan.
+Details in [ROADMAP.md](./ROADMAP.md); the full plan is in
+[BetterJS-Project-Plan.md](./BetterJS-Project-Plan.md).
 
 ---
 
@@ -156,10 +181,11 @@ are a gentle way in. What a version number promises is in [STABILITY.md](./STABI
 - 📖 Read the project plan and standards before changing architecture.
 - 🧪 Add tests for new behavior and regression tests for fixes.
 - 📝 Update documentation in the same change as the behavior.
-- 🚦 Make sure `pnpm build`, `pnpm test`, and `pnpm typecheck` pass.
+- 🚦 Make sure the checks listed under Development pass; CI runs all
+  of them.
 
 ---
 
 ## 📄 License
 
-MIT
+[MIT](./LICENSE)
