@@ -221,8 +221,8 @@ if (!user.ok) {
     part: "BJS-HDL-011",
     line: "result",
     exports: 11,
-    tests: 31,
-    gz: 1308,
+    tests: 37,
+    gz: 1352,
     deps: ["result"],
     what: "request · schema · response",
     blurb:
@@ -260,7 +260,7 @@ export const LINES = [
 ];
 
 // Every package in one minified + gzipped bundle (shared deps counted once).
-export const GZ_ALL = 8249;
+export const GZ_ALL = 8280;
 
 export const STATS = {
   packages: PACKAGES.length,

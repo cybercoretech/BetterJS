@@ -107,14 +107,14 @@ Every error response is `application/problem+json`:
 
 ## Options
 
-| Option     | Default | Meaning                                                                              |
-| ---------- | ------- | ------------------------------------------------------------------------------------ |
-| `params`   | none    | Schema for the route params                                                          |
-| `query`    | none    | Schema for the query string, as an object of strings (a repeated key gives an array) |
-| `body`     | none    | Schema for the JSON body. Without it the body is not read                            |
-| `errors`   | none    | Maps each error you return to `{ status, title, detail? }`                           |
-| `maxBytes` | 1 MB    | Largest body read, checked from content-length and while streaming                   |
-| `onError`  | none    | `(error, request) => void`: gets throws and unmapped errors, for your logger         |
+| Option     | Default | Meaning                                                                                                                                           |
+| ---------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `params`   | none    | Schema for the route params                                                                                                                       |
+| `query`    | none    | Schema for the query string, as an object of strings (a repeated key gives an array)                                                              |
+| `body`     | none    | Schema for the JSON body. Without it the body is not read                                                                                         |
+| `errors`   | none    | Maps each error you return to `{ status, title, detail? }`                                                                                        |
+| `maxBytes` | 1 MB    | Largest body read, checked from content-length and while streaming. `Infinity` turns it off; `NaN` or a negative number makes every request a 500 |
+| `onError`  | none    | `(error, request) => void`: gets throws and unmapped errors, for your logger                                                                      |
 
 ## Safety
 

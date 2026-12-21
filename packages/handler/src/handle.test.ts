@@ -147,6 +147,37 @@ describe("input", () => {
   });
 });
 
+describe("the body limit", () => {
+  const big = () => json({ title: "x".repeat(2 * 1024 * 1024) });
+
+  it("refuses a body over the default 1 MB", async () => {
+    expect((await handle({ body: Todo }, () => ok(undefined))(big())).status).toBe(413);
+  });
+
+  it.each([Number.NaN, -1, Number(undefined)])(
+    "answers 500 and reports a maxBytes of %s instead of reading the body",
+    async (maxBytes) => {
+      const onError = vi.fn();
+      const request = big();
+      const res = await handle({ body: Todo, maxBytes, onError }, () => ok(undefined))(request);
+      expect(res.status).toBe(500);
+      expect(request.bodyUsed).toBe(false);
+      expect(onError).toHaveBeenCalledWith(expect.any(RangeError), request);
+      expect(String(onError.mock.calls[0]?.[0])).toContain("maxBytes");
+    },
+  );
+
+  it("treats a bad maxBytes as a setup error even for routes without a body", async () => {
+    const res = await handle({ maxBytes: Number.NaN }, () => ok(1))(new Request(URL_));
+    expect(res.status).toBe(500);
+  });
+
+  it("lets Infinity turn the limit off on purpose", async () => {
+    const res = await handle({ body: Todo, maxBytes: Infinity }, () => ok(undefined))(big());
+    expect(res.status).toBe(204);
+  });
+});
+
 describe("bad requests", () => {
   const run = handle({ body: Todo, maxBytes: 64 }, () => ok(undefined));
 
