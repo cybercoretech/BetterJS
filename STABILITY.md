@@ -36,7 +36,7 @@ working or stop compiling. That includes:
 
 These are **not** breaking, and can come in any release:
 
-- The wording of human-readable messages (`expected string, got number`).
+- The wording of human-readable messages (`expected string, got 7`).
   Match on `kind`, `path` and status codes, not on message text.
 - Exports marked `@internal`, and anything not exported from a package's
   entry point.
