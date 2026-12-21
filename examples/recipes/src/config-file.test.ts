@@ -23,7 +23,7 @@ describe("loadConfig", () => {
   it("lists every wrong field, not only the first", () => {
     expect(loadConfig('{ "host": 42, "port": 70000 }')).toEqual({
       ok: false,
-      error: "config is invalid: host: expected string, got number; port: must be 1–65535",
+      error: "config is invalid: host: expected string, got 42; port: must be 1–65535",
     });
   });
 });
