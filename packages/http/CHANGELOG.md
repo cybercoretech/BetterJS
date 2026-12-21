@@ -1,5 +1,12 @@
 # @betterjs-dev/http
 
+## 0.3.1
+
+### Patch Changes
+
+- Updated dependencies [04914da]
+  - @betterjs-dev/result@0.2.0
+
 ## 0.3.0
 
 ### Minor Changes

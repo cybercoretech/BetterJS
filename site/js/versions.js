@@ -2,17 +2,17 @@
 // `pnpm docs:build` rewrites it, and releases run that after bumping versions.
 
 export const VERSIONS = {
-  async: "0.2.0",
+  async: "0.2.1",
   collections: "0.1.1",
   core: "0.1.1",
-  datetime: "0.1.1",
-  http: "0.3.0",
+  datetime: "0.1.2",
+  http: "0.3.1",
   immutable: "0.1.1",
-  result: "0.1.1",
+  result: "0.2.0",
   types: "0.1.1",
   utils: "0.1.1",
-  validation: "0.2.0",
+  validation: "0.2.1",
 };
 
 // Newest release across the packages, for the social card.
-export const VERSION = "0.3.0";
+export const VERSION = "0.3.1";
