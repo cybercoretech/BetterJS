@@ -26,8 +26,31 @@ declare const parsed: Result<number, string>;
 describe("Result types", () => {
   it("ok and err build the two sides", () => {
     expectTypeOf(ok(1)).toEqualTypeOf<Ok<number>>();
-    expectTypeOf(err("bad")).toEqualTypeOf<Err<string>>();
+    expectTypeOf(err(new Error("bad"))).toEqualTypeOf<Err<Error>>();
     expectTypeOf(ok(1)).toMatchTypeOf<Result<number, never>>();
+  });
+
+  it("err keeps a literal error, so error codes can be checked", () => {
+    expectTypeOf(err("not-found")).toEqualTypeOf<Err<"not-found">>();
+    expectTypeOf(err(404)).toEqualTypeOf<Err<404>>();
+    const find = (id: number) => (id > 0 ? ok(id) : err("not-found"));
+    expectTypeOf(find).returns.toEqualTypeOf<Ok<number> | Err<"not-found">>();
+    // still assignable where a wider error is expected
+    const wide: Result<number, string> = find(1);
+    void wide;
+  });
+
+  it("err still takes unknown and generic errors", () => {
+    const fromCatch = (e: unknown) => err(e);
+    expectTypeOf(fromCatch).returns.toEqualTypeOf<Err<unknown>>();
+    const pass = <F>(e: F) => err(e);
+    expectTypeOf(pass("x")).toEqualTypeOf<Err<string>>();
+  });
+
+  it("err does not make object errors read-only", () => {
+    expectTypeOf(err({ code: "x", list: [1] })).toEqualTypeOf<
+      Err<{ code: string; list: number[] }>
+    >();
   });
 
   it("the error type defaults to Error", () => {

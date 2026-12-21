@@ -42,12 +42,19 @@ export function ok<T>(value: T): Ok<T> {
 }
 
 /**
- * Builds a failed {@link Result}.
+ * Builds a failed {@link Result}. A string or number error keeps its literal
+ * type (`err("not-found")` is `Err<"not-found">`), so a union of error codes
+ * can be checked.
  *
  * @example
  * err(new Error("nope")); // { ok: false, error: Error("nope") }
+ * err("not-found"); // Err<"not-found">
  */
-export function err<E>(error: E): Err<E> {
+// `{} | null | undefined` accepts every value, `unknown` included. Because
+// it names primitives (null, undefined), TypeScript keeps literal types for E
+// instead of widening them.
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+export function err<E extends {} | null | undefined>(error: E): Err<E> {
   return { ok: false, error };
 }
 
