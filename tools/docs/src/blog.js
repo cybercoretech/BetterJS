@@ -10,7 +10,7 @@ export const POST_PATH = "/blog/safe-path/";
 
 export const POST = {
   title: "The safe path is the default path",
-  date: "2026-12-19",
+  date: "2026-12-21",
 };
 
 const WORDS = [
