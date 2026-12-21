@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { landingProblems } from "./landing.js";
+import { fillLanding, landingProblems } from "./landing.js";
 
 const stats = { packages: 10, tests: 287, gzipKB: "7.1", version: "0.3.0" };
 
@@ -22,5 +22,25 @@ describe("landingProblems", () => {
     expect(landingProblems(`<b data-stat="stars">5</b>`, stats)).toEqual([
       'site/index.html: data-stat="stars" is not in STATS',
     ]);
+  });
+});
+
+describe("fillLanding", () => {
+  it("writes each data-stat value from the data and changes nothing else", () => {
+    const html = `<b class="n" data-stat="packages">9</b> packages · <span data-stat="version">0.2.0</span> on npm
+      <h2><span data-stat="packages">9</span> packages.</h2>`;
+    expect(fillLanding(html, stats))
+      .toBe(`<b class="n" data-stat="packages">10</b> packages · <span data-stat="version">0.3.0</span> on npm
+      <h2><span data-stat="packages">10</span> packages.</h2>`);
+  });
+
+  it("leaves a data-stat the data doesn't have alone, for the check to report", () => {
+    expect(fillLanding(`<b data-stat="stars">5</b>`, stats)).toBe(`<b data-stat="stars">5</b>`);
+  });
+
+  it("leaves a page that already matches unchanged", () => {
+    const html = `<b data-stat="tests">287</b>`;
+    expect(fillLanding(html, stats)).toBe(html);
+    expect(landingProblems(fillLanding(`<b data-stat="tests">1</b>`, stats), stats)).toEqual([]);
   });
 });
