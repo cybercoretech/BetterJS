@@ -26,8 +26,8 @@ import { PLAY_PATH, buildPlayAssets, renderPlayPage } from "./play.js";
 import { GUIDES, MIGRATE_BASE, renderGuidePage, renderMigrateIndex } from "./migrate.js";
 import { measureSizes } from "./sizes.js";
 import { POST_PATH, renderPost } from "./blog.js";
-import { renderVersions } from "./versions.js";
-import { landingProblems } from "./landing.js";
+import { newest, renderVersions } from "./versions.js";
+import { fillLanding, landingProblems } from "./landing.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const SITE = path.join(ROOT, "site");
@@ -61,9 +61,19 @@ function versions() {
   return out;
 }
 
-/** Problems where the landing page data disagrees with the code. */
-function siteDataProblems(model, sizes) {
-  const problems = landingProblems(fs.readFileSync(path.join(SITE, "index.html"), "utf8"), STATS);
+/** The landing page as it is on disk. */
+const landingOnDisk = () => fs.readFileSync(path.join(SITE, "index.html"), "utf8");
+
+/** STATS with the version taken from each package.json now, not from the
+ * versions.js on disk, which a release regenerates in the same run. */
+const freshStats = (versions) => ({ ...STATS, version: newest(Object.values(versions)) });
+
+/** Problems where the landing page data disagrees with the code. With
+ * --check the page on disk is checked; otherwise the one about to be written,
+ * so only a data-stat the data doesn't have is reported. */
+function siteDataProblems(model, sizes, landing) {
+  const versions = Object.fromEntries(model.packages.map((p) => [p.id, p.version]));
+  const problems = landingProblems(landing, freshStats(versions));
   if (GZ_ALL !== sizes.all)
     problems.push(`site/js/packages.js: GZ_ALL is ${GZ_ALL}, the build measures ${sizes.all}`);
   for (const pkg of model.packages) {
@@ -205,6 +215,7 @@ async function outputs(model, recipes, starters) {
   files.set(`${PLAY_PATH.slice(1)}index.html`, renderPlayPage(starters, versions));
   for (const [file, text] of await buildPlayAssets(ROOT, ids, versions)) files.set(file, text);
   files.set("js/versions.js", renderVersions(versions));
+  files.set("index.html", fillLanding(landingOnDisk(), freshStats(versions)));
   return files;
 }
 
@@ -225,7 +236,7 @@ const { starters, problems: starterProblems } = readStarters();
 const files = await outputs(model, recipes, starters);
 const htmlPages = new Map(
   [...files]
-    .filter(([f]) => f.endsWith(".html"))
+    .filter(([f]) => f.endsWith(".html") && f !== "index.html")
     .map(([f, html]) => [`/${f.slice(0, -"index.html".length)}`, html]),
 );
 const problems = [
@@ -238,6 +249,7 @@ const problems = [
       ROOT,
       model.packages.map((p) => p.id),
     ),
+    check ? landingOnDisk() : files.get("index.html"),
   ),
 ];
 
@@ -247,7 +259,7 @@ if (problems.length) {
 }
 
 const wanted = new Set([...files.keys()].map(fileFor));
-const summary = `${htmlPages.size} pages + ${[...files.keys()].filter((f) => f.startsWith(PLAY_PATH.slice(1)) && !f.endsWith(".html")).length} playground files + versions.js: ${model.packages.reduce((n, p) => n + p.exportCount, 0)} exports, ${recipes.recipes.length} recipes, ${GUIDES.length} guides, ${starters.length} starters`;
+const summary = `${htmlPages.size} pages + ${[...files.keys()].filter((f) => f.startsWith(PLAY_PATH.slice(1)) && !f.endsWith(".html")).length} playground files + versions.js + landing numbers: ${model.packages.reduce((n, p) => n + p.exportCount, 0)} exports, ${recipes.recipes.length} recipes, ${GUIDES.length} guides, ${starters.length} starters`;
 if (check) {
   const stale = [...files]
     .filter(
