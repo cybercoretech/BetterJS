@@ -27,7 +27,7 @@ describe("write an API route", () => {
       title: "The request is not valid",
       issues: [
         { in: "body", path: "title", message: "expected string, got undefined" },
-        { in: "body", path: "done", message: "expected boolean, got string" },
+        { in: "body", path: "done", message: 'expected boolean, got "yes"' },
       ],
     });
   });

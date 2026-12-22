@@ -29,8 +29,8 @@ describe("2 · parse and safeParse", () => {
 describe("3 · errors", () => {
   it("issues carry a path and a message, like zod's", () => {
     expect(fieldErrors({ name: 1, tags: ["a", 2], nickname: null })).toEqual({
-      name: "expected string, got number",
-      "tags.1": "expected string, got number",
+      name: "expected string, got 1",
+      "tags.1": "expected string, got 2",
     });
     expect(fieldErrors({ name: "Ada", tags: [], nickname: null })).toEqual({});
   });

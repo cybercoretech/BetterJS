@@ -24,7 +24,7 @@ describe("playground starters", () => {
   it("validation", async () => {
     expect(await run("validation")).toEqual([
       [{ ok: true, value: { name: "Ada", age: 36 } }],
-      [["name: expected string, got number", "age: must be 0 or more"]],
+      [["name: expected string, got 1", "age: must be 0 or more"]],
     ]);
   });
 

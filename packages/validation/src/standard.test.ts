@@ -26,7 +26,7 @@ describe("~standard (Standard Schema v1)", () => {
     const result = user["~standard"].validate({ name: 1, age: "x" });
     expect(result).toEqual({
       issues: [
-        { message: "expected string, got number", path: ["name"] },
+        { message: "expected string, got 1", path: ["name"] },
         { message: 'expected number, got "x"', path: ["age"] },
       ],
     });

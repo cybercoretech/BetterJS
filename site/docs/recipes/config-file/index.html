@@ -182,7 +182,7 @@ describe(&quot;loadConfig&quot;, () =&gt; {
   it(&quot;lists every wrong field, not only the first&quot;, () =&gt; {
     expect(loadConfig('{ &quot;host&quot;: 42, &quot;port&quot;: 70000 }')).toEqual({
       ok: false,
-      error: &quot;config is invalid: host: expected string, got number; port: must be 1–65535&quot;,
+      error: &quot;config is invalid: host: expected string, got 42; port: must be 1–65535&quot;,
     });
   });
 });
@@ -211,7 +211,7 @@ describe(&quot;loadConfig&quot;, () =&gt; {
   <span class="tk-f">it</span>(<span class="tk-s">&quot;lists every wrong field, not only the first&quot;</span>, () =&gt; {
     <span class="tk-f">expect</span>(<span class="tk-f">loadConfig</span>(<span class="tk-s">'{ &quot;host&quot;: 42, &quot;port&quot;: 70000 }'</span>)).<span class="tk-f">toEqual</span>({
       ok: <span class="tk-k">false</span>,
-      error: <span class="tk-s">&quot;config is invalid: host: expected string, got number; port: must be 1–65535&quot;</span>,
+      error: <span class="tk-s">&quot;config is invalid: host: expected string, got 42; port: must be 1–65535&quot;</span>,
     });
   });
 });</code></pre></figure>

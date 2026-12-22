@@ -265,7 +265,7 @@ describe("bad requests", () => {
       status: 400,
       title: "The request is not valid",
       issues: [
-        { in: "params", path: "list", message: "expected string, got number" },
+        { in: "params", path: "list", message: "expected string, got 7" },
         { in: "query", path: "size", message: "expected string, got undefined" },
         { in: "body", path: "title", message: "expected string, got undefined" },
         { in: "body", path: "items.count", message: 'expected number, got "3"' },

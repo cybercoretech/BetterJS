@@ -32,6 +32,26 @@ describe("primitives", () => {
     expect(boolean().safeParse("true").ok).toBe(false);
   });
 
+  it("names the wrong value in string and boolean messages", () => {
+    const cases: [ReturnType<typeof string> | ReturnType<typeof boolean>, unknown, string][] = [
+      [string(), 7, "expected string, got 7"],
+      [string(), true, "expected string, got true"],
+      [boolean(), "yes", 'expected boolean, got "yes"'],
+      [boolean(), 7, "expected boolean, got 7"],
+      [string(), null, "expected string, got null"],
+      [string(), [], "expected string, got array"],
+      [boolean(), {}, "expected boolean, got object"],
+      [boolean(), undefined, "expected boolean, got undefined"],
+    ];
+    for (const [validator, value, message] of cases) {
+      const result = validator.safeParse(value);
+      expect(result.ok).toBe(false);
+      if (!result.ok) {
+        expect(result.error.issues[0]!.message).toBe(message);
+      }
+    }
+  });
+
   it("accepts one exact literal", () => {
     expect(literal("admin").parse("admin")).toBe("admin");
     expect(literal(1).safeParse(2).ok).toBe(false);

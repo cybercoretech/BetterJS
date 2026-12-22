@@ -5,7 +5,7 @@ describe("compare/validation", () => {
   it("greets a valid user", () => expect(checkUser({ name: "Ada", age: 36 })).toBe("hello Ada"));
   it("lists every message for an invalid one", () =>
     expect(checkUser({ name: 1, age: -1 })).toEqual([
-      "expected string, got number",
+      "expected string, got 1",
       "must be 0 or more",
     ]));
 });
