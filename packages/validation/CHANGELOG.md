@@ -1,5 +1,11 @@
 # @betterjs-dev/validation
 
+## 0.2.2
+
+### Patch Changes
+
+- 7f649cd: `string()` and `boolean()` error messages now show the received value for strings, numbers and booleans, like `number()` already did. For example, `string().safeParse(7)` now says `expected string, got 7` instead of `expected string, got number`.
+
 ## 0.2.1
 
 ### Patch Changes

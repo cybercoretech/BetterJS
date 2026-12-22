@@ -12,7 +12,7 @@ export const VERSIONS = {
   result: "0.2.0",
   types: "0.1.1",
   utils: "0.1.1",
-  validation: "0.2.1",
+  validation: "0.2.2",
 };
 
 // Newest release across the packages, for the social card.
