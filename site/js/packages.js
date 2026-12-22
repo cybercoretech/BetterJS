@@ -40,7 +40,7 @@ const message = match(parsed, {
     part: "BJS-VAL-002",
     line: "result",
     exports: 15,
-    tests: 34,
+    tests: 35,
     gz: 1211,
     deps: ["result"],
     what: "runtime shape checks",
