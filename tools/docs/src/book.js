@@ -303,6 +303,8 @@ function blocks(nodes, page) {
     flush();
     const h = /^h([1-6])$/.exec(node.tag);
     if (h) out.push(`${"#".repeat(Number(h[1]))} ${inline(node.children, page).trim()}`);
+    else if (node.tag === "p" && classes(node).includes("api-label"))
+      out.push(inline([node], page));
     else if (node.tag === "p") {
       const text = inline(node.children, page).trim();
       if (text) out.push(text);

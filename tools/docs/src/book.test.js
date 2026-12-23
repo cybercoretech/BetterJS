@@ -118,6 +118,10 @@ describe("htmlToMarkdown", () => {
     ).toBe("**The test (a.test.ts)**\n\n**Uses:**\n\n- x\n");
   });
 
+  it("writes a label paragraph as a bold label, as the recipe pages have it", () => {
+    expect(md('<p class="api-label">uses</p><ul><li>x</li></ul>')).toBe("**Uses:**\n\n- x\n");
+  });
+
   it("writes bold text", () => {
     expect(md("<p><b>Pick zod</b> when you need more checks.</p>")).toBe(
       "**Pick zod** when you need more checks.\n",
