@@ -22,6 +22,7 @@
     "verify:artifacts": "node scripts/verify-artifacts.mjs",
     "docs:build": "pnpm --filter @betterjs-dev/docs-tools api",
     "docs:api": "pnpm --filter @betterjs-dev/docs-tools api",
+    "docs:book": "pnpm --filter @betterjs-dev/docs-tools book",
     "changeset": "changeset",
     "version-packages": "changeset version && pnpm docs:build",
     "release": "turbo run build && changeset publish"

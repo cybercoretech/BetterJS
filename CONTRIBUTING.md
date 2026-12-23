@@ -52,6 +52,23 @@ Follow `ARCHITECTURE.md` ("Adding a package"):
 - `src/index.ts` re-exports from focused modules; tests beside sources.
 - Confirm the root scripts pass with the new package included.
 
+## Master docs handbook
+
+BetterJS also has a handbook in the
+[Cybercore master documentation](https://cybercoretech.github.io/cybercore/docs.html),
+under "Other projects". It is generated, never edited by hand: the package
+READMEs, `STABILITY.md`, this file, the README's quick start and the site's
+generated pages (launch post, recipes, migration guides, comparison) become its
+Markdown pages.
+
+```sh
+pnpm docs:book   # writes tools/docs/dist/book/ and SUMMARY.part.md
+```
+
+CI runs it too, so a broken link between handbook pages fails the build. After
+a release, the pages are copied into the master docs in a pull request to
+`cybercoretech/cybercore`.
+
 ## Site cards
 
 The social and package cards in `site/assets/cards/` are drawn by a browser,
