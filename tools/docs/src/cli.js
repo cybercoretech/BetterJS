@@ -208,6 +208,7 @@ function render(model, { recipes, tests }) {
       tests: PACKAGES.reduce((n, p) => n + p.tests, 0),
       gzAll: GZ_ALL,
       gzResult: PACKAGES.find((p) => p.id === "result").gz,
+      recipes: recipes.length,
     }),
   );
   return pages;

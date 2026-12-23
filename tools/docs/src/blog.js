@@ -72,7 +72,7 @@ const TRACKS = `<figure class="post-tracks">
  * The post. `files` maps paths under examples/recipes/src/ to their code;
  * `facts` holds the numbers it quotes.
  */
-export function renderPost(files, { packages, tests, gzAll, gzResult }) {
+export function renderPost(files, { packages, tests, gzAll, gzResult, recipes }) {
   const n = word(packages);
   const kb = (gzAll / 1024).toFixed(1);
   const throwing = example(files, "blog/throwing.ts", "tested");
@@ -134,7 +134,7 @@ export function renderPost(files, { packages, tests, gzAll, gzResult }) {
         <ul>
           <li>Run it in your browser, nothing to install: <a href="/play/">the playground</a>.</li>
           <li>Moving existing code: <a href="/docs/migrate/try-catch/">from try/catch</a>, <a href="/docs/migrate/zod/">from zod</a>.</li>
-          <li>Ten tested <a href="/docs/recipes/">recipes</a> and the <a href="/docs/api/">API reference</a>.</li>
+          <li>${capital(word(recipes))} tested <a href="/docs/recipes/">recipes</a> and the <a href="/docs/api/">API reference</a>.</li>
           <li><code>npm install @betterjs-dev/result</code>, and the source on ${external(REPO, "GitHub")}.</li>
         </ul>
         ${p(`Questions, criticism and bug reports are welcome: [open an issue](${ISSUES}).`)}

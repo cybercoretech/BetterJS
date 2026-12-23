@@ -6,9 +6,27 @@ const files = {
   "compare/result.ts": "export function parsePort(text: string): Result<number, string> {}\n",
   "blog/safe-path.ts": "export async function loadUser() {}\n",
 };
-const page = renderPost(files, { packages: 9, tests: 219, gzAll: 4752, gzResult: 367 });
+const page = renderPost(files, {
+  packages: 9,
+  tests: 219,
+  gzAll: 4752,
+  gzResult: 367,
+  recipes: 12,
+});
 
 describe("launch post", () => {
+  it("counts the recipes instead of naming a fixed number", () => {
+    expect(page).toContain('<li>Twelve tested <a href="/docs/recipes/">recipes</a>');
+    const three = renderPost(files, {
+      packages: 9,
+      tests: 219,
+      gzAll: 4752,
+      gzResult: 367,
+      recipes: 3,
+    });
+    expect(three).toContain('<li>Three tested <a href="/docs/recipes/">recipes</a>');
+  });
+
   it("lives at /blog/safe-path/ and is marked as an article", () => {
     expect(POST_PATH).toBe("/blog/safe-path/");
     expect(page).toContain('<meta property="og:type" content="article" />');
