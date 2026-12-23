@@ -9,7 +9,8 @@
     "test": "vitest run",
     "lint": "eslint src",
     "api": "node src/cli.js",
-    "api:check": "node src/cli.js --check"
+    "api:check": "node src/cli.js --check",
+    "book": "node src/book-cli.js"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",

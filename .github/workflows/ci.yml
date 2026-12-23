@@ -44,6 +44,9 @@ jobs:
       - name: API reference and recipes up to date
         run: pnpm --filter @betterjs-dev/docs-tools api:check
 
+      - name: Master docs handbook builds, with no broken links
+        run: pnpm docs:book
+
       - name: Verify package artifacts
         if: matrix.node-version == 22
         run: pnpm verify:artifacts
